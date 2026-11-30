@@ -1,4 +1,4 @@
-import { $, $$, el, esc, toast, dot, areaTag, topicTag, fmtDur, fmtD, fmtBytes, register, show, refresh, currentView, download, onLeave } from "./core.js";
+import { $, $$, el, esc, toast, dot, areaTag, topicTag, fmtDur, fmtD, fmtDLong, fmtBytes, register, show, refresh, currentView, download, onLeave, modal } from "./core.js";
 import { D, areaName, areaColor, topicName } from "../data.js";
 import { db, kv } from "../store.js";
 import * as tg from "../tg.js";
@@ -61,13 +61,14 @@ register("library", async (v) => {
   }
   const counts = {}; all.forEach((l) => counts[l.area] = (counts[l.area] || 0) + 1);
   const used = all.filter((l) => l.status === "done").reduce((s, l) => s + (l.bytes || 0), 0);
-  v.innerHTML = `<div class="view-head"><div><h1>Aulas</h1><p>${all.length} aulas de ${chans.length > 1 ? `${chans.length} canais` : `“${esc(chans[0]?.title || "")}”`} · ${fmtBytes(used)} baixados neste aparelho</p></div><span class="spacer"></span>${kv.get("tgSession") ? `<button class="btn" id="l-sync">↻ Sincronizar</button>` : ""}</div>
+  v.innerHTML = `<div class="view-head"><div><h1>Aulas</h1><p>${all.length} aulas de ${chans.length > 1 ? `${chans.length} canais` : `“${esc(chans[0]?.title || "")}”`} · ${fmtBytes(used)} baixados neste aparelho</p></div><span class="spacer"></span>${used ? `<button class="btn" id="l-manage">🗑 Gerenciar baixadas</button>` : ""}${kv.get("tgSession") ? `<button class="btn" id="l-sync">↻ Sincronizar</button>` : ""}</div>
     <div class="chips" id="l-chips">${[[null, "Todas", all.length], ...[...D.areas.map((a) => a.id), "outros"].map((a) => [a, areaName(a), counts[a] || 0])].map(([k, n, c]) => `<span class="chip ${lib.area === k ? "active" : ""}" data-a="${k ?? ""}">${k ? dot(k) : ""}${esc(n)} <b>${c}</b></span>`).join("")}</div>
     <div class="toolbar"><input type="text" id="l-search" placeholder="Buscar por título…" value="${esc(lib.search)}">
       ${chans.length > 1 ? `<select id="l-ch"><option value="">Todos os canais</option>${chans.map((c) => `<option value="${esc(c.id)}" ${lib.channel === c.id ? "selected" : ""}>${esc(c.title)}</option>`).join("")}</select>` : ""}
       <select id="l-status"><option value="">Todas</option><option value="pending">Não assistidas</option><option value="watched">Assistidas</option><option value="done">Baixadas</option></select></div>
     <div id="l-list" class="plan-list"></div>`;
   $("#l-status", v).value = lib.status;
+  $("#l-manage", v) && ($("#l-manage", v).onclick = () => manageDownloads(() => show("library")));
   $("#l-sync", v) && ($("#l-sync", v).onclick = () => { tg.sync(); toast("Sincronizando o canal…"); });
   $$("#l-chips .chip", v).forEach((c) => c.onclick = () => { lib.area = c.dataset.a || null; show("library"); });
   let t; $("#l-search", v).oninput = (e) => { clearTimeout(t); t = setTimeout(() => { lib.search = e.target.value; draw(); }, 200); };
@@ -148,5 +149,62 @@ onLeave("player", () => {
   if (vid) { if (vid.currentTime > 5) db.get("lessons", playerId).then((x) => { if (x) { x.position = vid.currentTime; db.put("lessons", x); } }); vid.pause(); }
   if (url) { URL.revokeObjectURL(url); url = null; }
 });
+
+/* ---------- Gerenciar aulas baixadas (apagar por dia, com confirmação) ---------- */
+const UNKNOWN = "sem-data";
+export async function manageDownloads(after) {
+  const done = (await db.all("lessons")).filter((l) => l.status === "done");
+  if (!done.length) return toast("Nenhuma aula baixada neste aparelho.");
+  const groups = {};
+  for (const l of done) (groups[l.downloadedAt || UNKNOWN] ||= []).push(l);
+  const days = Object.keys(groups).sort((a, b) => (a === UNKNOWN ? 1 : b === UNKNOWN ? -1 : b.localeCompare(a)));
+  const size = (ls) => ls.reduce((s, l) => s + (l.bytes || l.size || 0), 0);
+  const dayLabel = (d) => d === UNKNOWN ? "Data não registrada (baixadas antes desta versão)" : fmtDLong(d);
+  const m = modal(`<h2>Aulas baixadas</h2>
+    <p class="muted small">Agrupadas pelo dia em que foram baixadas. Marque os dias (ou aulas) que quer apagar deste aparelho. Seu progresso, anotações e marcações de assistida continuam; a aula pode ser baixada de novo depois.</p>
+    <div class="row wrap" style="margin:8px 0 12px;gap:8px"><button class="btn sm" id="dm-all">Marcar tudo</button><button class="btn sm" id="dm-watched">Marcar só as já assistidas</button><button class="btn sm ghost" id="dm-none">Desmarcar</button></div>
+    <div class="dm-list">${days.map((d) => `<details class="dm-day"><summary><label class="check" onclick="event.stopPropagation()"><input type="checkbox" data-day="${d}"> <b>${esc(dayLabel(d))}</b></label><span class="spacer"></span><span class="muted small">${groups[d].length} aula${groups[d].length > 1 ? "s" : ""} · ${fmtBytes(size(groups[d]))}</span></summary>
+      ${groups[d].map((l) => `<label class="dm-lesson"><input type="checkbox" data-l="${esc(l.id)}" data-of="${d}"><span class="dot" style="background:${areaColor(l.area)}"></span><span class="dm-title">${esc(l.title)}</span><span class="muted small">${l.watchedAt ? "✓ assistida · " : ""}${fmtBytes(l.bytes || l.size || 0)}</span></label>`).join("")}</details>`).join("")}</div>
+    <div class="row" style="margin-top:14px"><span class="muted small" id="dm-sum"></span><span class="spacer"></span><button class="btn danger" id="dm-go" disabled>Apagar</button></div>`, { wide: true });
+  const root = m.root;
+  const byId = new Map(done.map((l) => [l.id, l]));
+  const lessonBoxes = () => $$("[data-l]", root);
+  const update = () => {
+    for (const d of days) {
+      const boxes = lessonBoxes().filter((b) => b.dataset.of === d);
+      const n = boxes.filter((b) => b.checked).length;
+      const dayBox = $(`[data-day="${d}"]`, root);
+      dayBox.checked = n === boxes.length; dayBox.indeterminate = n > 0 && n < boxes.length;
+    }
+    const sel = lessonBoxes().filter((b) => b.checked).map((b) => byId.get(b.dataset.l));
+    $("#dm-sum", root).textContent = sel.length ? `${sel.length} aula${sel.length > 1 ? "s" : ""} selecionada${sel.length > 1 ? "s" : ""} · libera ${fmtBytes(size(sel))}` : "Nada selecionado";
+    const go = $("#dm-go", root); go.disabled = !sel.length; go.textContent = sel.length ? `Apagar ${sel.length} aula${sel.length > 1 ? "s" : ""}` : "Apagar";
+  };
+  $$("[data-day]", root).forEach((b) => b.onchange = () => { lessonBoxes().filter((x) => x.dataset.of === b.dataset.day).forEach((x) => x.checked = b.checked); update(); });
+  lessonBoxes().forEach((b) => b.onchange = update);
+  $("#dm-all", root).onclick = () => { lessonBoxes().forEach((b) => b.checked = true); update(); };
+  $("#dm-none", root).onclick = () => { lessonBoxes().forEach((b) => b.checked = false); update(); };
+  $("#dm-watched", root).onclick = () => { lessonBoxes().forEach((b) => b.checked = !!byId.get(b.dataset.l).watchedAt); update(); };
+  $("#dm-go", root).onclick = () => {
+    const sel = lessonBoxes().filter((b) => b.checked).map((b) => byId.get(b.dataset.l));
+    const selDays = [...new Set(sel.map((l) => l.downloadedAt || UNKNOWN))];
+    // confirmação explícita antes de apagar
+    const c = modal(`<h2>Apagar ${sel.length} aula${sel.length > 1 ? "s" : ""} baixada${sel.length > 1 ? "s" : ""}?</h2>
+      <p>Serão apagados deste aparelho os arquivos de vídeo/PDF de:</p>
+      <ul class="dm-confirm">${selDays.map((d) => `<li><b>${esc(dayLabel(d))}</b>: ${sel.filter((l) => (l.downloadedAt || UNKNOWN) === d).length} aula(s)</li>`).join("")}</ul>
+      <div class="cost-box"><b>Espaço liberado:</b> ${fmtBytes(size(sel))}</div>
+      <p class="muted small">Não dá para desfazer, mas as aulas continuam na lista e podem ser baixadas de novo do Telegram. Progresso, anotações e revisões não são afetados.</p>
+      <div class="row" style="margin-top:14px"><span class="spacer"></span><button class="btn ghost" id="dc-no">Cancelar</button><button class="btn danger" id="dc-yes">Sim, apagar</button></div>`);
+    $("#dc-no", c.root).onclick = () => c.close();
+    $("#dc-yes", c.root).onclick = async (e) => {
+      e.target.disabled = true; e.target.textContent = "Apagando…";
+      for (const l of sel) await tg.deleteLessonFile(l.id);
+      c.close(); m.close();
+      toast(`${sel.length} aula${sel.length > 1 ? "s" : ""} apagada${sel.length > 1 ? "s" : ""} · ${fmtBytes(size(sel))} liberados ✓`);
+      after?.();
+    };
+  };
+  update();
+}
 
 export { PLAN_LABEL };

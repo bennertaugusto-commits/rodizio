@@ -265,7 +265,10 @@ async function download(id) {
     if (now - last > 400) { last = now; progress[id] = got / total; emit("download", { id, state: "downloading", pct: got / total }); }
   }
   l = await db.get("lessons", id);
-  l.status = "done"; l.bytes = got; await db.put("lessons", l);
+  const d = new Date();
+  l.status = "done"; l.bytes = got;
+  l.downloadedAt = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  await db.put("lessons", l);
   emit("download", { id, state: "done" });
 }
 /** Monta o arquivo a partir das partes (o navegador mantém os blobs em disco, sem carregar tudo na memória). */

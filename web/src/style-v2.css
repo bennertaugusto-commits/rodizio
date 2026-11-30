@@ -213,3 +213,18 @@ label.check input { width: 16px; height: 16px; accent-color: var(--accent); }
 .b-main { flex: 1; min-width: 0; }
 .topic-pick { max-height: 55vh; overflow: auto; }
 .notice.small { font-size: 12px; margin-bottom: 10px; }
+
+/* gerenciar aulas baixadas */
+.dm-list { max-height: 52vh; overflow: auto; display: flex; flex-direction: column; gap: 6px; }
+.dm-day { border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); }
+.dm-day summary { display: flex; align-items: center; gap: 10px; padding: 10px 12px; cursor: pointer; list-style: none; }
+.dm-day summary::-webkit-details-marker { display: none; }
+.dm-day .check { color: var(--text); }
+.dm-lesson { display: flex; align-items: center; gap: 10px; padding: 7px 12px 7px 36px; border-top: 1px solid var(--border); cursor: pointer; font-size: 13px; }
+.dm-lesson input { accent-color: var(--accent); }
+.dm-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dm-confirm { margin: 8px 0; padding-left: 20px; line-height: 1.7; }
+.dm-day { flex: none; }
+.dm-day summary .check { flex: 1; min-width: 0; }
+.dm-day summary > .muted { flex: none; }
+label.check { width: auto; height: auto; border: 0; border-radius: 0; background: none; color: var(--muted); display: inline-flex; place-items: initial; }

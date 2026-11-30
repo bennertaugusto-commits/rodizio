@@ -7,6 +7,7 @@ import { settings, rotations, today, daysBetween, addDays, lessonSeconds, stats,
 import { rotationEditor, regionPicker, routineEditor, startOnboarding, isIOS, isStandalone } from "./onboarding.js";
 import { testKey, friendlyAI, monthSpend, fmtCost } from "../ai.js";
 import { featureToggles, costHint } from "./costs.js";
+import { manageDownloads } from "./lessons.js";
 
 /* ================= CRONOGRAMA ================= */
 register("schedule", async (v) => {
@@ -162,7 +163,7 @@ register("settings", async (v, { section } = {}) => {
       <div class="card"><h2>Dados e aparelhos</h2>
         <p class="muted small">Espaço usado: ${est.usage ? fmtBytes(est.usage) : "—"}${est.quota ? ` de ${fmtBytes(est.quota)} disponíveis` : ""}.</p>
         <p class="muted small">Para continuar no iPad o que você estudou no computador (ou vice-versa), exporte o backup num aparelho e importe no outro. Os vídeos não vão no backup: baixe de novo pelo Telegram.</p>
-        <div class="row wrap"><button class="btn" id="bk-exp">⬇ Exportar backup</button><label class="btn">⬆ Importar backup<input type="file" id="bk-imp" accept=".json" hidden></label><button class="btn danger" id="del-videos">Apagar vídeos baixados</button></div></div>
+        <div class="row wrap"><button class="btn" id="bk-exp">⬇ Exportar backup</button><label class="btn">⬆ Importar backup<input type="file" id="bk-imp" accept=".json" hidden></label><button class="btn danger" id="del-videos">🗑 Gerenciar aulas baixadas</button></div></div>
       <div class="card"><h2>Instalar em outros aparelhos</h2>
         ${isIOS() && !isStandalone() ? `<div class="notice">📱 Toque em <b>Compartilhar</b> (□↑) → <b>Adicionar à Tela de Início</b>.</div>` : ""}
         <p class="muted small">iPad e iPhone: abra o endereço do Rodízio no Safari e toque em Compartilhar → Adicionar à Tela de Início. Windows, Mac e Linux: use o programa de instalação de cada sistema, ou instale pelo Chrome/Edge (ícone de instalar na barra de endereço).</p></div>
@@ -190,11 +191,5 @@ register("settings", async (v, { section } = {}) => {
   $("#rt-save", v).onclick = async () => { const st = getRt(); if (!st) return; await kv.set("study", { ...settings(), ...st }); await kv.del(`plan:${today()}`); toast("Rotina salva — plano de hoje recalculado ✓"); };
   $("#bk-exp", v).onclick = async () => download(await exportBackup(), `rodizio-backup-${today()}.json`);
   $("#bk-imp", v).onchange = async (e) => { const f = e.target.files[0]; if (!f) return; try { await importBackup(f); toast("Backup importado ✓"); show("settings"); } catch (err) { toast(err.message, true); } };
-  $("#del-videos", v).onclick = async () => {
-    const ls = (await db.all("lessons")).filter((l) => l.status === "done");
-    if (!ls.length) return toast("Nenhum vídeo baixado.");
-    if (!confirm(`Apagar ${ls.length} aulas baixadas deste aparelho? Você pode baixá-las de novo depois.`)) return;
-    for (const l of ls) await tg.deleteLessonFile(l.id);
-    toast("Vídeos apagados ✓"); show("settings");
-  };
+  $("#del-videos", v).onclick = () => manageDownloads(() => show("settings"));
 });
