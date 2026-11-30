@@ -1,0 +1,278 @@
+[
+{
+ "area": "go", "topic": "dheg", "inst": "Estilo SUS-SP", "region": "SE", "uf": "SP", "year": 2026,
+ "stem": "Primigesta de 34 semanas chega à maternidade com cefaleia intensa e escotomas visuais. PA 170 × 114 mmHg em duas medidas com intervalo de 15 minutos. Proteinúria de fita 3+. Reflexos patelares vivos. Plaquetas 140.000/mm³, transaminases normais. Cardiotocografia categoria I. A conduta imediata é:",
+ "opts": {
+  "A": "Cesárea de emergência antes de qualquer medicação.",
+  "B": "Sulfato de magnésio (por exemplo, esquema de Zuspan ou Pritchard) para prevenção de eclâmpsia e anti-hipertensivo de ação rápida (hidralazina IV ou nifedipina oral) para PA ≥ 160 × 110 mmHg; após estabilização, programar a resolução da gestação.",
+  "C": "Diazepam endovenoso e furosemida.",
+  "D": "Metildopa oral e alta com retorno em 1 semana.",
+  "E": "Captopril sublingual e observação ambulatorial."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "Hipertensão após 20 semanas com proteinúria e sinais de gravidade (PA ≥ 160 × 110 mmHg, cefaleia intensa e escotomas, que são sinais de iminência de eclâmpsia) define pré-eclâmpsia com sinais de gravidade. A prioridade é a estabilização materna: (1) sulfato de magnésio, a droga de escolha para prevenir e tratar a eclâmpsia, mantido por 24 horas após o parto ou a última crise; (2) anti-hipertensivo de ação rápida para PA ≥ 160 × 110, mirando uma redução gradual (não abaixo de 140 × 90 de forma abrupta): hidralazina IV ou nifedipina VO de liberação rápida (o labetalol IV também é opção). Com 34 semanas ou mais, a pré-eclâmpsia com sinais de gravidade é indicação de resolução da gestação após a estabilização, e a via de parto segue indicação obstétrica (não é obrigatoriamente cesárea). Na intoxicação por magnésio (perda dos reflexos patelares, FR < 12 irpm), o antídoto é o gluconato de cálcio.",
+  "alts": {
+   "A": "Levar ao parto uma gestante não estabilizada, sem sulfato de magnésio e com PA em nível de AVC, aumenta o risco de eclâmpsia e hemorragia cerebral. Primeiro se estabiliza, depois se resolve a gestação.",
+   "B": "Correta. Sulfato de magnésio + anti-hipertensivo rápido para PA ≥ 160 × 110 + resolução da gestação após estabilização (≥ 34 semanas).",
+   "C": "O diazepam é inferior ao sulfato de magnésio na prevenção e no tratamento da eclâmpsia. Diuréticos pioram a hipovolemia relativa da pré-eclâmpsia e só são usados no edema agudo de pulmão.",
+   "D": "A metildopa é para o controle da hipertensão crônica ou gestacional leve no pré-natal; não age rápido o bastante numa crise com sinais de gravidade. Dar alta é inadequado.",
+   "E": "IECA (captopril) é contraindicado na gestação (teratogênico/fetotóxico: oligoâmnio, insuficiência renal fetal)."
+  },
+  "chave": "Pré-eclâmpsia grave: MgSO4 (Zuspan: 4 g IV + 1 g/h; Pritchard: 4 g IV + 10 g IM e 5 g IM 4/4 h). Anti-hipertensivo se ≥ 160 × 110 (hidralazina, nifedipina, labetalol). Intoxicação por Mg: gluconato de cálcio. IECA/BRA proibidos na gestação."
+ }
+},
+{
+ "area": "go", "topic": "prenatal", "inst": "Estilo SURCE", "region": "NE", "uf": "CE", "year": 2026,
+ "stem": "Gestante de 22 semanas, assintomática, apresenta teste rápido treponêmico reagente e VDRL 1:16 no pré-natal. Não há registro de testes anteriores nem de tratamento prévio para sífilis. Não há lesões cutâneo-mucosas. Qual é a conduta correta?",
+ "opts": {
+  "A": "Penicilina benzatina 2,4 milhões UI dose única, sem necessidade de tratar o parceiro.",
+  "B": "Penicilina benzatina 2,4 milhões UI por semana, por 3 semanas (total 7,2 milhões UI), tratamento das parcerias sexuais e controle com VDRL mensal até o parto.",
+  "C": "Aguardar o parto para tratar, evitando efeitos adversos no feto.",
+  "D": "Azitromicina 1 g por semana por 3 semanas como primeira escolha.",
+  "E": "Repetir os exames em 3 meses antes de decidir pelo tratamento."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "A gestante tem teste treponêmico e não treponêmico reagentes, sem tratamento prévio: diagnóstico de sífilis. Sem lesões e sem saber quando ocorreu a infecção, classifica-se como sífilis latente de duração ignorada, que se trata como latente tardia: penicilina benzatina 2,4 milhões UI IM por semana, por 3 semanas (7,2 milhões UI). Para que o tratamento seja considerado adequado na prevenção da sífilis congênita, deve ser feito com penicilina benzatina, iniciado até 30 dias antes do parto e completo para a fase clínica. As parcerias sexuais devem ser testadas e tratadas (o não tratamento leva à reinfecção). O seguimento na gestação é com VDRL mensal. No Brasil a gestante com teste rápido reagente deve receber a primeira dose de benzatina já na unidade, sem esperar o resultado do VDRL.",
+  "alts": {
+   "A": "A dose única é o tratamento da sífilis recente (primária, secundária e latente recente, com menos de 1 ano). Sem saber o tempo de infecção, trata-se como tardia. Não tratar o parceiro leva à reinfecção.",
+   "B": "Correta. Latente de duração ignorada = benzatina 2,4 milhões UI × 3 semanas, tratar as parcerias e VDRL mensal.",
+   "C": "Adiar o tratamento permite a transmissão vertical, que pode ocorrer em qualquer fase da gestação, com risco de abortamento, natimorto e sífilis congênita.",
+   "D": "Nenhum outro antibiótico substitui a penicilina na gestante: as alternativas não tratam o feto e o tratamento é considerado inadequado para fins de sífilis congênita. Na alergia à penicilina, faz-se a dessensibilização.",
+   "E": "Com dois testes reagentes e sem tratamento prévio, o diagnóstico está feito. Esperar expõe o feto à infecção."
+  },
+  "chave": "Sífilis recente (< 1 ano): benzatina 2,4 milhões UI dose única. Tardia ou de duração ignorada: 2,4 milhões UI/semana × 3. Na gestação, só penicilina vale como tratamento adequado (iniciado ≥ 30 dias antes do parto). VDRL mensal na gestante."
+ }
+},
+{
+ "area": "go", "topic": "sangra", "inst": "Estilo AMRIGS", "region": "S", "uf": "RS", "year": 2026,
+ "stem": "Secundigesta de 33 semanas, com cesárea anterior, apresenta sangramento vaginal vermelho vivo, indolor, de início súbito, em moderada quantidade, sem contrações. Útero com tônus normal, indolor, BCF 142 bpm. PA 118 × 74 mmHg, FC 88 bpm. O que deve ser feito e o que deve ser evitado?",
+ "opts": {
+  "A": "Fazer toque vaginal para avaliar a dilatação e romper a bolsa.",
+  "B": "Evitar o toque vaginal até a localização placentária ser definida por ultrassonografia; internar, monitorar mãe e feto, fazer corticoide antenatal e considerar sulfato de magnésio conforme a idade gestacional, e investigar acretismo pela cesárea anterior.",
+  "C": "Indicar cesárea de emergência imediata em todos os casos.",
+  "D": "Diagnosticar descolamento prematuro de placenta e realizar amniotomia.",
+  "E": "Prescrever tocolítico e dar alta para repouso domiciliar."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "Sangramento vermelho vivo, indolor, súbito, sem hipertonia uterina e com feto bem, no terceiro trimestre, sugere placenta prévia. Os fatores de risco incluem cesárea prévia, multiparidade, idade avançada e tabagismo. O TOQUE VAGINAL É CONTRAINDICADO até que a localização da placenta seja definida pela ultrassonografia (preferencialmente transvaginal, que é segura), porque pode provocar hemorragia maciça. Com mãe estável e feto prematuro, a conduta é expectante: internação, monitoramento, corticoide para maturação pulmonar (entre 24 e 34 semanas), sulfato de magnésio para neuroproteção se houver parto iminente antes de 32 semanas, tipagem e reserva de sangue. A combinação placenta prévia + cesárea anterior aumenta muito o risco de acretismo placentário, que deve ser investigado com US Doppler e/ou ressonância. A resolução é por cesárea, programada em torno de 36–37 semanas, ou antes se houver sangramento grave ou instabilidade.",
+  "alts": {
+   "A": "Toque vaginal na suspeita de placenta prévia pode desencadear hemorragia catastrófica. Amniotomia é manobra do DPP, não da placenta prévia.",
+   "B": "Correta. Placenta prévia em pré-termo estável: sem toque, internação, corticoide, MgSO4 se indicado, avaliação de acretismo e cesárea programada.",
+   "C": "A cesárea de emergência é indicada se houver sangramento intenso, instabilidade materna ou sofrimento fetal. Em gestante estável com 33 semanas, a conduta expectante reduz as complicações da prematuridade.",
+   "D": "O DPP causa sangramento escuro, com dor abdominal, hipertonia uterina e frequentemente sofrimento fetal; muitas vezes está associado a hipertensão. O quadro descrito é o oposto.",
+   "E": "Tocólise não é rotina no sangramento por placenta prévia, e dar alta a uma gestante que está sangrando é inadequado."
+  },
+  "chave": "Placenta prévia: indolor, vermelho vivo, útero relaxado, sem toque vaginal. DPP: dor, hipertonia, sangue escuro, sofrimento fetal, hipertensão. Cesárea prévia + prévia = pensar em acretismo."
+ }
+},
+{
+ "area": "go", "topic": "dheg", "inst": "Estilo SES-DF", "region": "CO", "uf": "DF", "year": 2026,
+ "stem": "Gestante de 10 semanas, sem diabetes prévio conhecido, tem glicemia de jejum de 102 mg/dL no primeiro exame do pré-natal. Segundo os critérios adotados no Brasil (consenso OPAS/MS/FEBRASGO/SBD), a interpretação é:",
+ "opts": {
+  "A": "Normal; repetir a glicemia de jejum apenas no terceiro trimestre.",
+  "B": "Diabetes mellitus gestacional, pois a glicemia de jejum está entre 92 e 125 mg/dL; iniciar orientação nutricional, atividade física e monitorização glicêmica.",
+  "C": "Diabetes mellitus prévio (overt diabetes), pois qualquer glicemia acima de 100 mg/dL indica diabetes.",
+  "D": "Intolerância à glicose; aguardar o TOTG de 75 g entre 24 e 28 semanas para confirmar o diagnóstico.",
+  "E": "Pré-diabetes, sem repercussão gestacional."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "Pelo consenso brasileiro (baseado nos critérios IADPSG/OMS), a glicemia de jejum na primeira consulta classifica a gestante assim: < 92 mg/dL é normal (fazer TOTG 75 g entre 24 e 28 semanas); 92 a 125 mg/dL é diabetes mellitus gestacional (DMG); ≥ 126 mg/dL é diabetes mellitus diagnosticado na gestação (overt diabetes, ou seja, diabetes prévio não diagnosticado). No TOTG de 75 g (24–28 semanas), um único valor alterado faz o diagnóstico de DMG: jejum ≥ 92, 1 hora ≥ 180 ou 2 horas ≥ 153 mg/dL. O tratamento começa com dieta, atividade física e automonitorização; se as metas não forem atingidas (jejum < 95, 1 h pós-prandial < 140, 2 h < 120), a insulina é a primeira escolha farmacológica.",
+  "alts": {
+   "A": "Na gestação os pontos de corte são mais baixos que fora dela. 102 mg/dL já define DMG; não é normal.",
+   "B": "Correta. Jejum de 92 a 125 na gestação = DMG; iniciar terapia nutricional e monitorização.",
+   "C": "Overt diabetes exige jejum ≥ 126 mg/dL, HbA1c ≥ 6,5% ou glicemia ao acaso ≥ 200 com sintomas. 102 mg/dL não preenche esses critérios.",
+   "D": "Com jejum ≥ 92 no início da gestação, o diagnóstico de DMG já está feito; o TOTG fica dispensado.",
+   "E": "'Pré-diabetes' é classificação de fora da gestação. Na gravidez esse valor define DMG, com repercussões (macrossomia, distocia de ombro, hipoglicemia neonatal, pré-eclâmpsia)."
+  },
+  "chave": "Jejum no 1º trimestre: < 92 normal → TOTG 24–28 semanas; 92–125 = DMG; ≥ 126 = overt diabetes. TOTG 75 g: 92 / 180 / 153 (um valor basta). Insulina é a 1ª escolha se dieta falhar."
+ }
+},
+{
+ "area": "go", "topic": "parto", "inst": "Estilo SES-AM", "region": "N", "uf": "AM", "year": 2026,
+ "stem": "Puérpera de 30 anos, quarta gestação, teve parto vaginal há 20 minutos de um RN de 4.100 g, após trabalho de parto prolongado com ocitocina. Recebeu 10 UI de ocitocina IM após o desprendimento do feto, e a placenta saiu completa. Apresenta sangramento vaginal intenso (cerca de 1.000 mL), útero amolecido e acima da cicatriz umbilical. FC 118 bpm, PA 96 × 60 mmHg. Qual é a conduta inicial mais adequada?",
+ "opts": {
+  "A": "Histerectomia imediata.",
+  "B": "Massagem uterina bimanual, ocitocina intravenosa, ácido tranexâmico 1 g IV (dentro de 3 horas do parto), acessos calibrosos com reposição volêmica, avaliação de sinais vitais e acionamento da equipe; se necessário, uterotônicos de segunda linha (metilergometrina, misoprostol) e balão de tamponamento intrauterino.",
+  "C": "Curetagem uterina imediata para retirada de restos placentários.",
+  "D": "Observar por 1 hora, pois esse volume é esperado no parto vaginal.",
+  "E": "Metilergometrina como primeira droga, mesmo se a paciente for hipertensa."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "Trata-se de hemorragia pós-parto (HPP) primária: perda ≥ 500 mL no parto vaginal (≥ 1.000 mL na cesárea), ou qualquer perda com instabilidade hemodinâmica. A causa mais comum (cerca de 70%) é a ATONIA uterina (os '4 Ts': Tônus, Trauma, Tecido, Trombina). Esta paciente tem os fatores de risco: multiparidade, macrossomia, trabalho de parto prolongado e uso de ocitocina. O manejo, cronometrado conforme a estratégia 'hora de ouro' da OPAS/MS, inclui: massagem uterina bimanual; ocitocina IV, primeira linha; ácido tranexâmico 1 g IV em até 3 horas do parto (reduz a mortalidade por sangramento, estudo WOMAN); dois acessos calibrosos, cristaloide aquecido e hemocomponentes conforme a perda; sondagem vesical. Se a atonia persistir: metilergometrina (contraindicada na hipertensão), misoprostol, balão de tamponamento intrauterino e traje antichoque não pneumático. Cirurgia (suturas compressivas como a de B-Lynch, ligaduras vasculares, histerectomia) fica para a falha dessas medidas.",
+  "alts": {
+   "A": "A histerectomia é o último recurso, após falha das medidas clínicas, mecânicas e cirúrgicas conservadoras.",
+   "B": "Correta. Atonia: massagem + ocitocina IV + ácido tranexâmico + ressuscitação, escalonando com outros uterotônicos e balão.",
+   "C": "A placenta saiu completa, e o útero amolecido e aumentado aponta para atonia. A curetagem é para retenção de restos placentários ('Tecido').",
+   "D": "Perda de 1.000 mL com taquicardia e queda da PA é HPP grave, com risco de choque. Observar sem agir é uma das principais causas de morte materna evitável.",
+   "E": "A metilergometrina é contraindicada em hipertensas e cardiopatas, e a ocitocina continua sendo a primeira escolha."
+  },
+  "chave": "HPP: 4 Ts (tônus 70%, trauma, tecido, trombina). Atonia: massagem + ocitocina + ácido tranexâmico (≤ 3 h) → metilergometrina (não em hipertensa) / misoprostol → balão → cirurgia. Índice de choque (FC/PAS) ≥ 1 indica gravidade."
+ }
+},
+{
+ "area": "go", "topic": "parto", "inst": "Estilo PSU-MG", "region": "SE", "uf": "MG", "year": 2026,
+ "stem": "Gestante de 30 semanas refere perda de líquido claro em grande quantidade há 4 horas. O exame especular confirma líquido saindo pelo orifício cervical. Afebril, FC materna 84 bpm, útero sem dor nem contrações, leucócitos 10.500/mm³, BCF 140 bpm, cardiotocografia reativa. Feto cefálico. A conduta mais adequada é:",
+ "opts": {
+  "A": "Indução imediata do parto com misoprostol.",
+  "B": "Internação com conduta expectante: corticoide antenatal, antibioticoterapia de latência (por exemplo, ampicilina associada a azitromicina), vigilância clínica e laboratorial de infecção e de vitalidade fetal; sulfato de magnésio para neuroproteção se houver parto iminente antes de 32 semanas.",
+  "C": "Toques vaginais diários para avaliar a dilatação cervical.",
+  "D": "Alta hospitalar com repouso domiciliar e retorno em 1 semana.",
+  "E": "Cesárea de urgência, pois toda rotura de membranas exige resolução imediata."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "Rotura prematura de membranas pré-termo (antes de 37 semanas), com 30 semanas, sem sinais de infecção (corioamnionite), sem trabalho de parto e com vitalidade fetal preservada: a conduta é EXPECTANTE, para ganhar maturidade fetal. Os pilares são: internação; corticoide (betametasona 12 mg IM por 2 doses com intervalo de 24 horas) entre 24 e 34 semanas; antibioticoterapia de latência (esquemas com ampicilina/amoxicilina + azitromicina por 7 dias), que prolonga o período de latência e reduz a infecção materna e neonatal; vigilância de infecção (temperatura, FC materna e fetal, dor uterina, odor do líquido, leucograma/PCR) e de vitalidade fetal; sulfato de magnésio para neuroproteção fetal se o parto for iminente antes de 32 semanas; profilaxia para estreptococo do grupo B no trabalho de parto quando indicada. Corioamnionite, sofrimento fetal ou DPP indicam resolução em qualquer idade gestacional.",
+  "alts": {
+   "A": "A indução imediata com 30 semanas, sem infecção ou comprometimento fetal, expõe o RN às complicações da prematuridade sem benefício.",
+   "B": "Correta. RPM pré-termo sem infecção: expectante, corticoide, antibiótico de latência, vigilância e MgSO4 se parto < 32 semanas for iminente.",
+   "C": "Toques vaginais devem ser EVITADOS na RPM sem trabalho de parto, porque aumentam o risco de infecção ascendente e encurtam a latência. Usa-se o exame especular.",
+   "D": "A RPM pré-termo exige internação pelo risco de infecção, prolapso de cordão, DPP e trabalho de parto.",
+   "E": "A rotura de membranas não é, por si só, indicação de cesárea. Na ausência de infecção, sofrimento fetal ou outra indicação, a conduta é expectante; quando indicada, a resolução segue a via obstétrica."
+  },
+  "chave": "RPM pré-termo sem infecção: internar, corticoide (24–34 semanas), antibiótico de latência (ampicilina + azitromicina), MgSO4 se parto < 32 semanas, evitar toque. Corioamnionite: antibiótico + resolução."
+ }
+},
+{
+ "area": "go", "topic": "sangra", "inst": "Estilo SES-PE", "region": "NE", "uf": "PE", "year": 2026,
+ "stem": "Mulher de 27 anos, com atraso menstrual de 6 semanas e sangramento vaginal discreto, está estável, com dor leve em fossa ilíaca esquerda. β-hCG de 2.800 mUI/mL. A ultrassonografia transvaginal mostra útero vazio e massa anexial esquerda de 2,5 cm, sem embrião com batimento cardíaco e sem líquido livre significativo. Função hepática e renal e hemograma normais. Deseja gestar no futuro e pode retornar para seguimento. O tratamento mais adequado é:",
+ "opts": {
+  "A": "Laparotomia com salpingectomia de urgência.",
+  "B": "Metotrexato intramuscular (50 mg/m²) com dosagem seriada de β-hCG nos dias 4 e 7.",
+  "C": "Curetagem uterina.",
+  "D": "Misoprostol vaginal.",
+  "E": "Alta sem seguimento, pois a gravidez ectópica sempre se resolve espontaneamente."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "O quadro é de gravidez ectópica tubária íntegra: atraso menstrual, β-hCG positivo acima da zona discriminatória (cerca de 1.500–3.500 mUI/mL, quando o saco gestacional intrauterino já deveria ser visível), útero vazio e massa anexial. Os critérios para tratamento clínico com metotrexato (antagonista do folato que interrompe a proliferação do trofoblasto) são: estabilidade hemodinâmica; ectópica íntegra; β-hCG < 5.000 mUI/mL; massa < 3,5 cm; ausência de embrião com batimento cardíaco; exames laboratoriais normais; desejo e possibilidade de seguimento. A paciente preenche todos. No esquema de dose única, dosa-se o β-hCG nos dias 4 e 7: queda ≥ 15% entre D4 e D7 indica sucesso, e o seguimento é semanal até negativar. Sem queda adequada, repete-se a dose ou opera-se.",
+  "alts": {
+   "A": "A cirurgia é indicada se houver instabilidade, ruptura, contraindicação ou falha do metotrexato, ou β-hCG/massa acima dos limites. Quando indicada, a laparoscopia é preferível à laparotomia na paciente estável.",
+   "B": "Correta. Ectópica íntegra, β-hCG < 5.000, massa < 3,5 cm, sem BCF, paciente estável e aderente = metotrexato.",
+   "C": "A curetagem trata o abortamento (gestação intrauterina) e não remove uma gestação tubária.",
+   "D": "O misoprostol é usado no abortamento e na preparação do colo; não trata a ectópica.",
+   "E": "A conduta expectante é possível só em casos muito selecionados (β-hCG baixo, geralmente < 1.000–2.000, em queda espontânea), sempre com seguimento. Dar alta sem seguimento uma paciente com ectópica é perigoso pelo risco de ruptura."
+  },
+  "chave": "Metotrexato na ectópica: estável, íntegra, β-hCG < 5.000, massa < 3,5 cm, sem BCF, seguimento possível. Ruptura/instabilidade = cirurgia. Rh negativo: imunoglobulina anti-D."
+ }
+},
+{
+ "area": "go", "topic": "contracep", "inst": "Estilo HCPA/UFRGS", "region": "S", "uf": "RS", "year": 2026,
+ "stem": "Mulher de 26 anos, nuligesta, não tabagista, com enxaqueca com aura (escotomas cintilantes antes das crises), deseja um método contraceptivo eficaz e de longa duração. Segundo os critérios de elegibilidade médica da OMS, qual método é CONTRAINDICADO (categoria 4) para ela?",
+ "opts": {
+  "A": "DIU de cobre.",
+  "B": "Sistema intrauterino liberador de levonorgestrel.",
+  "C": "Implante subdérmico de etonogestrel.",
+  "D": "Anticoncepcional oral combinado (estrogênio + progestagênio).",
+  "E": "Pílula só de progestagênio (desogestrel)."
+ },
+ "ans": "D",
+ "exp": {
+  "resumo": "A enxaqueca COM AURA, em qualquer idade, é categoria 4 dos critérios de elegibilidade da OMS para métodos com ESTROGÊNIO (pílula combinada, adesivo, anel vaginal, injetável mensal): o risco de AVC isquêmico é inaceitável. Os métodos sem estrogênio são seguros nessa situação: DIU de cobre (categoria 1), SIU de levonorgestrel, implante de etonogestrel e pílula só de progestagênio (categorias 1 a 2). Para mulheres jovens que buscam alta eficácia e longa duração, os LARCs (DIU de cobre, SIU-LNG e implante) são excelentes, inclusive em nuligestas.",
+  "alts": {
+   "A": "O DIU de cobre não tem hormônio e é categoria 1 na enxaqueca com aura, além de ser LARC e adequado para nuligestas.",
+   "B": "O SIU-LNG tem só progestagênio em dose local baixa; é categoria 2, ou seja, os benefícios superam os riscos.",
+   "C": "O implante de etonogestrel é o método reversível mais eficaz disponível e não tem estrogênio; é seguro na enxaqueca com aura.",
+   "D": "Correta. Anticoncepcional combinado + enxaqueca com aura = categoria 4 (contraindicado) pelo risco de AVC.",
+   "E": "A pílula só de progestagênio não aumenta significativamente o risco tromboembólico e é aceitável."
+  },
+  "chave": "Categoria 4 para estrogênio: enxaqueca com aura, tabagismo ≥ 15 cigarros/dia com ≥ 35 anos, HAS ≥ 160 × 100, TEV/trombofilia, AVC/IAM, câncer de mama atual, < 21 dias pós-parto, doença hepática grave, LES com anticorpos antifosfolípides."
+ }
+},
+{
+ "area": "go", "topic": "ginendo", "inst": "Estilo SES-GO", "region": "CO", "uf": "GO", "year": 2026,
+ "stem": "Mulher de 23 anos procura atendimento por ciclos menstruais a cada 45 a 90 dias desde a menarca, acne e hirsutismo (escore de Ferriman-Gallwey 12). IMC 31 kg/m². TSH e prolactina normais, 17-hidroxiprogesterona normal, testosterona total discretamente elevada. A ultrassonografia transvaginal mostra ovários de volume normal. Sobre o diagnóstico de síndrome dos ovários policísticos (SOP), é correto afirmar:",
+ "opts": {
+  "A": "O diagnóstico não pode ser feito, porque a ultrassonografia não mostrou ovários policísticos.",
+  "B": "O diagnóstico pode ser feito pelos critérios de Rotterdam (2 de 3: oligo/anovulação, hiperandrogenismo clínico ou laboratorial e morfologia ovariana policística), após a exclusão de outras causas, e a paciente deve ser rastreada para alterações metabólicas (glicemia/TOTG e perfil lipídico).",
+  "C": "O diagnóstico exige obrigatoriamente LH/FSH maior que 3.",
+  "D": "A SOP só pode ser diagnosticada após os 35 anos.",
+  "E": "A primeira escolha de tratamento é a cirurgia ovariana (drilling) para todas as pacientes."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "Pelos critérios de Rotterdam (mantidos na diretriz internacional de 2023), a SOP é diagnosticada com 2 de 3 critérios: (1) oligo/anovulação (ciclos > 35 dias ou < 8 ciclos por ano); (2) hiperandrogenismo clínico (hirsutismo, acne, alopecia androgenética) ou laboratorial; (3) morfologia ovariana policística à US (≥ 20 folículos por ovário e/ou volume ≥ 10 mL; o AMH elevado pode substituir a US em adultas). A paciente tem os critérios 1 e 2, o que basta, mesmo com ovários normais à US. É obrigatório excluir outras causas: tireoidopatias, hiperprolactinemia, hiperplasia adrenal congênita não clássica (17-OH-progesterona), tumores secretores de androgênios e síndrome de Cushing. Como a SOP se associa a resistência insulínica, diabetes tipo 2, dislipidemia, esteatose e risco cardiovascular, deve-se rastrear o metabolismo. O tratamento de primeira linha inclui mudança de estilo de vida e perda de peso e, para os sintomas androgênicos e a irregularidade menstrual, anticoncepcional combinado (se não houver contraindicação).",
+  "alts": {
+   "A": "Ovários de aspecto policístico são apenas um dos três critérios. Oligo/anovulação + hiperandrogenismo já confirmam o diagnóstico.",
+   "B": "Correta. Rotterdam (2 de 3) após exclusão de diagnósticos diferenciais + rastreamento metabólico.",
+   "C": "A relação LH/FSH elevada é comum na SOP, mas não faz parte dos critérios diagnósticos.",
+   "D": "A SOP é diagnosticada em mulheres em idade reprodutiva, inclusive adolescentes, com critérios mais estritos nas adolescentes (oligo/anovulação + hiperandrogenismo, sem usar a US).",
+   "E": "O drilling ovariano é opção de segunda linha para indução de ovulação em pacientes que desejam gestar e não respondem ao letrozol/clomifeno. Não é tratamento inicial."
+  },
+  "chave": "SOP = 2 de 3 (Rotterdam) + excluir tireoide, prolactina, HAC não clássica, tumores e Cushing. Rastrear glicemia e lipídios. Indução de ovulação: letrozol é a 1ª linha."
+ }
+},
+{
+ "area": "go", "topic": "parto", "inst": "Estilo SESPA/UEPA", "region": "N", "uf": "PA", "year": 2026,
+ "stem": "Gestante de 39 semanas, com pré-eclâmpsia, em trabalho de parto, é monitorada por cardiotocografia. O traçado mostra linha de base de 150 bpm, variabilidade mínima (≤ 5 bpm) e desacelerações recorrentes cujo nadir ocorre após o pico das contrações (decalagem > 20 segundos). Sobre esse achado, é correto afirmar:",
+ "opts": {
+  "A": "São desacelerações precoces (DIP I), por compressão do polo cefálico, de caráter benigno.",
+  "B": "São desacelerações tardias (DIP II), que indicam insuficiência uteroplacentária e hipoxemia fetal; associadas à variabilidade mínima, exigem medidas de reanimação intrauterina e, sem melhora rápida, a resolução imediata do parto.",
+  "C": "São desacelerações variáveis (DIP III), sempre benignas e sem necessidade de intervenção.",
+  "D": "O traçado é normal (categoria I) e o trabalho de parto deve seguir sem intervenções.",
+  "E": "Deve-se aumentar a infusão de ocitocina para abreviar o trabalho de parto."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "As desacelerações tardias (DIP II, na nomenclatura clássica brasileira) começam após o início da contração e têm o nadir depois do pico da contração (decalagem > 20 segundos). Refletem INSUFICIÊNCIA UTEROPLACENTÁRIA: durante a contração o fluxo para o espaço interviloso diminui, e o feto com reserva limitada fica hipoxêmico, com resposta quimiorreceptora/vagal e, nos casos graves, depressão miocárdica. São frequentes em pré-eclâmpsia, restrição de crescimento e hiperestimulação uterina. A variabilidade mínima indica pior reserva fetal. Desacelerações tardias recorrentes com variabilidade AUSENTE configuram a categoria III, que exige resolução imediata; com variabilidade mínima, o traçado é categoria II de alto risco. A conduta é reanimação intrauterina (decúbito lateral esquerdo, suspensão da ocitocina, correção de hipotensão materna, hidratação, tocólise aguda se houver taquissistolia) e, sem normalização rápida, resolução do parto pela via mais rápida e segura.",
+  "alts": {
+   "A": "Desacelerações precoces (DIP I) acompanham a contração em espelho (nadir coincide com o pico), por compressão cefálica e reflexo vagal. São benignas, mas não é o padrão descrito.",
+   "B": "Correta. Nadir após o pico da contração = DIP tardia = insuficiência uteroplacentária. Com variabilidade mínima, reanimação intrauterina e resolução se não houver melhora.",
+   "C": "As desacelerações variáveis (DIP umbilical) têm forma, duração e relação variáveis com as contrações, por compressão do cordão. Não são 'sempre benignas': as variáveis com sinais desfavoráveis também preocupam.",
+   "D": "A categoria I exige variabilidade moderada (6–25 bpm) e ausência de desacelerações tardias ou variáveis. Este traçado é anormal.",
+   "E": "Aumentar a ocitocina intensificaria as contrações e a hipoxemia; o correto é suspendê-la."
+  },
+  "chave": "DIP I (precoce) = compressão cefálica, benigna. DIP II (tardia) = insuficiência uteroplacentária, grave. DIP III (variável/umbilical) = compressão de cordão. Variabilidade ausente + DIPs tardias/variáveis recorrentes ou bradicardia = categoria III → resolução."
+ }
+},
+{
+ "area": "go", "topic": "ginendo", "inst": "Estilo UNICAMP", "region": "SE", "uf": "SP", "year": 2026,
+ "stem": "Mulher de 51 anos, em amenorreia há 14 meses, refere fogachos intensos que interferem no sono e no trabalho. Tem útero, não tem antecedentes de câncer de mama, de doença tromboembólica ou cardiovascular, PA normal e não fuma. Mamografia e exames recentes normais. Se optar pela terapia hormonal da menopausa, o esquema deve ser:",
+ "opts": {
+  "A": "Estrogênio isolado, pois o progestagênio só é necessário em mulheres histerectomizadas.",
+  "B": "Estrogênio associado a progestagênio (cíclico ou contínuo), para proteção endometrial, com início dentro da 'janela de oportunidade' (menos de 10 anos da menopausa ou menos de 60 anos).",
+  "C": "Progestagênio isolado em dose alta como primeira escolha para todas.",
+  "D": "Terapia hormonal contraindicada, por ter mais de 50 anos.",
+  "E": "Testosterona isolada para os fogachos."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "A terapia hormonal (TH) é o tratamento mais eficaz para os sintomas vasomotores da menopausa. Em mulheres COM ÚTERO, o estrogênio sistêmico deve SEMPRE ser associado a progestagênio (ou se usa um regime com SIU-LNG ou um estrogênio conjugado com bazedoxifeno), porque o estrogênio isolado estimula o endométrio e aumenta o risco de hiperplasia e de câncer de endométrio. Mulheres histerectomizadas usam estrogênio isolado. A relação risco-benefício é mais favorável quando a TH é iniciada antes dos 60 anos ou dentro de 10 anos da menopausa ('janela de oportunidade'). A via transdérmica tem menor risco tromboembólico. Contraindicações: câncer de mama ou de endométrio, sangramento vaginal não esclarecido, doença hepática ativa grave, TEV ou AVC/IAM prévios, porfiria.",
+  "alts": {
+   "A": "O raciocínio está invertido: o progestagênio é necessário em quem TEM útero, para proteger o endométrio. Histerectomizadas usam estrogênio isolado.",
+   "B": "Correta. Com útero: estrogênio + progestagênio, iniciando na janela de oportunidade.",
+   "C": "O progestagênio isolado tem alguma ação sobre os fogachos, mas é bem menos eficaz que o estrogênio e não é a primeira escolha.",
+   "D": "A idade de 51 anos, com 14 meses de menopausa, é exatamente a janela de oportunidade. Idade acima de 50 anos não contraindica a TH.",
+   "E": "A testosterona tem papel limitado (por exemplo, no transtorno do desejo sexual hipoativo em casos selecionados) e não trata fogachos."
+  },
+  "chave": "Com útero: estrogênio + progestagênio. Sem útero: só estrogênio. Janela: < 60 anos ou < 10 anos de menopausa. Transdérmico = menos TEV. Sem hormônio: ISRS/IRSN (paroxetina, venlafaxina), gabapentina, fezolinetante."
+ }
+},
+{
+ "area": "go", "topic": "ginbenig", "inst": "Estilo UFBA/SESAB", "region": "NE", "uf": "BA", "year": 2026,
+ "stem": "Mulher de 29 anos, não gestante, refere corrimento vaginal acinzentado, homogêneo, com odor de 'peixe' que piora após a relação sexual. Não há prurido nem dispareunia. Ao exame especular: corrimento fluido aderido às paredes vaginais, sem sinais inflamatórios no colo. pH vaginal 5,0 e teste das aminas (KOH 10%) positivo. A microscopia mostra clue cells. O diagnóstico e o tratamento são:",
+ "opts": {
+  "A": "Candidíase vulvovaginal; fluconazol 150 mg dose única e tratamento obrigatório do parceiro.",
+  "B": "Vaginose bacteriana; metronidazol 500 mg VO de 12/12 horas por 7 dias (ou metronidazol gel vaginal), sem necessidade de tratar o parceiro.",
+  "C": "Tricomoníase; metronidazol e tratamento obrigatório do parceiro.",
+  "D": "Cervicite gonocócica; ceftriaxona IM e azitromicina.",
+  "E": "Vaginose citolítica; banhos de assento com bicarbonato."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "A vaginose bacteriana é a causa mais comum de corrimento vaginal. É um desequilíbrio da flora vaginal, com redução dos lactobacilos e proliferação de anaeróbios (Gardnerella vaginalis e outros). NÃO é considerada uma IST. O diagnóstico pelos critérios de Amsel exige 3 de 4: corrimento branco-acinzentado, homogêneo e fino; pH vaginal > 4,5; teste das aminas positivo (odor de peixe com KOH, que também piora após o coito pela alcalinidade do sêmen); e clue cells (células-guia) à microscopia. Como não há inflamação, há pouco ou nenhum prurido. O tratamento é metronidazol oral 500 mg de 12/12 horas por 7 dias (ou gel vaginal; clindamicina é alternativa). O tratamento do parceiro NÃO é recomendado, pois não reduz a recorrência. Gestantes sintomáticas devem ser tratadas.",
+  "alts": {
+   "A": "A candidíase causa corrimento branco grumoso ('leite coalhado'), prurido intenso, ardor e sinais inflamatórios, com pH normal (≤ 4,5) e teste das aminas negativo. O tratamento do parceiro não é rotineiro.",
+   "B": "Correta. Amsel 4/4 = vaginose bacteriana; metronidazol 7 dias; parceiro não precisa ser tratado.",
+   "C": "A tricomoníase também tem pH > 4,5 e pode ter odor, mas o corrimento é amarelo-esverdeado, bolhoso, com colpite ('colo em framboesa') e protozoários móveis à microscopia. É IST, e o parceiro deve ser tratado.",
+   "D": "A cervicite cursa com secreção mucopurulenta pelo orifício cervical, colo friável e sangramento ao toque. Não é o quadro descrito.",
+   "E": "A vaginose citolítica (excesso de lactobacilos) tem pH ácido, sem clue cells nem odor; não corresponde aos achados."
+  },
+  "chave": "Vaginose: Amsel 3 de 4 (corrimento acinzentado, pH > 4,5, aminas +, clue cells), metronidazol 7 dias, sem tratar parceiro. Candidíase: pH ≤ 4,5, prurido, grumoso, azólico. Tricomoníase: pH > 4,5, bolhoso, colo em framboesa, tratar parceiro."
+ }
+}
+]

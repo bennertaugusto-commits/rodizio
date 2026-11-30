@@ -1,0 +1,9 @@
+.venv/
+node_modules/
+build/
+dist/
+datasets/raw/
+__pycache__/
+Rodizio.exe
+web/public/app.js
+web/public/style.css

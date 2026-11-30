@@ -1,0 +1,148 @@
+import { $, $$, el, esc, toast, dot, areaTag, topicTag, fmtDur, fmtD, fmtBytes, register, show, refresh, currentView, download, onLeave } from "./core.js";
+import { D, areaName, areaColor, topicName } from "../data.js";
+import { db, kv } from "../store.js";
+import * as tg from "../tg.js";
+import { markWatched, markReviewed, lessonSeconds, settings, today, pickQuestions } from "../study.js";
+
+const PLAN_LABEL = { review: "Revisão", focus: "Foco do rodízio", next: "Pré-estudo do próximo rodízio", other: "Outras áreas" };
+const dl = {};
+
+tg.onTg((ev, d) => {
+  if (ev !== "download") return;
+  dl[d.id] = d;
+  if (d.state === "error") toast("Falha no download: " + (d.error || ""), true);
+  if (d.state === "blocked") toast("Aula protegida pelo dono do canal — download não permitido.", true);
+  $$(`[data-dl="${CSS.escape(d.id)}"]`).forEach((b) => renderDl(b, { id: d.id, kind: b.dataset.kind, status: d.state, protected: d.state === "blocked" }));
+  if (d.state === "done" && currentView() === "player" && playerId === d.id) show("player", { id: d.id, back: playerBack });
+});
+
+export function renderDl(b, l) {
+  const st = dl[l.id] && dl[l.id].state !== "done" ? dl[l.id].state : l.status;
+  b.disabled = false; b.onclick = null;
+  if (l.protected || st === "blocked") { b.textContent = "🔒 Protegida"; b.disabled = true; return; }
+  if (st === "done") { b.textContent = l.kind === "pdf" ? "📄 Abrir" : "▶ Assistir"; b.onclick = (e) => { e.stopPropagation(); show("player", { id: l.id, back: currentView() }); }; return; }
+  if (st === "queued") { b.textContent = "Na fila…"; b.disabled = true; return; }
+  if (st === "downloading") { const p = Math.round((dl[l.id]?.pct || tg.progress[l.id] || 0) * 100); b.innerHTML = `<span class="minibar"><span style="width:${p}%"></span></span> ${p}%`; b.disabled = true; return; }
+  if (!kv.get("tgSession")) { b.textContent = "Conectar Telegram"; b.onclick = (e) => { e.stopPropagation(); show("settings"); }; return; }
+  b.textContent = st === "error" ? "↻ Tentar de novo" : "⬇ Baixar";
+  b.onclick = async (e) => { e.stopPropagation(); await tg.enqueue([l.id]); };
+}
+
+export function lessonRow(l, opts = {}) {
+  const review = l.planType === "review";
+  const done = opts.plan ? l.done : !!l.watchedAt;
+  const row = el(`<div class="lesson ${done && opts.plan ? "done" : ""}">
+    <span class="stripe" style="background:${areaColor(l.area)}"></span>
+    <button class="check ${done ? "on" : ""}" title="${review ? "Marcar revisão como feita" : "Marcar como assistida"}">✓</button>
+    <div class="info"><div class="title" title="${esc(l.title)}">${esc(l.title)}</div>
+      <div class="meta">${opts.plan ? `<span class="tag">${PLAN_LABEL[l.planType]}</span>` : ""}${opts.select ? "" : areaTag(l.area)}${topicTag(l.topic)}
+        <span>${l.kind === "pdf" ? "PDF" : "Vídeo"} · ${fmtDur(opts.plan ? l.est : l.duration)}</span>${l.src === "contexto" ? `<span title="Área deduzida pelas mensagens vizinhas do canal">· por contexto</span>` : ""}${l.status === "done" ? "<span>· no aparelho</span>" : ""}</div></div>
+    ${opts.select ? `<select class="sel-area">${[...D.areas.map((a) => [a.id, a.name]), ["outros", "Outros"]].map(([id, n]) => `<option value="${id}" ${id === l.area ? "selected" : ""}>${esc(n)}</option>`).join("")}</select>` : ""}
+    <button class="btn sm dl" data-dl="${esc(l.id)}" data-kind="${l.kind}"></button></div>`);
+  renderDl($("[data-dl]", row), l);
+  $(".title", row).onclick = () => show("player", { id: l.id, back: currentView() });
+  $(".check", row).onclick = async () => { if (review) { if (!l.done) await markReviewed(l.id); } else await markWatched(l.id, !done); refresh(); };
+  if (opts.select) $(".sel-area", row).onchange = async (e) => {
+    const x = await db.get("lessons", l.id); x.area = e.target.value; x.topic = "geral"; x.src = "manual"; await db.put("lessons", x);
+    $(".stripe", row).style.background = areaColor(x.area); toast(`Movida para ${areaName(x.area)}`);
+  };
+  return row;
+}
+
+/* ---------- Biblioteca ---------- */
+const lib = { area: null, search: "", status: "" };
+register("library", async (v) => {
+  const all = (await db.all("lessons")).sort((a, b) => a.msgId - b.msgId);
+  if (!all.length) {
+    v.innerHTML = `<div class="view-head"><div><h1>Aulas</h1></div></div><div class="empty"><div class="ic">📭</div><h2>Nenhuma aula ainda</h2><p>${kv.get("channel") ? "Toque em “Sincronizar Telegram” para ler o canal." : "Conecte seu Telegram em Ajustes para trazer as aulas do seu canal."}</p></div>`;
+    return;
+  }
+  const counts = {}; all.forEach((l) => counts[l.area] = (counts[l.area] || 0) + 1);
+  const used = all.filter((l) => l.status === "done").reduce((s, l) => s + (l.bytes || 0), 0);
+  v.innerHTML = `<div class="view-head"><div><h1>Aulas</h1><p>${all.length} aulas do canal ${esc(kv.get("channel")?.title || "")} · ${fmtBytes(used)} baixados neste aparelho</p></div><span class="spacer"></span>${kv.get("tgSession") ? `<button class="btn" id="l-sync">↻ Sincronizar</button>` : ""}</div>
+    <div class="chips" id="l-chips">${[[null, "Todas", all.length], ...[...D.areas.map((a) => a.id), "outros"].map((a) => [a, areaName(a), counts[a] || 0])].map(([k, n, c]) => `<span class="chip ${lib.area === k ? "active" : ""}" data-a="${k ?? ""}">${k ? dot(k) : ""}${esc(n)} <b>${c}</b></span>`).join("")}</div>
+    <div class="toolbar"><input type="text" id="l-search" placeholder="Buscar por título…" value="${esc(lib.search)}">
+      <select id="l-status"><option value="">Todas</option><option value="pending">Não assistidas</option><option value="watched">Assistidas</option><option value="done">Baixadas</option></select></div>
+    <div id="l-list" class="plan-list"></div>`;
+  $("#l-status", v).value = lib.status;
+  $("#l-sync", v) && ($("#l-sync", v).onclick = () => { tg.sync(); toast("Sincronizando o canal…"); });
+  $$("#l-chips .chip", v).forEach((c) => c.onclick = () => { lib.area = c.dataset.a || null; show("library"); });
+  let t; $("#l-search", v).oninput = (e) => { clearTimeout(t); t = setTimeout(() => { lib.search = e.target.value; draw(); }, 200); };
+  $("#l-status", v).onchange = (e) => { lib.status = e.target.value; draw(); };
+  const draw = () => {
+    const s = lib.search.toLowerCase();
+    const list = all.filter((l) => (!lib.area || l.area === lib.area) && (!s || (l.title + " " + l.caption).toLowerCase().includes(s)) &&
+      (!lib.status || (lib.status === "pending" ? !l.watchedAt : lib.status === "watched" ? l.watchedAt : l.status === "done")));
+    const box = $("#l-list", v); box.innerHTML = "";
+    if (!list.length) { box.innerHTML = `<div class="empty"><p>Nenhuma aula encontrada.</p></div>`; return; }
+    const frag = document.createDocumentFragment();
+    list.slice(0, 800).forEach((l) => frag.append(lessonRow(l, { select: true })));
+    box.append(frag);
+  };
+  draw();
+});
+
+/* ---------- Player ---------- */
+let playerId = null, playerBack = "today", url = null, saveTimer = null;
+register("player", async (v, { id, back }) => {
+  playerId = id; playerBack = back || playerBack;
+  const l = await db.get("lessons", id);
+  if (!l) return show(playerBack);
+  const blob = l.status === "done" ? await tg.lessonBlob(l) : null;
+  if (l.status === "done" && !blob) { l.status = "remote"; await db.put("lessons", l); }
+  if (url) URL.revokeObjectURL(url);
+  url = blob ? URL.createObjectURL(blob) : null;
+  const speed = parseFloat(localStorage.getItem("speed") || settings().speed);
+  const reviewDue = l.nextReview && l.nextReview <= today();
+  const media = url ? (l.kind === "pdf" ? `<div class="player-box pdf"><iframe src="${url}"></iframe></div>` : `<div class="player-box"><video src="${url}" controls autoplay playsinline></video></div>`)
+    : `<div class="player-box"><div style="text-align:center;padding:30px"><p>${l.protected ? "Esta aula está protegida pelo dono do canal e não pode ser baixada." : "Esta aula ainda não está neste aparelho."}</p><button class="btn sm dl" data-dl="${esc(l.id)}" data-kind="${l.kind}"></button></div></div>`;
+  v.innerHTML = `<div class="row" style="margin-bottom:14px"><button class="btn ghost" id="p-back">← Voltar</button></div>
+    <div class="player-grid"><div>${media}<h1 style="margin-top:16px;font-size:21px">${esc(l.title)}</h1>
+      ${l.caption && l.caption.trim() !== l.title ? `<p class="muted" style="white-space:pre-wrap;max-height:160px;overflow:auto">${esc(l.caption)}</p>` : ""}
+      <label class="field" style="margin-top:12px">Minhas anotações<textarea id="p-note" rows="5" placeholder="Pontos importantes, dúvidas, pegadinhas…">${esc(l.note || "")}</textarea></label></div>
+    <div class="card side-card">
+      <label class="field">Grande área<select id="p-area">${[...D.areas.map((a) => [a.id, a.name]), ["outros", "Outros"]].map(([k, n]) => `<option value="${k}" ${k === l.area ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></label>
+      <label class="field">Tema<select id="p-topic"></select></label>
+      ${l.kind === "video" ? `<div><div class="muted small" style="margin-bottom:6px">Velocidade</div><div class="speeds">${[1, 1.25, 1.5, 1.75, 2, 2.5].map((s) => `<button data-s="${s}" class="${s === speed ? "active" : ""}">${s}x</button>`).join("")}</div></div>` : ""}
+      <div class="muted small">${l.kind === "pdf" ? "PDF" : "Vídeo · " + fmtDur(l.duration)}${l.size ? " · " + fmtBytes(l.size) : ""}</div>
+      <button class="btn ${l.watchedAt ? "" : "primary"} full" id="p-watch">${l.watchedAt ? "✓ Assistida · desmarcar" : "Marcar como assistida"}</button>
+      ${reviewDue ? `<button class="btn full" id="p-review">✓ Revisão feita</button>` : ""}
+      ${l.nextReview ? `<div class="muted small">Próxima revisão: ${fmtD(l.nextReview)}</div>` : ""}
+      <button class="btn full" id="p-q">📝 Questões deste tema</button>
+      ${url ? `<button class="btn ghost sm" id="p-save">Salvar arquivo</button><button class="btn ghost danger sm" id="p-del">Apagar do aparelho</button>` : ""}
+    </div></div>`;
+  const b = $("[data-dl]", v); if (b) renderDl(b, l);
+  const fillTopics = () => { const a = D.areaById[$("#p-area", v).value]; $("#p-topic", v).innerHTML = (a ? a.topics : []).map((t) => `<option value="${t.id}" ${t.id === l.topic ? "selected" : ""}>${esc(t.name)}</option>`).join("") + `<option value="geral" ${l.topic === "geral" ? "selected" : ""}>Geral</option>`; };
+  fillTopics();
+  const save = async (patch) => { const x = await db.get("lessons", id); Object.assign(x, patch); await db.put("lessons", x); Object.assign(l, patch); };
+  $("#p-back", v).onclick = () => show(playerBack);
+  $("#p-area", v).onchange = async (e) => { await save({ area: e.target.value, topic: "geral", src: "manual" }); fillTopics(); toast("Área atualizada"); };
+  $("#p-topic", v).onchange = async (e) => { await save({ topic: e.target.value, src: "manual" }); toast("Tema atualizado"); };
+  let nt; $("#p-note", v).oninput = (e) => { clearTimeout(nt); nt = setTimeout(() => save({ note: e.target.value }), 500); };
+  $("#p-watch", v).onclick = async () => { await markWatched(id, !l.watchedAt); show("player", { id, back: playerBack }); };
+  $("#p-review", v) && ($("#p-review", v).onclick = async () => { await markReviewed(id); toast("Revisão registrada ✓"); show("player", { id, back: playerBack }); });
+  $("#p-q", v).onclick = async () => {
+    const qs = await pickQuestions({ areas: D.areaById[l.area] ? [l.area] : undefined, topics: l.topic !== "geral" ? [l.topic] : undefined }, 10);
+    show("questions", { session: { qids: qs.map((q) => q.id), title: `Questões · ${topicName(l.topic) || areaName(l.area)}` }, back: "player", backParams: { id, back: playerBack }, navAs: "questions" });
+  };
+  $("#p-save", v) && ($("#p-save", v).onclick = () => download(blob, l.filename || `${l.title}.${l.kind === "pdf" ? "pdf" : "mp4"}`));
+  $("#p-del", v) && ($("#p-del", v).onclick = async () => { if (confirm("Apagar o arquivo desta aula do aparelho? Você pode baixar de novo depois.")) { await tg.deleteLessonFile(id); show("player", { id, back: playerBack }); } });
+  const vid = $("video", v);
+  if (vid) {
+    vid.onloadedmetadata = () => { vid.playbackRate = speed; if (l.position > 5 && l.position < vid.duration - 30) { vid.currentTime = l.position; toast("Continuando de onde você parou"); } };
+    vid.onratechange = () => $$(".speeds button", v).forEach((x) => x.classList.toggle("active", +x.dataset.s === vid.playbackRate));
+    $$(".speeds button", v).forEach((x) => x.onclick = () => { vid.playbackRate = +x.dataset.s; localStorage.setItem("speed", x.dataset.s); });
+    vid.onended = async () => { if (!l.watchedAt) { await markWatched(id, true); toast("Aula concluída ✓ — revisão agendada para amanhã"); show("player", { id, back: playerBack }); } };
+    vid.onerror = () => toast("Este aparelho não consegue tocar esse formato de vídeo. Use “Salvar arquivo” e abra num player externo.", true);
+    clearInterval(saveTimer);
+    saveTimer = setInterval(() => { if (!vid.paused) save({ position: vid.currentTime }); }, 10000);
+  }
+});
+onLeave("player", () => {
+  clearInterval(saveTimer);
+  const vid = $("#main video");
+  if (vid) { if (vid.currentTime > 5) db.get("lessons", playerId).then((x) => { if (x) { x.position = vid.currentTime; db.put("lessons", x); } }); vid.pause(); }
+  if (url) { URL.revokeObjectURL(url); url = null; }
+});
+
+export { PLAN_LABEL };

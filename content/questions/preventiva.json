@@ -1,0 +1,278 @@
+[
+{
+ "area": "preventiva", "topic": "estudos", "inst": "Estilo SUS-SP", "region": "SE", "uf": "SP", "year": 2026,
+ "stem": "Um novo teste rápido para tuberculose foi avaliado em 300 pacientes sintomáticos respiratórios, usando a cultura como padrão-ouro. Dos 100 pacientes com cultura positiva, 90 tiveram teste positivo. Dos 200 com cultura negativa, 180 tiveram teste negativo. Assinale a alternativa correta:",
+ "opts": {
+  "A": "Sensibilidade de 90%, especificidade de 90% e valor preditivo positivo de aproximadamente 82%.",
+  "B": "Sensibilidade de 82%, especificidade de 90% e valor preditivo positivo de 90%.",
+  "C": "Sensibilidade de 90%, especificidade de 82% e valor preditivo negativo de 90%.",
+  "D": "Sensibilidade de 90%, especificidade de 90% e valor preditivo positivo de 90%, independentemente da prevalência.",
+  "E": "Sensibilidade de 95% e especificidade de 85%."
+ },
+ "ans": "A",
+ "exp": {
+  "resumo": "Monte a tabela 2 × 2. Doentes (cultura +) = 100: verdadeiros positivos (VP) = 90; falsos negativos (FN) = 10. Não doentes (cultura −) = 200: verdadeiros negativos (VN) = 180; falsos positivos (FP) = 20. Sensibilidade = VP / doentes = 90/100 = 90%. Especificidade = VN / não doentes = 180/200 = 90%. Valor preditivo positivo = VP / todos os positivos = 90 / (90 + 20) = 90/110 ≈ 81,8%. Valor preditivo negativo = VN / todos os negativos = 180 / (180 + 10) = 180/190 ≈ 94,7%. Sensibilidade e especificidade são propriedades do teste. Os valores preditivos DEPENDEM DA PREVALÊNCIA: aqui ela é de 33% (100/300); se a prevalência caísse, o VPP cairia e o VPN subiria.",
+  "alts": {
+   "A": "Correta. S = 90/100; E = 180/200; VPP = 90/110 ≈ 82%.",
+   "B": "Trocou a sensibilidade pelo VPP. Sensibilidade usa o denominador dos doentes (100), não o dos testes positivos (110).",
+   "C": "Especificidade de 82% não corresponde aos dados (é 90%), e o VPN é de cerca de 95%, não 90%.",
+   "D": "O VPP não é 90%, e os valores preditivos dependem da prevalência; não são independentes dela.",
+   "E": "Valores sem relação com a tabela 2 × 2 do enunciado."
+  },
+  "chave": "Sensibilidade = VP/(VP+FN) → bom para rastrear e para descartar (SnNout). Especificidade = VN/(VN+FP) → bom para confirmar (SpPin). VPP e VPN variam com a prevalência: prevalência ↑ → VPP ↑ e VPN ↓."
+ }
+},
+{
+ "area": "preventiva", "topic": "sus", "inst": "Estilo SURCE", "region": "NE", "uf": "CE", "year": 2026,
+ "stem": "Uma secretaria municipal de saúde do interior do Ceará decide ampliar a oferta de consultas e o número de agentes comunitários nas comunidades quilombolas e na periferia urbana, onde os indicadores de saúde são piores, em vez de distribuir os recursos igualmente entre todos os bairros. Essa decisão aplica principalmente qual princípio doutrinário do SUS?",
+ "opts": {
+  "A": "Universalidade.",
+  "B": "Equidade.",
+  "C": "Integralidade.",
+  "D": "Hierarquização.",
+  "E": "Descentralização."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "Os princípios doutrinários (ou ético-políticos) do SUS são universalidade, integralidade e equidade. Os organizativos incluem descentralização com direção única em cada esfera, regionalização, hierarquização e participação da comunidade. A EQUIDADE consiste em tratar desigualmente os desiguais: investir mais onde a necessidade é maior, para reduzir desigualdades em saúde. Priorizar populações vulneráveis e territórios com piores indicadores é a aplicação clássica do princípio.",
+  "alts": {
+   "A": "Universalidade é a garantia de acesso a todas as pessoas, sem discriminação ('saúde é direito de todos'). A decisão não trata de garantir acesso a todos, mas de priorizar quem precisa mais.",
+   "B": "Correta. Distribuir mais recursos a quem tem maior necessidade, para reduzir desigualdades, é equidade.",
+   "C": "Integralidade é ver o indivíduo como um todo e articular ações de promoção, prevenção, tratamento e reabilitação em todos os níveis de complexidade.",
+   "D": "Hierarquização é a organização dos serviços em níveis de complexidade crescente (atenção primária, secundária e terciária) com referência e contrarreferência. É um princípio organizativo.",
+   "E": "Descentralização é a redistribuição de responsabilidades e recursos entre as esferas de governo, com ênfase na municipalização. Também é organizativo."
+  },
+  "chave": "Doutrinários: Universalidade, Integralidade, Equidade (UIE). Organizativos: descentralização, regionalização, hierarquização, participação social. Equidade ≠ igualdade."
+ }
+},
+{
+ "area": "preventiva", "topic": "estudos", "inst": "Estilo AMRIGS", "region": "S", "uf": "RS", "year": 2026,
+ "stem": "Para investigar se o uso de um agrotóxico se associa a um tipo raro de linfoma, pesquisadores da serra gaúcha selecionaram 120 pacientes com o linfoma atendidos em hospitais de referência e 360 pessoas sem a doença, pareadas por idade e sexo, e compararam a exposição prévia ao produto nos dois grupos por meio de entrevistas. Sobre esse estudo, é correto afirmar:",
+ "opts": {
+  "A": "É um estudo de coorte prospectiva, e a medida de associação é o risco relativo.",
+  "B": "É um estudo caso-controle, adequado para doenças raras; a medida de associação é a odds ratio (razão de chances), e o estudo é suscetível a viés de memória.",
+  "C": "É um ensaio clínico randomizado, e a medida de associação é o NNT.",
+  "D": "É um estudo transversal, que permite calcular a incidência do linfoma.",
+  "E": "É um estudo ecológico, porque compara grupos populacionais."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "No estudo caso-controle os participantes são selecionados pelo DESFECHO (doentes = casos; não doentes = controles) e a exposição passada é investigada retrospectivamente. É o desenho mais eficiente para doenças raras ou de latência longa. Como a proporção de casos é definida pelo pesquisador, não é possível calcular incidência nem risco relativo; a medida de associação é a odds ratio (razão de chances), que se aproxima do RR quando a doença é rara. Vieses típicos: viés de memória (os casos tendem a lembrar mais das exposições do que os controles) e viés de seleção dos controles.",
+  "alts": {
+   "A": "Na coorte os participantes são selecionados pela EXPOSIÇÃO (expostos e não expostos) e acompanhados até o desfecho. É ruim para doenças raras e permite calcular incidência e risco relativo.",
+   "B": "Correta. Seleção pelo desfecho + exposição passada = caso-controle; mede-se a odds ratio; atenção ao viés de memória.",
+   "C": "No ensaio clínico o pesquisador ATRIBUI a intervenção (aleatoriamente, se randomizado). Expor pessoas a um agrotóxico seria antiético; aqui só se observou exposições passadas.",
+   "D": "O estudo transversal mede exposição e desfecho no mesmo momento e estima prevalência, não incidência.",
+   "E": "O estudo ecológico usa dados agregados de populações (por exemplo, taxas por município), não dados individuais. Seu viés típico é a falácia ecológica."
+  },
+  "chave": "Coorte: parte da exposição → incidência, RR. Caso-controle: parte do desfecho → OR, bom para doenças raras, viés de memória. Transversal: prevalência, 'fotografia'. Ecológico: dados agregados, falácia ecológica. Ensaio clínico: intervenção atribuída pelo pesquisador."
+ }
+},
+{
+ "area": "preventiva", "topic": "sus", "inst": "Estilo SES-DF", "region": "CO", "uf": "DF", "year": 2026,
+ "stem": "Sobre a participação da comunidade na gestão do SUS, conforme a Lei nº 8.142/1990, é correto afirmar:",
+ "opts": {
+  "A": "As conferências de saúde reúnem-se a cada 2 anos e têm caráter deliberativo sobre o orçamento.",
+  "B": "Os conselhos de saúde têm caráter permanente e deliberativo, e a representação dos usuários é paritária em relação ao conjunto dos demais segmentos (50% de usuários).",
+  "C": "Os conselhos de saúde são apenas consultivos e compostos exclusivamente por gestores.",
+  "D": "A participação da comunidade foi regulamentada pela Lei nº 8.080/1990, que também trata das conferências.",
+  "E": "As conferências de saúde são convocadas exclusivamente pelos conselhos municipais."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "A Lei nº 8.142/1990 trata de dois temas: a participação da comunidade na gestão do SUS e as transferências intergovernamentais de recursos. Ela cria duas instâncias colegiadas em cada esfera de governo. A Conferência de Saúde reúne-se a cada 4 anos, com representação dos vários segmentos sociais, para avaliar a situação de saúde e propor diretrizes para a política de saúde; é convocada pelo Poder Executivo ou, extraordinariamente, pela própria conferência ou pelo conselho. O Conselho de Saúde tem caráter PERMANENTE e DELIBERATIVO, é composto por representantes do governo, prestadores de serviço, profissionais de saúde e usuários, e atua na formulação de estratégias e no controle da execução da política de saúde, inclusive nos aspectos econômicos e financeiros. A representação dos usuários é paritária em relação ao conjunto dos demais segmentos (50% usuários, 25% trabalhadores e 25% gestores/prestadores, conforme a Resolução CNS 453/2012).",
+  "alts": {
+   "A": "As conferências ocorrem a cada 4 anos e têm caráter propositivo (propõem diretrizes); quem delibera de forma permanente é o conselho.",
+   "B": "Correta. Conselho = permanente e deliberativo; usuários = 50% (paridade com os demais segmentos).",
+   "C": "Os conselhos são deliberativos e têm composição plural, com metade de usuários.",
+   "D": "A participação da comunidade aparece como princípio na Lei 8.080, mas os artigos que a regulamentavam foram vetados. A regulamentação veio na Lei 8.142.",
+   "E": "A convocação é feita pelo Poder Executivo ou, extraordinariamente, pela própria conferência ou pelo conselho de saúde."
+  },
+  "chave": "Lei 8.080: condições de promoção, proteção e recuperação; organização e funcionamento do SUS. Lei 8.142: participação da comunidade (conferências a cada 4 anos; conselhos permanentes, deliberativos e paritários) + transferências de recursos."
+ }
+},
+{
+ "area": "preventiva", "topic": "vigil", "inst": "Estilo SES-AM", "region": "N", "uf": "AM", "year": 2026,
+ "stem": "Sobre a notificação de casos de malária no Brasil, segundo a Lista Nacional de Notificação Compulsória, é correto afirmar:",
+ "opts": {
+  "A": "A malária não é doença de notificação compulsória.",
+  "B": "Os casos de malária na região amazônica são de notificação semanal, enquanto os casos na região extra-amazônica são de notificação imediata (em até 24 horas).",
+  "C": "Todos os casos de malária, em qualquer região, são de notificação imediata.",
+  "D": "Apenas os óbitos por malária devem ser notificados.",
+  "E": "A notificação só deve ser feita após a confirmação por PCR."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "A malária é de notificação compulsória em todo o território nacional, mas com periodicidade diferente conforme a região. Na região amazônica (endêmica), onde estão mais de 99% dos casos, a notificação é SEMANAL e se faz pelo sistema próprio (SIVEP-Malária). Na região extra-amazônica (não endêmica), cada caso é um evento inesperado, com risco de reintrodução da transmissão e maior letalidade (por atraso no diagnóstico e menor experiência das equipes); por isso a notificação é IMEDIATA, em até 24 horas, pelo SINAN. Essa diferença costuma ser cobrada nas provas do Norte e nas nacionais.",
+  "alts": {
+   "A": "A malária consta da Lista Nacional de Notificação Compulsória.",
+   "B": "Correta. Região amazônica = semanal (SIVEP-Malária); região extra-amazônica = imediata (24 h).",
+   "C": "Somente na região extra-amazônica a notificação é imediata.",
+   "D": "Todos os casos devem ser notificados, não apenas os óbitos.",
+   "E": "A notificação compulsória é feita diante da SUSPEITA ou confirmação, conforme a doença; não se espera exame confirmatório. O diagnóstico da malária é feito pela gota espessa ou pelo teste rápido."
+  },
+  "chave": "Notificação: suspeita já notifica. Imediata (24 h): eventos de maior risco (por exemplo, raiva, febre amarela, sarampo, cólera, malária fora da Amazônia, óbito por dengue). Malária na Amazônia: semanal."
+ }
+},
+{
+ "area": "preventiva", "topic": "aps", "inst": "Estilo PSU-MG", "region": "SE", "uf": "MG", "year": 2026,
+ "stem": "Homem de 45 anos, assintomático e sem fatores de risco, pede ao médico de família 'um check-up completo' com marcadores tumorais, tomografia de corpo inteiro e testes ergométricos anuais. O médico explica os riscos de exames sem indicação (achados incidentais, cascata de investigações, sobrediagnóstico) e oferece apenas os rastreamentos recomendados para sua idade. Essa atitude exemplifica:",
+ "opts": {
+  "A": "Prevenção primária.",
+  "B": "Prevenção secundária.",
+  "C": "Prevenção terciária.",
+  "D": "Prevenção quaternária.",
+  "E": "Promoção da saúde."
+ },
+ "ans": "D",
+ "exp": {
+  "resumo": "Prevenção quaternária (conceito de Marc Jamoulle) é o conjunto de ações para identificar pessoas em risco de medicalização excessiva, protegê-las de intervenções médicas invasivas ou desnecessárias e sugerir alternativas eticamente aceitáveis. Ou seja, é evitar o dano causado pelo próprio sistema de saúde (iatrogenia). Recusar exames sem indicação em pessoas assintomáticas, evitando sobrediagnóstico, sobretratamento e a cascata de investigações de achados incidentais, é o exemplo clássico. Os demais níveis (Leavell & Clark): primária evita que a doença ocorra (vacinas, saneamento, aconselhamento); secundária detecta precocemente e trata (rastreamento, diagnóstico precoce); terciária reduz sequelas e incapacidades (reabilitação).",
+  "alts": {
+   "A": "Prevenção primária atua antes da doença, sobre os fatores de risco ou com proteção específica (vacinação, cessação do tabagismo). Não é o foco da conduta descrita.",
+   "B": "Os rastreamentos oferecidos são prevenção secundária, mas o eixo da atitude do médico é proteger o paciente de intervenções desnecessárias: prevenção quaternária.",
+   "C": "Prevenção terciária visa reduzir complicações e sequelas de doença já estabelecida (por exemplo, reabilitação após AVC).",
+   "D": "Correta. Evitar sobrediagnóstico e medicalização excessiva = prevenção quaternária.",
+   "E": "Promoção da saúde engloba ações amplas sobre os determinantes sociais e a capacitação das pessoas (Carta de Ottawa), não a proteção contra intervenções desnecessárias."
+  },
+  "chave": "Primária: evitar a doença. Secundária: detectar e tratar cedo (rastreamento). Terciária: reduzir sequelas. Quaternária: evitar iatrogenia e medicalização excessiva."
+ }
+},
+{
+ "area": "preventiva", "topic": "estudos", "inst": "Estilo HCPA/UFRGS", "region": "S", "uf": "RS", "year": 2026,
+ "stem": "Em um ensaio clínico randomizado, a mortalidade em 5 anos foi de 20% no grupo placebo e de 15% no grupo que recebeu um novo hipolipemiante. Sobre os resultados, é correto afirmar:",
+ "opts": {
+  "A": "Risco relativo de 0,75, redução relativa do risco de 25%, redução absoluta do risco de 5% e número necessário para tratar (NNT) de 20.",
+  "B": "Risco relativo de 1,33 e NNT de 5.",
+  "C": "Redução absoluta do risco de 25% e NNT de 4.",
+  "D": "Risco relativo de 0,25 e NNT de 5.",
+  "E": "Redução relativa do risco de 5% e NNT de 25."
+ },
+ "ans": "A",
+ "exp": {
+  "resumo": "Risco no grupo controle (RC) = 20% = 0,20; risco no grupo tratado (RT) = 15% = 0,15. Risco relativo (RR) = RT/RC = 0,15/0,20 = 0,75 (o tratamento reduz o risco a 75% do original). Redução relativa do risco (RRR) = 1 − RR = 0,25 = 25%. Redução absoluta do risco (RAR) = RC − RT = 0,20 − 0,15 = 0,05 = 5%. Número necessário para tratar = 1/RAR = 1/0,05 = 20: é preciso tratar 20 pessoas por 5 anos para evitar uma morte. A RRR costuma 'impressionar' mais em propagandas; a RAR e o NNT traduzem melhor o impacto clínico.",
+  "alts": {
+   "A": "Correta. RR 0,75; RRR 25%; RAR 5%; NNT 20.",
+   "B": "1,33 é o inverso do RR (RC/RT). NNT 5 seria o resultado de uma RAR de 20%.",
+   "C": "Confundiu a redução relativa (25%) com a absoluta (5%). O NNT se calcula com a RAR: 1/0,05 = 20.",
+   "D": "O RR é 0,75; 0,25 é a RRR.",
+   "E": "Inverteu: a RAR é 5% e a RRR é 25%; o NNT é 20."
+  },
+  "chave": "RR = RT/RC. RRR = 1 − RR. RAR = RC − RT. NNT = 1/RAR (NNH = 1/aumento absoluto do risco de dano). Sempre converter a porcentagem em fração antes de dividir."
+ }
+},
+{
+ "area": "preventiva", "topic": "etica", "inst": "Estilo SES-GO", "region": "CO", "uf": "GO", "year": 2026,
+ "stem": "Adolescente de 16 anos, desacompanhada, procura a UBS com corrimento uretral do parceiro e lesão genital. Pede que os pais não sejam informados. Demonstra compreender a sua situação e o tratamento proposto. Não há indícios de violência sexual, de exploração nem de risco à sua vida. Segundo o Código de Ética Médica, a conduta correta é:",
+ "opts": {
+  "A": "Recusar o atendimento até a presença de um responsável legal.",
+  "B": "Atender, tratar e orientar a adolescente, mantendo o sigilo, já que ela tem capacidade de avaliar seu problema e a quebra de sigilo não é necessária para protegê-la.",
+  "C": "Comunicar obrigatoriamente os pais, por se tratar de menor de idade.",
+  "D": "Notificar o Conselho Tutelar em todos os casos de IST em menores de 18 anos.",
+  "E": "Atender, mas registrar no prontuário que o sigilo não se aplica a menores."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "O Código de Ética Médica (art. 74) veda ao médico revelar sigilo profissional relacionado a paciente criança ou adolescente, inclusive a seus pais ou representantes legais, desde que o menor tenha capacidade de discernimento, salvo quando a não revelação possa acarretar dano ao paciente. O ECA e o Ministério da Saúde garantem ao adolescente o direito ao atendimento desacompanhado, com privacidade e confidencialidade. A quebra do sigilo é justificada em situações de risco: violência (incluindo suspeita de abuso ou exploração sexual, que exige notificação e comunicação ao Conselho Tutelar), risco de vida (por exemplo, ideação suicida), uso abusivo de drogas com risco grave, gravidez de risco, ou incapacidade de discernimento. Nesses casos, o adolescente deve ser informado de que o sigilo será quebrado. A presença dos pais não é condição para o atendimento.",
+  "alts": {
+   "A": "Negar atendimento a adolescentes desacompanhados viola o ECA e as normas do MS e afasta os jovens dos serviços de saúde.",
+   "B": "Correta. Adolescente com capacidade de discernimento, sem situação de risco = atendimento com sigilo.",
+   "C": "Ser menor de idade não obriga, por si só, a comunicar os pais; o sigilo do adolescente capaz é protegido pelo art. 74.",
+   "D": "A comunicação ao Conselho Tutelar é obrigatória quando há suspeita ou confirmação de violência ou maus-tratos, não em toda IST de adolescente com vida sexual consentida. (Atenção: em menores de 14 anos, a relação sexual configura estupro de vulnerável, e a notificação é obrigatória.)",
+   "E": "O sigilo se aplica a adolescentes com capacidade de discernimento; o registro deve ser fiel e não pode negar um direito do paciente."
+  },
+  "chave": "Art. 74 do CEM: sigilo do menor capaz, inclusive em relação aos pais, salvo risco de dano. Quebrar sigilo (com ciência do adolescente): violência, risco de vida, abuso de drogas grave, incapacidade de discernimento. < 14 anos com atividade sexual = estupro de vulnerável → notificar."
+ }
+},
+{
+ "area": "preventiva", "topic": "etica", "inst": "Estilo SES-PE", "region": "NE", "uf": "PE", "year": 2026,
+ "stem": "Homem de 32 anos chega ao pronto-socorro de um hospital do Recife com ferimentos por arma de fogo no tórax e morre 30 minutos depois, apesar das manobras de reanimação. Quanto à declaração de óbito (DO), é correto afirmar:",
+ "opts": {
+  "A": "O médico plantonista que atendeu o paciente deve preencher a DO, pois a causa do óbito é evidente.",
+  "B": "Por se tratar de morte por causa externa (violenta), o corpo deve ser encaminhado ao Instituto Médico Legal (IML), e a DO deve ser emitida pelo médico legista, mesmo que o paciente tenha recebido atendimento médico.",
+  "C": "O corpo deve ser encaminhado ao Serviço de Verificação de Óbito (SVO).",
+  "D": "A DO deve ser preenchida pelo familiar responsável no cartório.",
+  "E": "A DO só é necessária se a família solicitar o sepultamento."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "Segundo a Resolução CFM nº 1.779/2005 e as orientações do Ministério da Saúde, nas mortes por causas EXTERNAS (homicídios, suicídios, acidentes, inclusive de trânsito e de trabalho, e mortes suspeitas de violência), a DO é emitida pelo médico do Instituto Médico Legal (ou, onde não houver IML, por médico designado como perito eventual), independentemente do tempo decorrido entre o evento e a morte ou de ter havido assistência médica. O médico assistente não emite a DO nesses casos, porque o corpo precisa de necropsia médico-legal para fins judiciais. Nas mortes NATURAIS: se houve assistência médica, a DO é emitida pelo médico assistente ou substituto; sem assistência, em localidade com SVO, o corpo vai ao SVO; sem SVO, a DO é emitida pelo médico do serviço público mais próximo ou por qualquer médico da localidade.",
+  "alts": {
+   "A": "Mesmo com causa aparentemente evidente e com atendimento médico, a morte violenta exige necropsia médico-legal e DO emitida pelo IML.",
+   "B": "Correta. Causa externa = IML, sempre.",
+   "C": "O SVO esclarece mortes NATURAIS sem assistência médica ou de causa mal definida, não mortes violentas.",
+   "D": "A DO é documento médico, de responsabilidade do médico; o cartório emite a certidão de óbito a partir da DO.",
+   "E": "A DO é obrigatória em todo óbito, também para alimentar o Sistema de Informações sobre Mortalidade (SIM)."
+  },
+  "chave": "Causa externa → IML (sempre). Natural com assistência → médico assistente/substituto. Natural sem assistência → SVO (se houver) ou médico da localidade. A DO alimenta o SIM; a DNV alimenta o SINASC."
+ }
+},
+{
+ "area": "preventiva", "topic": "epidemio", "inst": "Estilo SESPA/UEPA", "region": "N", "uf": "PA", "year": 2026,
+ "stem": "Em um município paraense, em 2025, houve 4.000 nascidos vivos. Ocorreram 60 óbitos de menores de 1 ano: 30 entre 0 e 6 dias de vida, 10 entre 7 e 27 dias e 20 entre 28 dias e 1 ano. Assinale a alternativa correta:",
+ "opts": {
+  "A": "Coeficiente de mortalidade infantil de 15 por 1.000 nascidos vivos, com predomínio do componente neonatal (10 por 1.000), em especial o neonatal precoce (7,5 por 1.000).",
+  "B": "Coeficiente de mortalidade infantil de 60 por 1.000 nascidos vivos.",
+  "C": "Coeficiente de mortalidade infantil de 15 por 1.000, com predomínio do componente pós-neonatal.",
+  "D": "Coeficiente de mortalidade neonatal tardia de 7,5 por 1.000.",
+  "E": "Coeficiente de mortalidade infantil de 1,5%, calculado sobre a população total do município."
+ },
+ "ans": "A",
+ "exp": {
+  "resumo": "Coeficiente (taxa) de mortalidade infantil = óbitos de menores de 1 ano / nascidos vivos × 1.000 = 60/4.000 × 1.000 = 15 por 1.000 NV. Componentes: neonatal precoce (0–6 dias) = 30/4.000 × 1.000 = 7,5; neonatal tardio (7–27 dias) = 10/4.000 × 1.000 = 2,5; neonatal total (0–27 dias) = 40/4.000 × 1.000 = 10; pós-neonatal (28 dias a < 1 ano) = 20/4.000 × 1.000 = 5. O predomínio do componente neonatal, sobretudo o precoce, é o padrão atual no Brasil e reflete principalmente a qualidade da assistência ao pré-natal, ao parto e ao recém-nascido. Componente pós-neonatal elevado sugere más condições socioeconômicas e ambientais (diarreia, infecções respiratórias, desnutrição).",
+  "alts": {
+   "A": "Correta. TMI 15/1.000; neonatal 10; neonatal precoce 7,5; pós-neonatal 5.",
+   "B": "60 é o número absoluto de óbitos, não o coeficiente; é preciso dividir pelos nascidos vivos.",
+   "C": "O valor total está certo, mas o componente predominante é o neonatal (10), não o pós-neonatal (5).",
+   "D": "O neonatal tardio é 2,5 por 1.000; 7,5 é o neonatal precoce.",
+   "E": "O denominador da mortalidade infantil são os nascidos vivos, não a população total."
+  },
+  "chave": "TMI = óbitos < 1 ano / NV × 1.000. Neonatal precoce 0–6 d; tardia 7–27 d; pós-neonatal 28 d–1 ano. Perinatal: óbitos fetais (≥ 22 semanas) + neonatais precoces / (nascidos vivos + óbitos fetais)."
+ }
+},
+{
+ "area": "preventiva", "topic": "trabalho", "inst": "Estilo USP-SP", "region": "SE", "uf": "SP", "year": 2026,
+ "stem": "Trabalhador de 38 anos, com carteira assinada em uma metalúrgica, sofre amputação traumática de falange em prensa durante o expediente. A empresa se recusa a emitir a Comunicação de Acidente de Trabalho (CAT). Assinale a alternativa correta:",
+ "opts": {
+  "A": "Somente a empresa pode emitir a CAT; sem ela, o acidente não pode ser reconhecido.",
+  "B": "Na falta de emissão pela empresa, a CAT pode ser emitida pelo próprio trabalhador, seus dependentes, o sindicato, o médico que o atendeu ou qualquer autoridade pública, sem prazo-limite para esses emissores; além disso, o acidente de trabalho grave é de notificação compulsória no SINAN.",
+  "C": "A CAT deve ser emitida exclusivamente pelo médico do trabalho da empresa.",
+  "D": "Acidentes com amputação de falange não geram CAT, por serem considerados leves.",
+  "E": "A CAT só é exigida se o trabalhador precisar de mais de 15 dias de afastamento."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "A CAT (Lei nº 8.213/1991, art. 22) deve ser emitida pela empresa até o 1º dia útil após o acidente (de imediato em caso de morte). Se a empresa não emitir, podem formalizá-la o próprio acidentado, seus dependentes, a entidade sindical, o médico que o assistiu ou qualquer autoridade pública, e para esses emissores não há prazo. A CAT é necessária para o acesso aos benefícios acidentários (por exemplo, auxílio por incapacidade temporária acidentário, com estabilidade de 12 meses após o retorno). Independentemente da CAT (que tem finalidade previdenciária), o acidente de trabalho GRAVE, com mutilação ou fatal, é de notificação compulsória ao SUS (SINAN), com finalidade de vigilância em saúde do trabalhador.",
+  "alts": {
+   "A": "A lei prevê outros emissores justamente para impedir que a omissão do empregador prejudique o trabalhador.",
+   "B": "Correta. Na omissão da empresa, outros podem emitir a CAT, e o acidente grave é notificado no SINAN.",
+   "C": "Qualquer médico que atendeu o trabalhador pode emitir a CAT, não apenas o médico do trabalho da empresa.",
+   "D": "Todo acidente de trabalho deve gerar CAT, inclusive os sem afastamento. Amputação é acidente grave.",
+   "E": "A CAT é emitida mesmo sem afastamento. Os 15 dias são o marco a partir do qual o benefício passa a ser pago pelo INSS."
+  },
+  "chave": "CAT: empresa até o 1º dia útil (morte: imediato); na omissão, trabalhador, dependentes, sindicato, médico ou autoridade pública. SINAN: acidente de trabalho grave/fatal, acidente com material biológico, intoxicação exógena e outros agravos relacionados ao trabalho."
+ }
+},
+{
+ "area": "preventiva", "topic": "aps", "inst": "Estilo UFBA/SESAB", "region": "NE", "uf": "BA", "year": 2026,
+ "stem": "Na ESF de um bairro de Salvador, a mesma equipe acompanha a família de dona Maria há 8 anos: seu pré-natal, a puericultura dos netos, o controle da hipertensão do marido e o cuidado no fim de vida da sogra. Segundo Bárbara Starfield, esse acompanhamento ao longo do tempo, por uma fonte regular de atenção, com vínculo, corresponde ao atributo:",
+ "opts": {
+  "A": "Acesso de primeiro contato.",
+  "B": "Longitudinalidade.",
+  "C": "Integralidade.",
+  "D": "Coordenação do cuidado.",
+  "E": "Orientação comunitária."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "Starfield descreveu quatro atributos ESSENCIAIS da atenção primária: (1) acesso de primeiro contato: o serviço é a porta de entrada para cada novo problema; (2) LONGITUDINALIDADE: a pessoa é acompanhada pela mesma fonte de cuidado ao longo do tempo, independentemente da presença de doença, com relação de confiança e vínculo; (3) integralidade: a APS reconhece e resolve a maioria das necessidades de saúde, encaminhando o que não pode resolver; (4) coordenação: integração e continuidade da informação entre os pontos de atenção (referência e contrarreferência, prontuário). E três DERIVADOS: orientação familiar, orientação comunitária e competência cultural. O acompanhamento de várias gerações pela mesma equipe ao longo de anos é a expressão típica da longitudinalidade.",
+  "alts": {
+   "A": "O primeiro contato se refere à APS ser a porta de entrada preferencial a cada novo problema, não ao vínculo ao longo do tempo.",
+   "B": "Correta. Fonte regular de cuidado ao longo do tempo, com vínculo = longitudinalidade.",
+   "C": "Integralidade é a capacidade de lidar com a gama ampla de necessidades e oferecer os serviços necessários. O caso enfatiza o tempo e o vínculo, não a abrangência dos serviços.",
+   "D": "Coordenação é a articulação entre os diferentes serviços e níveis de atenção (continuidade da informação).",
+   "E": "Orientação comunitária é um atributo derivado: conhecer as necessidades do território e atuar sobre elas coletivamente."
+  },
+  "chave": "Atributos essenciais da APS: acesso de primeiro contato, longitudinalidade, integralidade, coordenação. Derivados: orientação familiar, orientação comunitária, competência cultural."
+ }
+}
+]

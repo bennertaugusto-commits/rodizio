@@ -1,0 +1,278 @@
+[
+{
+ "area": "cirurgia", "topic": "trauma", "inst": "Estilo SUS-SP", "region": "SE", "uf": "SP", "year": 2026,
+ "stem": "Motociclista de 27 anos, vítima de colisão contra automóvel, chega à sala de trauma com colar cervical. Via aérea pérvia, fala com dificuldade. FR 36 irpm, SatO2 82% com máscara não reinalante, murmúrio vesicular abolido e hipertimpanismo no hemitórax esquerdo, traqueia desviada para a direita, turgência jugular. PA 74 × 40 mmHg, FC 140 bpm. A conduta imediata é:",
+ "opts": {
+  "A": "Solicitar radiografia de tórax em sala para confirmar o diagnóstico antes de qualquer procedimento.",
+  "B": "Realizar descompressão torácica imediata no 4º/5º espaço intercostal, anterior à linha axilar média (ou no 2º EIC na linha hemiclavicular), seguida de drenagem torácica em selo d'água.",
+  "C": "Realizar pericardiocentese subxifoide pela turgência jugular e hipotensão.",
+  "D": "Intubação orotraqueal imediata em sequência rápida e ventilação com pressão positiva antes de abordar o tórax.",
+  "E": "Infundir 2 litros de cristaloide aquecido e reavaliar."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "O quadro é de pneumotórax hipertensivo: desconforto respiratório grave, murmúrio abolido e hipertimpanismo unilateral, desvio contralateral da traqueia, turgência jugular e choque obstrutivo. O diagnóstico é CLÍNICO, e o tratamento não pode esperar exames de imagem. Faz-se a descompressão imediata com agulha/cateter calibroso (ou toracostomia digital) e depois a drenagem torácica definitiva em selo d'água. O ATLS 10ª edição recomenda, em adultos, o 4º ou 5º espaço intercostal, anterior à linha axilar média, porque a parede torácica é mais fina nesse ponto e a taxa de falha é menor que no 2º EIC na linha hemiclavicular (que continua aceitável e é o local de escolha em crianças).",
+  "alts": {
+   "A": "Pedir radiografia antes de descomprimir um pneumotórax hipertensivo é o erro clássico. O paciente pode evoluir para parada cardíaca em atividade elétrica sem pulso enquanto espera o exame.",
+   "B": "Correta. Diagnóstico clínico → descompressão imediata → drenagem torácica.",
+   "C": "No tamponamento cardíaco também há turgência jugular e hipotensão (tríade de Beck), mas o murmúrio vesicular é preservado, sem hipertimpanismo ou desvio de traqueia. Aqui os achados torácicos apontam para pneumotórax.",
+   "D": "Ventilar com pressão positiva antes de descomprimir aumenta a pressão intratorácica, piora o pneumotórax e pode precipitar parada. A descompressão é parte do 'B' do ABCDE e é feita de imediato.",
+   "E": "O choque é obstrutivo; volume isolado não resolve. A prioridade é aliviar a pressão intratorácica."
+  },
+  "chave": "Pneumotórax hipertensivo = diagnóstico clínico. Adulto: 4º/5º EIC anterior à linha axilar média (ATLS 10). Criança: 2º EIC na linha hemiclavicular. Depois, dreno de tórax."
+ }
+},
+{
+ "area": "cirurgia", "topic": "trauma", "inst": "Estilo USP-Ribeirão Preto", "region": "SE", "uf": "SP", "year": 2026,
+ "stem": "Homem de 35 anos, 80 kg, vítima de ferimento por arma branca na coxa com sangramento já controlado por compressão, chega ansioso e confuso. FC 132 bpm, PA 84 × 56 mmHg, FR 32 irpm, enchimento capilar lentificado, diurese escassa após sondagem. Segundo o ATLS, a classe de choque hemorrágico e a perda sanguínea estimada são:",
+ "opts": {
+  "A": "Classe I; até 15% da volemia (até 750 mL).",
+  "B": "Classe II; 15% a 30% (750 a 1.500 mL).",
+  "C": "Classe III; 30% a 40% (1.500 a 2.000 mL), com indicação de hemocomponentes.",
+  "D": "Classe IV; mais de 40%, sem indicação de transfusão até a chegada ao centro cirúrgico.",
+  "E": "Não é choque hemorrágico, pois o sangramento está controlado."
+ },
+ "ans": "C",
+ "exp": {
+  "resumo": "A classificação do ATLS correlaciona sinais clínicos e perda volêmica. Classe I (< 15%): sinais vitais praticamente normais. Classe II (15–30%): taquicardia leve, PA sistólica normal, pressão de pulso diminuída, ansiedade leve. Classe III (30–40%): taquicardia importante, HIPOTENSÃO, confusão/ansiedade, oligúria. Classe IV (> 40%): taquicardia acentuada, hipotensão grave, letargia, anúria. O paciente tem hipotensão, FC > 120, confusão e oligúria: classe III. Na classe III a transfusão de hemocomponentes é geralmente necessária (com o protocolo de transfusão maciça frequentemente ativado). O ATLS 10ª edição recomenda limitar o cristaloide inicial a cerca de 1 litro e iniciar sangue precocemente (concentrado de hemácias, plasma e plaquetas em proporção balanceada), além do ácido tranexâmico nas primeiras 3 horas.",
+  "alts": {
+   "A": "Na classe I a FC é < 100 bpm e a PA, a FR e a diurese são normais; não corresponde ao quadro.",
+   "B": "Na classe II a PA sistólica ainda é normal (compensada por vasoconstrição). Hipotensão é o marco da passagem para a classe III.",
+   "C": "Correta. Hipotensão + taquicardia > 120 + confusão + oligúria = classe III (30–40%), com necessidade de hemocomponentes.",
+   "D": "A classe IV tem perda > 40%, com letargia e anúria. Além disso, nenhuma classe de choque com hipotensão espera o centro cirúrgico para transfundir.",
+   "E": "O controle do sangramento não devolve o volume perdido. Os sinais clínicos mostram um choque hemorrágico já instalado, que precisa de reposição."
+  },
+  "chave": "Hipotensão no trauma = no mínimo classe III. ATLS 10: até 1 L de cristaloide, sangue precoce (1:1:1), ácido tranexâmico em até 3 h, controle do foco de sangramento."
+ }
+},
+{
+ "area": "cirurgia", "topic": "abdome", "inst": "Estilo AMRIGS", "region": "S", "uf": "RS", "year": 2026,
+ "stem": "Mulher de 38 anos refere dor em fossa ilíaca direita há 7 dias, que no início era periumbilical, com febre baixa e inapetência. Está estável, com massa dolorosa palpável em fossa ilíaca direita, sem sinais de peritonite difusa. Leucócitos 16.500/mm³. A tomografia mostra apendicite complicada com abscesso pericecal bem delimitado de 5 cm. A melhor conduta é:",
+ "opts": {
+  "A": "Laparotomia exploradora imediata com apendicectomia e ressecção ileocecal.",
+  "B": "Antibioticoterapia isolada, sem necessidade de qualquer controle de foco.",
+  "C": "Antibioticoterapia associada a drenagem percutânea do abscesso guiada por imagem, com investigação posterior do cólon e eventual apendicectomia de intervalo.",
+  "D": "Alta com analgésicos e retorno ambulatorial em 30 dias.",
+  "E": "Colonoscopia de urgência para afastar neoplasia antes de tratar o abscesso."
+ },
+ "ans": "C",
+ "exp": {
+  "resumo": "Apendicite com evolução arrastada (> 5 dias) que forma plastrão ou abscesso bem delimitado em paciente estável costuma ser tratada sem cirurgia imediata, porque operar nessa fase (com inflamação intensa e tecidos friáveis) aumenta o risco de ressecção ampliada (ileocecal), fístulas e complicações. Abscessos maiores que 3–4 cm devem ser drenados por via percutânea guiada por TC ou US, associando-se antibioticoterapia (cobertura para gram-negativos e anaeróbios). Após a resolução, investiga-se o cólon (especialmente acima de 40 anos), pelo risco de neoplasia mascarada pelo quadro inflamatório, e discute-se a apendicectomia de intervalo, que hoje é seletiva.",
+  "alts": {
+   "A": "A cirurgia imediata fica reservada a pacientes com peritonite difusa, sepse sem controle ou falha do tratamento conservador. No plastrão/abscesso bloqueado ela aumenta a morbidade.",
+   "B": "Antibiótico isolado pode bastar para abscessos pequenos (< 3 cm). Abscesso de 5 cm exige controle do foco com drenagem.",
+   "C": "Correta. Abscesso apendicular bem delimitado em paciente estável → antibiótico + drenagem percutânea; investigar o cólon depois e decidir sobre apendicectomia de intervalo.",
+   "D": "Há infecção intra-abdominal ativa com leucocitose e abscesso; a paciente precisa de tratamento e observação hospitalar.",
+   "E": "A colonoscopia é feita depois da fase aguda (risco de perfuração na vigência de inflamação), não antes de tratar o abscesso."
+  },
+  "chave": "Apendicite: < 72 h = apendicectomia. Plastrão/abscesso tardio em paciente estável = antibiótico ± drenagem percutânea (abscesso > 3–4 cm), colonoscopia posterior e apendicectomia de intervalo seletiva."
+ }
+},
+{
+ "area": "cirurgia", "topic": "abdome", "inst": "Estilo SURCE", "region": "NE", "uf": "CE", "year": 2026,
+ "stem": "Mulher de 44 anos, obesa, apresenta há 36 horas dor contínua em hipocôndrio direito após refeição gordurosa, febre de 38,2 °C e vômitos. Sinal de Murphy positivo. Leucócitos 14.000/mm³, bilirrubinas e enzimas canaliculares normais. A ultrassonografia mostra vesícula distendida, parede de 6 mm, cálculo impactado no infundíbulo e líquido pericolecístico. Sem comorbidades graves. A conduta de escolha é:",
+ "opts": {
+  "A": "Colecistectomia videolaparoscópica precoce, na mesma internação, idealmente nas primeiras 72 horas.",
+  "B": "Antibioticoterapia e alta, com colecistectomia eletiva após 6 a 8 semanas obrigatoriamente.",
+  "C": "Colangiopancreatografia retrógrada endoscópica (CPRE) de urgência.",
+  "D": "Colecistostomia percutânea como tratamento definitivo.",
+  "E": "Ácido ursodesoxicólico para dissolução do cálculo."
+ },
+ "ans": "A",
+ "exp": {
+  "resumo": "O quadro preenche os critérios de Tóquio para colecistite aguda: inflamação local (Murphy, dor em hipocôndrio direito), sinais sistêmicos (febre, leucocitose) e imagem compatível (espessamento da parede, distensão, cálculo impactado, líquido pericolecístico). É uma colecistite leve a moderada em paciente sem comorbidades graves. A colecistectomia videolaparoscópica PRECOCE, na mesma internação (idealmente até 72 horas, aceitável até 7 dias do início dos sintomas), reduz o tempo total de internação, as reinternações e as complicações em comparação com a cirurgia tardia, sem aumentar a conversão ou a lesão de via biliar.",
+  "alts": {
+   "A": "Correta. Colecistite aguda em paciente apto à cirurgia = colecistectomia laparoscópica precoce associada a antibiótico.",
+   "B": "A estratégia de 'esfriar' e operar em 6–8 semanas foi abandonada como regra: nesse intervalo muitos pacientes voltam com nova crise, pancreatite ou coledocolitíase. Ela é reservada a quem chega tardiamente ou com contraindicação temporária.",
+   "C": "CPRE é indicada quando há coledocolitíase/colangite (icterícia, dilatação de colédoco, enzimas canaliculares elevadas). Bilirrubinas e enzimas normais tornam essa hipótese improvável.",
+   "D": "A colecistostomia percutânea é uma ponte para pacientes graves e de alto risco cirúrgico (por exemplo, Tóquio grau III com disfunção orgânica ou idosos muito frágeis), não para uma paciente apta à cirurgia.",
+   "E": "A terapia de dissolução só tem papel em casos muito selecionados de colelitíase assintomática/oligossintomática com cálculos pequenos e radiotransparentes; não trata colecistite aguda."
+  },
+  "chave": "Colecistite aguda: colecistectomia laparoscópica precoce (≤ 72 h – 7 dias). Paciente grave/sem condição cirúrgica: colecistostomia percutânea. Icterícia/colangite: pensar em coledocolitíase → CPRE."
+ }
+},
+{
+ "area": "cirurgia", "topic": "abdome", "inst": "Estilo SES-DF", "region": "CO", "uf": "DF", "year": 2026,
+ "stem": "Homem de 69 anos com colelitíase conhecida é trazido por febre com calafrios, icterícia e dor em hipocôndrio direito há 2 dias. Na admissão está sonolento e confuso, com PA 80 × 50 mmHg que responde parcialmente a volume. Bilirrubina total 7,2 mg/dL (direta 6,0), fosfatase alcalina e GGT muito elevadas. A ultrassonografia mostra colédoco de 13 mm com cálculo distal. A conduta é:",
+ "opts": {
+  "A": "Antibioticoterapia isolada por 14 dias e colecistectomia eletiva.",
+  "B": "Suporte hemodinâmico, antibioticoterapia de amplo espectro e drenagem biliar de urgência, preferencialmente por CPRE com papilotomia.",
+  "C": "Colecistectomia videolaparoscópica de urgência como primeira medida.",
+  "D": "Colangiorressonância eletiva antes de qualquer intervenção.",
+  "E": "Hepaticojejunostomia em Y de Roux de urgência."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "Febre, icterícia e dor em hipocôndrio direito formam a tríade de Charcot (colangite aguda). Somando-se confusão mental e hipotensão forma-se a pêntade de Reynolds, que define colangite grave (Tóquio grau III, com disfunção orgânica). A causa é obstrução biliar (coledocolitíase) com infecção da bile sob pressão. Além de antibiótico e suporte, o tratamento essencial é desobstruir e drenar a via biliar com urgência, idealmente nas primeiras 24 horas e no grau III assim que o paciente estiver minimamente estabilizado. A CPRE com papilotomia e extração do cálculo (ou colocação de prótese) é a via de escolha; a drenagem trans-hepática percutânea é a alternativa quando a CPRE não é possível. A colecistectomia é feita depois, em momento oportuno.",
+  "alts": {
+   "A": "Antibiótico sem drenagem pode bastar em parte dos casos leves (grau I), mas na colangite grave a obstrução mantém a sepse e a mortalidade é alta sem drenagem.",
+   "B": "Correta. Pêntade de Reynolds = colangite grave → ressuscitação + antibiótico + drenagem biliar de urgência (CPRE).",
+   "C": "Operar um paciente séptico e instável sem drenar a via biliar é arriscado e não trata o colédoco obstruído. A colecistectomia vem após a resolução do quadro.",
+   "D": "A colangiorressonância é útil para confirmar coledocolitíase em casos de probabilidade intermediária. Aqui a probabilidade é alta (colédoco dilatado com cálculo visível e colangite), e o paciente precisa de intervenção terapêutica, não de mais exames.",
+   "E": "Derivações biliodigestivas são cirurgias eletivas para situações específicas (estenoses, cálculos primários múltiplos, colédoco muito dilatado), não para o paciente séptico."
+  },
+  "chave": "Charcot (febre + icterícia + dor) = colangite. Reynolds (+ confusão + hipotensão) = colangite grave → drenagem biliar urgente (CPRE)."
+ }
+},
+{
+ "area": "cirurgia", "topic": "parede", "inst": "Estilo SES-PA", "region": "N", "uf": "PA", "year": 2026,
+ "stem": "Mulher de 62 anos, multípara, refere abaulamento pequeno, indolor e redutível na raiz da coxa direita, abaixo do ligamento inguinal e medial à artéria femoral, há 4 meses. O exame confirma hérnia femoral redutível, sem sinais de encarceramento. Qual é a conduta mais adequada?",
+ "opts": {
+  "A": "Conduta expectante, pois hérnias assintomáticas redutíveis não devem ser operadas.",
+  "B": "Uso de funda herniária como tratamento definitivo.",
+  "C": "Correção cirúrgica eletiva precoce, pelo alto risco de encarceramento e estrangulamento.",
+  "D": "Correção apenas se a hérnia ultrapassar 5 cm.",
+  "E": "Ultrassonografia anual para acompanhar o crescimento."
+ },
+ "ans": "C",
+ "exp": {
+  "resumo": "A hérnia femoral protrui pelo canal femoral, abaixo do ligamento inguinal e medial à veia femoral. É mais comum em mulheres (embora a hérnia inguinal indireta continue sendo a hérnia mais frequente também no sexo feminino). Seu colo é estreito e pouco distensível, limitado pelo ligamento lacunar, pelo ligamento inguinal e pelo ligamento pectíneo (de Cooper); por isso tem o MAIOR risco de encarceramento e estrangulamento entre as hérnias da virilha, chegando a cerca de 40% dos casos que se apresentam já complicados. Assim, a hérnia femoral deve ser operada ao diagnóstico, mesmo que assintomática, ao contrário da hérnia inguinal pouco sintomática no homem, para a qual a conduta expectante vigiada é aceitável.",
+  "alts": {
+   "A": "A conduta expectante ('watchful waiting') é aceita para hérnia INGUINAL oligossintomática em homens. Para a hérnia femoral não, pelo risco elevado de estrangulamento.",
+   "B": "A funda não corrige o defeito e não está indicada como tratamento definitivo; na hérnia femoral é ainda menos adequada.",
+   "C": "Correta. Hérnia femoral = cirurgia eletiva precoce (correção com tela, por via aberta ou videolaparoscópica).",
+   "D": "O risco de encarceramento não depende do tamanho do saco herniário, e sim do colo estreito; hérnias femorais pequenas também estrangulam.",
+   "E": "Acompanhamento por imagem não reduz o risco de complicação nem substitui a correção."
+  },
+  "chave": "Hérnia femoral: mulher, abaixo do ligamento inguinal, medial aos vasos femorais, colo estreito → maior risco de estrangulamento → operar sempre. Hérnia de Richter: pinçamento de parte da borda antimesentérica, pode estrangular sem obstrução."
+ }
+},
+{
+ "area": "cirurgia", "topic": "queimad", "inst": "Estilo PSU-MG", "region": "SE", "uf": "MG", "year": 2026,
+ "stem": "Homem de 40 anos, 70 kg, sofreu queimadura por chama às 14h. Chega ao hospital às 16h com queimaduras de 2º grau profundo e 3º grau somando 30% da superfície corporal e eritema (1º grau) em mais 10%. Sobre a reposição volêmica inicial, é correto afirmar:",
+ "opts": {
+  "A": "Deve-se considerar 40% de superfície corporal queimada no cálculo, incluindo as áreas de 1º grau.",
+  "B": "Metade do volume calculado deve ser infundida nas primeiras 8 horas contadas a partir da chegada ao hospital.",
+  "C": "O cálculo considera apenas as áreas de 2º e 3º grau, metade do volume calculado deve correr até as 22h (8 horas a partir da queimadura) e a infusão é titulada pela diurese, com alvo de 0,5 mL/kg/h no adulto.",
+  "D": "O fluido de escolha nas primeiras 24 horas é a albumina 20%.",
+  "E": "Os parâmetros hemodinâmicos não alteram o volume calculado, que deve ser seguido rigidamente."
+ },
+ "ans": "C",
+ "exp": {
+  "resumo": "As fórmulas de reposição para queimaduras (Parkland: 4 mL × kg × %SCQ; ATLS 10ª edição: ponto de partida de 2 mL × kg × %SCQ em adultos com queimaduras térmicas) usam apenas as áreas de 2º e 3º grau; as áreas de 1º grau (eritema) não entram no cálculo. O fluido recomendado é o Ringer lactato. Metade do volume é infundida nas primeiras 8 horas contadas a partir do MOMENTO DA QUEIMADURA (não da chegada ao hospital); se o paciente chegou 2 horas depois, essa metade deve correr nas 6 horas restantes. A outra metade corre nas 16 horas seguintes. A fórmula é só uma estimativa inicial: a reposição é titulada pelo débito urinário (0,5 mL/kg/h em adultos; 1 mL/kg/h em crianças < 30 kg; 1–1,5 mL/kg/h na queimadura elétrica).",
+  "alts": {
+   "A": "Queimaduras de 1º grau não causam extravasamento capilar relevante e não entram no cálculo da SCQ para reposição. A SCQ a considerar é 30%.",
+   "B": "As 8 horas são contadas a partir da hora da queimadura. Contar a partir da chegada atrasa a reposição exatamente na fase de maior perda.",
+   "C": "Correta. Só 2º e 3º grau; metade em 8 horas a partir da queimadura (até as 22h); titular pela diurese de 0,5 mL/kg/h.",
+   "D": "Cristaloide (Ringer lactato) é o fluido de escolha inicial. Coloides podem ser considerados como resgate após as primeiras 12–24 horas em casos selecionados.",
+   "E": "Seguir a fórmula sem titular pela resposta leva tanto à sub-reposição quanto à hiper-reposição ('fluid creep'), com síndrome compartimental abdominal, edema pulmonar e aprofundamento das lesões."
+  },
+  "chave": "Queimado: só 2º e 3º grau no cálculo; Ringer lactato; metade nas primeiras 8 h DA QUEIMADURA; titular pela diurese (adulto 0,5 mL/kg/h; criança 1 mL/kg/h; elétrica 1–1,5 mL/kg/h). Parkland = 4 mL; ATLS 10 = 2 mL (adulto, térmica)."
+ }
+},
+{
+ "area": "cirurgia", "topic": "digestivo", "inst": "Estilo SES-PE", "region": "NE", "uf": "PE", "year": 2026,
+ "stem": "Homem de 55 anos, etilista, com cirrose Child-Pugh B, chega com hematêmese volumosa há 1 hora. PA 92 × 60 mmHg, FC 112 bpm. Após dois acessos calibrosos e reposição volêmica criteriosa, qual é a conduta adequada enquanto se prepara a endoscopia?",
+ "opts": {
+  "A": "Propranolol endovenoso em dose alta e transfusão para manter hemoglobina acima de 10 g/dL.",
+  "B": "Vasoconstritor esplâncnico (terlipressina, octreotida ou somatostatina), antibioticoprofilaxia (por exemplo, ceftriaxona) e endoscopia digestiva alta em até 12 horas para ligadura elástica.",
+  "C": "Omeprazol endovenoso isolado e endoscopia eletiva em 48 horas.",
+  "D": "Passagem imediata do balão de Sengstaken-Blakemore em todos os pacientes, antes da endoscopia.",
+  "E": "Shunt portossistêmico intra-hepático transjugular (TIPS) como primeira medida, antes de qualquer tratamento clínico."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "Hemorragia digestiva alta em cirrótico deve ser tratada como varicosa até prova em contrário. O manejo baseado em evidência (Baveno VII) inclui: (1) reposição volêmica criteriosa e transfusão restritiva, com alvo de hemoglobina entre 7 e 8 g/dL, porque a hipertransfusão aumenta a pressão portal e o ressangramento; (2) vasoconstritor esplâncnico iniciado o mais cedo possível, mesmo antes da endoscopia (terlipressina, octreotida ou somatostatina), mantido por 2 a 5 dias; (3) antibioticoprofilaxia (ceftriaxona 1 g/dia por até 7 dias), que reduz infecção, ressangramento e mortalidade; (4) endoscopia em até 12 horas, com ligadura elástica das varizes esofágicas. Em pacientes de alto risco (Child C < 14 ou Child B > 7 com sangramento ativo na endoscopia), considera-se TIPS precoce (em até 72 horas).",
+  "alts": {
+   "A": "Betabloqueador não seletivo é usado na profilaxia primária e secundária, não no sangramento agudo, em que pode piorar a hipotensão. Hemoglobina > 10 g/dL é um alvo excessivo, que aumenta o ressangramento.",
+   "B": "Correta. Vasoativo + antibiótico profilático + endoscopia ≤ 12 h com ligadura elástica.",
+   "C": "O IBP pode ser iniciado enquanto a causa não está definida, mas não trata hipertensão portal. Endoscopia em 48 horas é tardia para hemorragia varicosa.",
+   "D": "O balão é uma ponte temporária (até 24 horas) para hemorragia refratária ao tratamento clínico e endoscópico, com risco de complicações graves como ruptura esofágica e aspiração. Não é usado de rotina.",
+   "E": "O TIPS é resgate para hemorragia refratária ou estratégia 'precoce' em pacientes de alto risco APÓS tratamento clínico e endoscópico, não a primeira medida."
+  },
+  "chave": "HDA varicosa: vasoativo precoce + ceftriaxona + EDA ≤ 12 h (ligadura) + transfusão restritiva (Hb 7–8). Profilaxia secundária: betabloqueador não seletivo + ligadura seriada."
+ }
+},
+{
+ "area": "cirurgia", "topic": "cabeca", "inst": "Estilo HCPA/UFRGS", "region": "S", "uf": "RS", "year": 2026,
+ "stem": "Mulher de 42 anos, eutireoidiana (TSH normal), tem nódulo tireoidiano de 2,3 cm, sólido e isoecoico, com margens regulares e sem microcalcificações (classificação ACR TI-RADS 3). A punção aspirativa por agulha fina (PAAF) foi classificada como Bethesda II. Qual é a conduta mais adequada?",
+ "opts": {
+  "A": "Tireoidectomia total.",
+  "B": "Lobectomia diagnóstica.",
+  "C": "Seguimento clínico e ultrassonográfico, sem cirurgia, salvo crescimento significativo, sintomas compressivos ou mudança das características ultrassonográficas.",
+  "D": "Iodo radioativo para reduzir o nódulo.",
+  "E": "Repetir a PAAF em 1 mês obrigatoriamente."
+ },
+ "ans": "C",
+ "exp": {
+  "resumo": "O sistema Bethesda classifica a citologia tireoidiana em seis categorias: I não diagnóstico; II benigno; III atipia de significado indeterminado; IV neoplasia folicular; V suspeito de malignidade; VI maligno. O risco de malignidade da categoria II é muito baixo (cerca de 0–3%). Num nódulo benigno sem sintomas compressivos nem preocupação estética, a conduta é seguimento clínico e ultrassonográfico (por exemplo, nova US em 12–24 meses), sem cirurgia. Repetir a PAAF é indicado se houver crescimento significativo (aumento > 20% em duas dimensões com aumento mínimo de 2 mm, ou > 50% do volume) ou aparecimento de características suspeitas.",
+  "alts": {
+   "A": "Tireoidectomia total é a conduta para câncer com indicação de cirurgia ampla (tumores > 4 cm, extensão extratireoidiana, metástases) ou bócio multinodular compressivo, não para nódulo benigno assintomático.",
+   "B": "A lobectomia diagnóstica é considerada em Bethesda III/IV (indeterminados), de acordo com o risco e os testes moleculares disponíveis, não em Bethesda II.",
+   "C": "Correta. Bethesda II = seguimento clínico e ultrassonográfico; cirurgia apenas por compressão, estética, crescimento ou mudança suspeita.",
+   "D": "O iodo radioativo é usado no hipertireoidismo (nódulo autônomo tóxico, Graves, bócio tóxico) e na ablação pós-tireoidectomia por câncer, não em nódulo benigno com eutireoidismo.",
+   "E": "Não há necessidade de repetir a PAAF precocemente num resultado benigno com US de baixo/intermediário risco. Repete-se em caso de crescimento ou mudança das características."
+  },
+  "chave": "Bethesda: I repetir PAAF; II seguimento; III repetir PAAF/molecular/lobectomia; IV lobectomia diagnóstica (ou molecular); V e VI cirurgia. Nódulo 'quente' na cintilografia (TSH baixo) quase nunca é maligno."
+ }
+},
+{
+ "area": "cirurgia", "topic": "periop", "inst": "Estilo SES-GO", "region": "CO", "uf": "GO", "year": 2026,
+ "stem": "Homem de 60 anos, portador de prótese valvar mecânica em posição mitral, em uso de varfarina (INR 2,8), será submetido a colectomia eletiva por adenocarcinoma de cólon. Qual é a conduta perioperatória mais adequada quanto à anticoagulação?",
+ "opts": {
+  "A": "Manter a varfarina até o dia da cirurgia.",
+  "B": "Suspender a varfarina cerca de 5 dias antes e fazer ponte com heparina (HBPM terapêutica ou HNF), suspendendo a HBPM 24 horas antes da cirurgia e reintroduzindo a anticoagulação após a hemostasia estar garantida.",
+  "C": "Suspender a varfarina 5 dias antes, sem ponte, pois o risco tromboembólico é baixo.",
+  "D": "Substituir a varfarina por rivaroxabana no perioperatório.",
+  "E": "Suspender a varfarina 24 horas antes e administrar vitamina K na indução anestésica."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "O manejo perioperatório da anticoagulação pondera o risco de sangramento da cirurgia e o risco tromboembólico do paciente. A colectomia tem risco de sangramento que exige a interrupção da varfarina. Prótese mecânica em posição MITRAL é condição de alto risco tromboembólico, e nesses pacientes (assim como em próteses aórticas com outros fatores de risco, AVC recente ou tromboembolismo venoso recente) recomenda-se a ponte com heparina. A varfarina é suspensa cerca de 5 dias antes (meia-vida longa); inicia-se a HBPM em dose terapêutica quando o INR cai abaixo do alvo, suspendendo-a 24 horas antes da cirurgia (ou a HNF 4–6 horas antes); a anticoagulação é reintroduzida 24–72 horas depois, conforme a hemostasia.",
+  "alts": {
+   "A": "Operar com INR terapêutico numa colectomia expõe o paciente a sangramento grave. A varfarina só é mantida em procedimentos de baixo risco hemorrágico (por exemplo, extrações dentárias simples, catarata, alguns procedimentos dermatológicos).",
+   "B": "Correta. Prótese mitral mecânica = alto risco tromboembólico → ponte com heparina.",
+   "C": "Sem ponte é a conduta para a maioria dos pacientes com FA (estudo BRIDGE), mas não para prótese mecânica mitral, cujo risco de trombose de prótese é alto.",
+   "D": "Os anticoagulantes orais diretos são contraindicados em próteses valvares mecânicas (estudo RE-ALIGN: mais trombose e sangramento com dabigatrana).",
+   "E": "Suspender na véspera não basta para normalizar o INR, e a vitamina K em dose alta dificulta a reanticoagulação, aumentando o risco de trombose da prótese no pós-operatório."
+  },
+  "chave": "Ponte com heparina: prótese mecânica mitral (ou aórtica com fatores de risco), AVC/AIT recente, TEV nos últimos 3 meses, trombofilia grave. FA sem esses fatores: suspender sem ponte. DOAC é contraindicado em prótese mecânica."
+ }
+},
+{
+ "area": "cirurgia", "topic": "uro", "inst": "Estilo SES-AM", "region": "N", "uf": "AM", "year": 2026,
+ "stem": "Adolescente de 15 anos acorda com dor súbita e intensa no testículo esquerdo há 3 horas, acompanhada de náuseas e vômitos. Ao exame, o testículo esquerdo está elevado, horizontalizado, muito doloroso, e o reflexo cremastérico está ausente desse lado. A elevação do testículo não alivia a dor (sinal de Prehn negativo). A conduta é:",
+ "opts": {
+  "A": "Antibioticoterapia para epididimite e reavaliação em 48 horas.",
+  "B": "Exploração cirúrgica escrotal imediata, com distorção e orquidopexia bilateral (ou orquiectomia se o testículo for inviável).",
+  "C": "Aguardar o Doppler, que deve ser feito em até 24 horas antes de qualquer decisão.",
+  "D": "Analgesia e observação, pois a torção de apêndice testicular é a hipótese mais provável.",
+  "E": "Tentativa de distorção manual e alta sem cirurgia se a dor melhorar."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "Dor escrotal súbita e intensa em adolescente, com testículo elevado e horizontalizado ('em badalo de sino'), reflexo cremastérico ausente e sinal de Prehn negativo, é torção do cordão espermático até prova em contrário. É uma emergência: a taxa de salvamento é de cerca de 90% se a distorção ocorrer em até 6 horas e cai drasticamente após 12–24 horas. Diante de quadro clínico típico, a exploração cirúrgica não deve ser adiada para exames. O Doppler é útil apenas nos casos duvidosos e se não atrasar a cirurgia. Na cirurgia distorce-se o testículo, avalia-se a viabilidade e faz-se orquidopexia bilateral, porque a anomalia anatômica (badalo de sino) costuma ser bilateral. Testículo necrótico é removido.",
+  "alts": {
+   "A": "A epididimite tem início mais gradual, febre e sintomas urinários, reflexo cremastérico presente e sinal de Prehn positivo (alívio com a elevação). Tratar como epididimite uma torção leva à perda do testículo.",
+   "B": "Correta. Clínica típica de torção = exploração cirúrgica imediata, distorção e orquidopexia bilateral.",
+   "C": "Esperar até 24 horas pelo exame é incompatível com a janela de viabilidade testicular. O Doppler só se justifica em casos duvidosos e quando não atrasa o tratamento.",
+   "D": "A torção de apêndice testicular (hidátide de Morgagni) costuma ter dor mais localizada no polo superior, às vezes com o 'sinal do ponto azul', e reflexo cremastérico presente.",
+   "E": "A distorção manual (no sentido 'de abrir um livro', de medial para lateral) pode ser tentada enquanto se prepara a cirurgia, mas não substitui a exploração e a orquidopexia."
+  },
+  "chave": "Torção testicular: dor súbita, cremastérico ausente, Prehn negativo, testículo horizontalizado → cirurgia em < 6 h, orquidopexia bilateral. Epididimite: gradual, febre, Prehn positivo."
+ }
+},
+{
+ "area": "cirurgia", "topic": "abdome", "inst": "Estilo UNIFESP", "region": "SE", "uf": "SP", "year": 2026,
+ "stem": "Mulher de 58 anos, com histerectomia e colecistectomia abertas no passado, apresenta há 24 horas dor abdominal em cólica, vômitos, distensão e parada de eliminação de gases. Está afebril, FC 92 bpm, abdome distendido, timpânico, discretamente doloroso difusamente, sem defesa nem descompressão dolorosa. Leucócitos 9.800/mm³, lactato normal. A tomografia mostra distensão de alças de delgado com ponto de transição em íleo, sem sinais de isquemia, pneumatose ou líquido livre significativo. A melhor conduta inicial é:",
+ "opts": {
+  "A": "Laparotomia de urgência para lise de bridas.",
+  "B": "Tratamento conservador: jejum, sonda nasogástrica aberta, hidratação venosa e correção de eletrólitos, podendo-se usar contraste hidrossolúvel oral, com reavaliações seriadas e indicação cirúrgica se houver piora ou ausência de resolução em 48–72 horas.",
+  "C": "Colonoscopia descompressiva.",
+  "D": "Alta com procinéticos e laxativos.",
+  "E": "Antibioticoterapia de amplo espectro isolada."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "Obstrução de intestino delgado em paciente com cirurgias abdominais prévias é, na grande maioria das vezes, causada por bridas (aderências). Na ausência de sinais de sofrimento de alça (febre, taquicardia, dor contínua e desproporcional, peritonite, leucocitose, lactato elevado, sinais tomográficos de isquemia), a conduta inicial é o tratamento conservador, que resolve 70–90% dos casos: jejum, descompressão por sonda nasogástrica, hidratação e correção hidroeletrolítica. O contraste hidrossolúvel (diatrizoato) tem valor diagnóstico e terapêutico: se chegar ao cólon em 24 horas, prediz resolução sem cirurgia. Sem melhora em 48–72 horas ou com qualquer sinal de complicação, indica-se cirurgia.",
+  "alts": {
+   "A": "A cirurgia imediata é para obstruções com sinais de estrangulamento/isquemia ou obstrução em alça fechada, não para quadro estável sem sinais de complicação.",
+   "B": "Correta. Obstrução por bridas sem sinais de isquemia = tratamento conservador vigiado com contraste hidrossolúvel, operando se falhar.",
+   "C": "A colonoscopia descompressiva é usada no volvo de sigmoide e na pseudo-obstrução colônica (síndrome de Ogilvie), não na obstrução de delgado.",
+   "D": "Procinéticos são contraindicados na obstrução mecânica, e a paciente precisa de internação e vigilância.",
+   "E": "Antibióticos não tratam a obstrução e não são indicados sem infecção ou isquemia."
+  },
+  "chave": "Obstrução por bridas sem sinais de alarme: SNG + jejum + hidratação + contraste hidrossolúvel; cirurgia se não resolver em 48–72 h ou se surgirem sinais de isquemia. Sem cirurgia prévia: pensar em hérnia ou tumor."
+ }
+}
+]

@@ -1,0 +1,278 @@
+[
+{
+ "area": "pediatria", "topic": "resp", "inst": "Estilo SUS-SP", "region": "SE", "uf": "SP", "year": 2026,
+ "stem": "Lactente de 4 meses, nascido a termo e previamente hígido, apresenta há 3 dias coriza e tosse, que evoluíram com taquipneia (FR 58 irpm), tiragem subcostal leve, sibilos e estertores difusos. Afebril, aceitando bem o seio materno, SatO2 95% em ar ambiente. É julho e há surto de vírus sincicial respiratório na região. A conduta mais adequada é:",
+ "opts": {
+  "A": "Nebulização com salbutamol de horário e prednisolona oral por 5 dias.",
+  "B": "Medidas de suporte (lavagem nasal com soro fisiológico, manutenção da hidratação e da alimentação), orientação sobre sinais de alarme e reavaliação, sem broncodilatador ou corticoide de rotina.",
+  "C": "Internação para oxigenoterapia e antibioticoterapia com amoxicilina.",
+  "D": "Radiografia de tórax e hemograma obrigatórios antes de definir a conduta.",
+  "E": "Nebulização com adrenalina e alta imediata após uma dose."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "Bronquiolite viral aguda (principalmente pelo VSR) é diagnóstico clínico: lactente < 2 anos com pródromo de vias aéreas superiores evoluindo com taquipneia, sibilos e/ou estertores, com pico nos meses frios. O tratamento é de SUPORTE: desobstrução nasal, hidratação e nutrição adequadas e oxigênio quando a saturação estiver persistentemente abaixo de 90–92%. As diretrizes (AAP, SBP) NÃO recomendam broncodilatadores, corticoides, adrenalina, antibióticos ou fisioterapia respiratória de rotina, porque não mudam a evolução. Este lactente tem doença leve (bom estado, alimentando-se, sem hipoxemia) e pode ser tratado em casa, com orientação sobre sinais de alarme: piora do esforço respiratório, apneia, recusa alimentar, cianose, letargia. São fatores de risco para gravidade: prematuridade, idade < 3 meses, cardiopatia e doença pulmonar crônica.",
+  "alts": {
+   "A": "Salbutamol e corticoide não reduzem internação nem tempo de doença na bronquiolite, e expõem o lactente a efeitos adversos (taquicardia, hiperglicemia). Essa é a prescrição do lactente sibilante recorrente/asma, não da bronquiolite.",
+   "B": "Correta. Suporte + orientação de sinais de alarme. Nenhum medicamento de rotina.",
+   "C": "Com SatO2 de 95% e boa aceitação alimentar não há indicação de internação. A bronquiolite é viral; antibiótico só se houver complicação bacteriana documentada (por exemplo, otite média aguda).",
+   "D": "Exames complementares rotineiros não mudam a conduta nos casos típicos e aumentam o uso indevido de antibióticos (atelectasias confundidas com pneumonia).",
+   "E": "A adrenalina nebulizada não tem benefício consistente e não é recomendada de rotina na bronquiolite."
+  },
+  "chave": "Bronquiolite = suporte. Internar se SatO2 < 90–92%, desconforto importante, apneia, desidratação/recusa alimentar ou fatores de risco. Prevenção: palivizumabe/nirsevimabe em grupos de risco e vacina VSR na gestante."
+ }
+},
+{
+ "area": "pediatria", "topic": "gastroped", "inst": "Estilo SURCE", "region": "NE", "uf": "CE", "year": 2026,
+ "stem": "Criança de 18 meses, 10 kg, com diarreia aquosa há 2 dias e vômitos ocasionais. Ao exame: irritada, olhos fundos, bebe água avidamente quando oferecida, sinal da prega desaparece lentamente, pulso cheio, enchimento capilar de 2 segundos. Segundo o manejo da diarreia aguda do Ministério da Saúde, a conduta é:",
+ "opts": {
+  "A": "Plano A: soro de reidratação oral após cada evacuação em casa e retorno se piorar.",
+  "B": "Plano B: terapia de reidratação oral na unidade de saúde, com 50 a 100 mL/kg de solução de reidratação oral em 4 a 6 horas, reavaliando com frequência.",
+  "C": "Plano C: hidratação venosa imediata com expansão de 20 mL/kg.",
+  "D": "Jejum de 12 horas e loperamida.",
+  "E": "Antibioticoterapia empírica com ciprofloxacino e alta."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "A avaliação do estado de hidratação do MS/OMS considera o estado geral, os olhos, as lágrimas, a sede, o sinal da prega, o pulso e o enchimento capilar. Dois ou mais sinais do grupo intermediário caracterizam DESIDRATAÇÃO (algum grau): irritado/inquieto, olhos fundos, sede intensa (bebe avidamente), sinal da prega desaparece lentamente, enchimento capilar de 3 a 5 segundos em algumas versões. É o caso desta criança. A conduta é o Plano B: reidratação oral NA UNIDADE com solução de reidratação oral, 50 a 100 mL/kg em 4 a 6 horas, oferecida em pequenos volumes e com frequência, reavaliando continuamente. Quando a criança estiver hidratada, passa ao Plano A (manutenção em casa). Se piorar ou não conseguir ingerir, considera-se gastróclise ou o Plano C.",
+  "alts": {
+   "A": "O Plano A é para crianças SEM desidratação (alertas, olhos normais, bebem normalmente, prega desaparecendo rapidamente). Aqui há sinais de desidratação.",
+   "B": "Correta. Desidratação (algum grau) = Plano B: SRO 50–100 mL/kg em 4–6 h na unidade de saúde.",
+   "C": "O Plano C é para desidratação GRAVE: letargia/inconsciência, olhos muito fundos, incapacidade de beber, prega desaparecendo muito lentamente, pulso fraco ou ausente, enchimento > 5 s. Não é o caso.",
+   "D": "O jejum é contraindicado: a alimentação deve ser mantida para evitar desnutrição. Loperamida é contraindicada em crianças pequenas pelo risco de íleo paralítico e depressão do SNC.",
+   "E": "Antibiótico só está indicado na diarreia com sangue (disenteria) com comprometimento do estado geral, cólera grave ou imunossupressão. A maioria das diarreias infantis é viral."
+  },
+  "chave": "Plano A: sem desidratação (casa). Plano B: desidratação — SRO 50–100 mL/kg em 4–6 h na unidade. Plano C: grave — hidratação venosa. Zinco por 10–14 dias em < 5 anos. Manter a alimentação."
+ }
+},
+{
+ "area": "pediatria", "topic": "nutri", "inst": "Estilo SESPA/UEPA", "region": "N", "uf": "PA", "year": 2026,
+ "stem": "Criança de 2 anos, ribeirinha, é internada com desnutrição aguda grave (edema bilateral de pés e pernas, lesões de pele descamativas, cabelos finos e despigmentados), apatia e hipotermia (35,4 °C). Glicemia capilar 52 mg/dL. Segundo os 10 passos da OMS para o tratamento da desnutrição grave, qual medida NÃO deve ser adotada na fase inicial de estabilização?",
+ "opts": {
+  "A": "Corrigir a hipoglicemia com solução glicosada e iniciar a dieta com fórmula F-75 em pequenos volumes frequentes.",
+  "B": "Aquecer a criança (contato pele a pele, cobertores) e prevenir a hipotermia.",
+  "C": "Iniciar antibioticoterapia de amplo espectro mesmo sem foco infeccioso evidente.",
+  "D": "Iniciar sulfato ferroso em dose terapêutica no primeiro dia de internação.",
+  "E": "Corrigir deficiências de micronutrientes, como vitamina A, zinco e cobre."
+ },
+ "ans": "D",
+ "exp": {
+  "resumo": "O protocolo da OMS (10 passos) divide o tratamento da desnutrição grave em estabilização (cerca dos primeiros 7 dias) e reabilitação. Na estabilização tratam-se as ameaças imediatas: (1) hipoglicemia; (2) hipotermia; (3) desidratação, com cautela e com ReSoMal, preferencialmente por via oral; (4) distúrbios eletrolíticos (potássio e magnésio); (5) infecção, com antibiótico empírico, pois a criança desnutrida frequentemente não tem febre nem leucocitose; (6) micronutrientes, EXCETO ferro; (7) início cauteloso da alimentação com F-75. O ferro só é introduzido na fase de REABILITAÇÃO, quando a criança começa a ganhar peso. Na fase aguda ele piora o estresse oxidativo e favorece o crescimento bacteriano, porque a capacidade de ligação da transferrina está reduzida e o ferro livre fica disponível para os patógenos.",
+  "alts": {
+   "A": "Medida correta da estabilização: corrigir a hipoglicemia e alimentar com F-75 de 2/2 ou 3/3 horas, inclusive à noite, para prevenir novos episódios.",
+   "B": "Medida correta: hipotermia e hipoglicemia andam juntas e são causas importantes de morte nas primeiras 24 horas.",
+   "C": "Medida correta: todos os desnutridos graves recebem antibiótico empírico, porque infecções são frequentes e oligossintomáticas.",
+   "D": "Correta (é a medida que NÃO deve ser adotada). O ferro só entra na reabilitação, em geral após cerca de 1 semana, quando há ganho de peso.",
+   "E": "Medida correta: vitamina A, ácido fólico, zinco e cobre são repostos desde o início."
+  },
+  "chave": "Desnutrição grave (OMS): estabilização = hipoglicemia, hipotermia, desidratação (ReSoMal), eletrólitos, infecção, micronutrientes SEM ferro, F-75. Reabilitação = F-100/RUTF + ferro. Cuidado com a síndrome de realimentação."
+ }
+},
+{
+ "area": "pediatria", "topic": "vacinas", "inst": "Estilo PSU-MG", "region": "SE", "uf": "MG", "year": 2026,
+ "stem": "Lactente de 2 meses comparece à UBS para a consulta de puericultura com a caderneta em dia: recebeu BCG e a 1ª dose da vacina hepatite B ao nascer. Segundo o Calendário Nacional de Vacinação do PNI, quais vacinas devem ser aplicadas nesta visita?",
+ "opts": {
+  "A": "Pentavalente (DTP + Hib + hepatite B), VIP (poliomielite inativada), pneumocócica 10-valente e rotavírus humano.",
+  "B": "Tríplice viral, varicela e hepatite A.",
+  "C": "Meningocócica C, febre amarela e VOP.",
+  "D": "Apenas a pentavalente, pois não se devem administrar mais de duas vacinas no mesmo dia.",
+  "E": "BCG de reforço e hepatite B."
+ },
+ "ans": "A",
+ "exp": {
+  "resumo": "Pelo Calendário Nacional de Vacinação, aos 2 meses a criança recebe: pentavalente (difteria, tétano, coqueluche, Haemophilus influenzae tipo b e hepatite B) 1ª dose; VIP (poliomielite inativada) 1ª dose; pneumocócica 10-valente 1ª dose; rotavírus humano 1ª dose. Aos 3 meses: meningocócica C (1ª dose). Aos 4 meses: segunda dose de pentavalente, VIP, pneumo-10 e rotavírus. Aos 5 meses: meningocócica C (2ª dose). Aos 6 meses: pentavalente e VIP (3ª dose). A partir de 2024 o Brasil substituiu a VOP (vacina oral) pela VIP também nos reforços, eliminando a vacina oral do calendário de rotina. Vacinas diferentes podem ser aplicadas no mesmo dia, em locais distintos, sem prejuízo da resposta.",
+  "alts": {
+   "A": "Correta. Aos 2 meses: penta + VIP + pneumo-10 + rotavírus.",
+   "B": "Tríplice viral, varicela e hepatite A são aplicadas a partir dos 12–15 meses.",
+   "C": "A meningocócica C é aplicada aos 3 e 5 meses; febre amarela aos 9 meses; a VOP saiu do calendário de rotina.",
+   "D": "Não existe limite de vacinas por visita. Adiar doses deixa o lactente desprotegido e aumenta o risco de abandono do esquema.",
+   "E": "A BCG não tem reforço no calendário. A hepatite B, após a dose ao nascer, continua nas três doses da pentavalente."
+  },
+  "chave": "Ao nascer: BCG + hepatite B. 2 e 4 meses: penta, VIP, pneumo-10, rotavírus. 3 e 5 meses: meningo C. 6 meses: penta + VIP. 9 meses: febre amarela. 12 meses: tríplice viral, pneumo-10 e meningo C (reforços). 15 meses: DTP, VIP, hepatite A, tetraviral."
+ }
+},
+{
+ "area": "pediatria", "topic": "neonato", "inst": "Estilo AMRIGS", "region": "S", "uf": "RS", "year": 2026,
+ "stem": "Recém-nascido a termo, 3.200 g, parto vaginal sem intercorrências, apresenta icterícia visível na face e no tronco com 18 horas de vida. Mãe O positivo; RN A positivo. Bilirrubina total 11 mg/dL, com predomínio de indireta. Sobre esse quadro, é correto afirmar:",
+ "opts": {
+  "A": "Trata-se de icterícia fisiológica, que não exige investigação.",
+  "B": "É icterícia do leite materno, e o aleitamento deve ser suspenso por 48 horas.",
+  "C": "Icterícia nas primeiras 24 horas de vida é sempre patológica; a incompatibilidade ABO com hemólise é a principal hipótese, e devem-se solicitar Coombs direto, hemograma com reticulócitos e indicar fototerapia conforme as curvas para idade gestacional e horas de vida.",
+  "D": "A principal hipótese é atresia de vias biliares, e deve-se solicitar cintilografia hepatobiliar.",
+  "E": "Deve-se indicar exsanguineotransfusão imediata pelo valor da bilirrubina."
+ },
+ "ans": "C",
+ "exp": {
+  "resumo": "Icterícia que aparece nas primeiras 24 horas de vida é SEMPRE patológica e, na maioria das vezes, hemolítica. A icterícia fisiológica surge após 24–36 horas, com pico entre o 3º e o 5º dia no termo. Neste RN de mãe O e filho A, a incompatibilidade ABO é a causa mais provável (é a causa mais comum de doença hemolítica do RN atualmente, geralmente mais leve que a Rh). A investigação inclui tipagem sanguínea e Coombs direto, hemograma com reticulócitos e esfregaço (esferócitos), bilirrubinas seriadas e, conforme o caso, dosagem de G6PD. A conduta se guia pelos nomogramas (por exemplo, AAP 2022 ou SBP), considerando horas de vida, idade gestacional e fatores de risco para neurotoxicidade (hemólise é um deles). Com 11 mg/dL em 18 horas, a fototerapia está indicada.",
+  "alts": {
+   "A": "A icterícia fisiológica nunca começa nas primeiras 24 horas. Rotular como fisiológica atrasa o tratamento e expõe o RN ao risco de kernicterus.",
+   "B": "A icterícia do leite materno é tardia (após a 1ª semana, prolongada) e não exige suspender a amamentação na maioria dos casos. A icterícia 'da amamentação' (precoce, por baixa ingestão) pede mais mamadas, não suspensão.",
+   "C": "Correta. Icterícia < 24 h = patológica; suspeita de hemólise por incompatibilidade ABO → Coombs, hemograma, reticulócitos e fototerapia conforme o nomograma.",
+   "D": "A atresia de vias biliares causa hiperbilirrubinemia DIRETA (colestase), com acolia e colúria, geralmente a partir da 2ª–3ª semana de vida.",
+   "E": "A exsanguineotransfusão é indicada quando a bilirrubina atinge os limiares específicos dos nomogramas ou há sinais de encefalopatia bilirrubínica aguda. Este valor indica fototerapia intensiva e monitoramento."
+  },
+  "chave": "Icterícia < 24 h = patológica (hemólise). ABO: mãe O, filho A ou B. Rh: mãe Rh-, filho Rh+, mais grave. Colestase (direta elevada) = investigar atresia de vias biliares (cirurgia de Kasai até 60 dias)."
+ }
+},
+{
+ "area": "pediatria", "topic": "exantem", "inst": "Estilo SES-DF", "region": "CO", "uf": "DF", "year": 2026,
+ "stem": "Menino de 3 anos apresenta febre alta há 6 dias, sem resposta a antitérmicos, com hiperemia conjuntival bilateral sem secreção, lábios vermelhos e fissurados, língua em framboesa, exantema polimorfo no tronco e edema endurado de mãos e pés. Há linfonodo cervical de 2 cm à direita. O tratamento que reduz o risco de aneurismas coronarianos é:",
+ "opts": {
+  "A": "Penicilina benzatina em dose única.",
+  "B": "Imunoglobulina humana intravenosa 2 g/kg em dose única, associada a ácido acetilsalicílico.",
+  "C": "Corticoide tópico e anti-histamínico oral.",
+  "D": "Aciclovir intravenoso por 10 dias.",
+  "E": "Apenas sintomáticos, pois a doença é autolimitada."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "O quadro preenche os critérios da doença de Kawasaki: febre por ≥ 5 dias associada a pelo menos 4 dos 5 critérios principais (conjuntivite bilateral não exsudativa; alterações de lábios e mucosa oral; exantema polimorfo; alterações de extremidades, como edema e eritema na fase aguda e descamação periungueal na subaguda; linfadenopatia cervical ≥ 1,5 cm, geralmente unilateral). É uma vasculite de médios vasos e a principal causa de cardiopatia adquirida na infância em países desenvolvidos, pelo risco de aneurismas de artérias coronárias. O tratamento com imunoglobulina IV 2 g/kg em infusão única, idealmente até o 10º dia de doença, reduz a incidência de aneurismas de cerca de 25% para menos de 5%. Associa-se AAS (dose moderada/alta na fase aguda, depois dose antiagregante) e faz-se ecocardiograma no diagnóstico e no seguimento.",
+  "alts": {
+   "A": "Penicilina benzatina trata a faringite estreptocócica e previne a febre reumática. A escarlatina também tem língua em framboesa, mas cursa com exantema áspero ('em lixa'), sem conjuntivite nem edema de extremidades.",
+   "B": "Correta. Kawasaki = imunoglobulina IV 2 g/kg + AAS, com ecocardiograma seriado.",
+   "C": "Tratamento sintomático de dermatite ou alergia, sem efeito sobre a vasculite coronariana.",
+   "D": "Aciclovir trata infecções por herpes-vírus (varicela grave, herpes neonatal, encefalite herpética), que não explicam o quadro.",
+   "E": "Embora a febre se resolva sozinha, sem imunoglobulina o risco de aneurisma coronariano é alto. A doença não deve ser tratada apenas com sintomáticos."
+  },
+  "chave": "Kawasaki: febre ≥ 5 dias + 4 de 5 (conjuntivite, boca, exantema, extremidades, linfonodo). Tratamento: IGIV 2 g/kg + AAS até o 10º dia. Ecocardiograma no diagnóstico, em 2 e em 6 semanas. Formas incompletas são comuns em lactentes."
+ }
+},
+{
+ "area": "pediatria", "topic": "emergped", "inst": "Estilo SES-PE", "region": "NE", "uf": "PE", "year": 2026,
+ "stem": "Menina de 20 meses, previamente saudável e com desenvolvimento normal, apresentou crise tônico-clônica generalizada de 2 minutos no primeiro dia de um quadro febril (39,2 °C) por infecção de vias aéreas superiores. Uma hora depois está acordada, interativa, sem sinais meníngeos e com exame neurológico normal. Foi o primeiro episódio. A conduta adequada é:",
+ "opts": {
+  "A": "Eletroencefalograma e tomografia de crânio antes da alta.",
+  "B": "Iniciar ácido valproico profilático contínuo.",
+  "C": "Punção lombar obrigatória em todos os casos.",
+  "D": "Tratar a causa da febre, tranquilizar e orientar a família sobre o bom prognóstico e o que fazer em caso de nova crise, sem exames de neuroimagem ou EEG de rotina.",
+  "E": "Prescrever antitérmicos de horário para prevenir a recorrência das crises."
+ },
+ "ans": "D",
+ "exp": {
+  "resumo": "A convulsão febril simples ocorre entre 6 meses e 5 anos de idade, é generalizada, dura menos de 15 minutos e não se repete em 24 horas, em criança com febre sem infecção do SNC e sem crise afebril prévia. Tem excelente prognóstico: não causa dano neurológico, e o risco de epilepsia é apenas discretamente maior que o da população geral. A AAP recomenda não fazer EEG, neuroimagem ou exames laboratoriais de rotina; a investigação se dirige à causa da febre. A punção lombar é considerada se houver sinais meníngeos ou suspeita de infecção do SNC, em lactentes de 6–12 meses com vacinação incompleta para Hib/pneumococo, ou em uso prévio de antibiótico que possa mascarar meningite. O ponto central é orientar a família: cerca de 30% das crianças têm recorrência, e devem saber posicionar a criança de lado, não colocar nada na boca e procurar atendimento se a crise durar mais de 5 minutos.",
+  "alts": {
+   "A": "EEG e neuroimagem não estão indicados na convulsão febril simples, pois não mudam a conduta nem o prognóstico. São reservados a casos com déficit focal, alteração persistente do nível de consciência ou suspeita de lesão estrutural.",
+   "B": "Profilaxia contínua com anticonvulsivante não é recomendada: os efeitos adversos superam o benefício, já que as crises são benignas.",
+   "C": "A punção lombar não é obrigatória. É indicada se houver sinais meníngeos, alteração persistente da consciência, criança pequena com vacinação incompleta ou pré-tratada com antibiótico.",
+   "D": "Correta. Convulsão febril simples: tratar a febre/causa, orientar e tranquilizar, sem exames de rotina.",
+   "E": "Antitérmicos melhoram o conforto, mas NÃO previnem a recorrência das crises febris; usá-los com esse objetivo gera falsa segurança."
+  },
+  "chave": "Convulsão febril simples: 6 m–5 a, generalizada, < 15 min, uma em 24 h → sem exames de rotina. Complexa: focal, > 15 min ou recorrente em 24 h → investigar. Crise > 5 min: benzodiazepínico."
+ }
+},
+{
+ "area": "pediatria", "topic": "resp", "inst": "Estilo SES-GO", "region": "CO", "uf": "GO", "year": 2026,
+ "stem": "Pré-escolar de 3 anos, vacinação em dia, apresenta febre de 38,8 °C há 2 dias e tosse produtiva. FR 44 irpm, sem tiragem subcostal, sem batimento de asas nasais, SatO2 96%, ativo e aceitando líquidos. Ausculta com estertores crepitantes em base direita. Sem comorbidades. O tratamento indicado é:",
+ "opts": {
+  "A": "Internação e penicilina cristalina intravenosa.",
+  "B": "Amoxicilina oral em dose adequada (por exemplo, 50 mg/kg/dia, podendo chegar a 90 mg/kg/dia conforme o perfil de resistência), tratamento ambulatorial com reavaliação em 48 a 72 horas.",
+  "C": "Azitromicina como primeira escolha para todas as pneumonias na infância.",
+  "D": "Ceftriaxona intramuscular diária por 10 dias.",
+  "E": "Apenas sintomáticos, pois toda pneumonia nessa idade é viral."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "Pela OMS/SBP, taquipneia é FR ≥ 50 irpm de 2 a 12 meses e ≥ 40 irpm de 1 a 5 anos. A criança tem febre, tosse, taquipneia e crepitações localizadas: pneumonia adquirida na comunidade. Não há sinais de gravidade (tiragem subcostal, hipoxemia, incapacidade de beber, vômitos incoercíveis, convulsão, letargia, desnutrição grave, idade < 2 meses), então o tratamento pode ser ambulatorial. O principal agente bacteriano nessa idade é o Streptococcus pneumoniae, e a amoxicilina oral é a primeira escolha. A reavaliação em 48 a 72 horas é obrigatória: se a febre e o desconforto persistirem, pensa-se em complicação (derrame pleural, empiema, pneumonia necrosante) ou etiologia diferente.",
+  "alts": {
+   "A": "A internação é reservada a crianças com sinais de gravidade, idade < 2 meses, hipoxemia ou falha do tratamento oral. Esta criança está estável.",
+   "B": "Correta. PAC sem gravidade em pré-escolar = amoxicilina oral ambulatorial com reavaliação em 48–72 h.",
+   "C": "Os macrolídeos são primeira escolha quando se suspeita de agentes atípicos (Mycoplasma, Chlamydia), mais comuns em escolares e adolescentes, ou na pneumonia afebril do lactente por Chlamydia trachomatis. Não são primeira escolha para pré-escolares.",
+   "D": "Ceftriaxona é reservada a casos graves, internados, ou com suspeita de resistência. Usá-la de rotina favorece a resistência e não traz benefício.",
+   "E": "Vírus são causa frequente em crianças pequenas, mas febre alta com crepitações localizadas sugere etiologia bacteriana e justifica antibiótico."
+  },
+  "chave": "Taquipneia (OMS): < 2 m ≥ 60; 2–12 m ≥ 50; 1–5 a ≥ 40. PAC sem gravidade: amoxicilina VO. Tiragem subcostal/hipoxemia/sinais de perigo: internar (penicilina cristalina ou ampicilina IV). Sem melhora em 48–72 h: investigar derrame pleural."
+ }
+},
+{
+ "area": "pediatria", "topic": "cresc", "inst": "Estilo HCPA/UFRGS", "region": "S", "uf": "RS", "year": 2026,
+ "stem": "Menino de 13 anos é levado à consulta porque é 'o mais baixo da turma'. Estatura no escore Z −2,2, velocidade de crescimento normal para a idade cronológica (5 cm/ano), sem sinais puberais (testículos de 3 mL). O pai refere ter 'espichado tarde', por volta dos 16 anos; a altura-alvo é compatível com o canal de crescimento atual. A idade óssea é de 10 anos e 6 meses. O exame físico é normal. O diagnóstico mais provável é:",
+ "opts": {
+  "A": "Baixa estatura familiar.",
+  "B": "Atraso constitucional do crescimento e da puberdade.",
+  "C": "Deficiência de hormônio do crescimento.",
+  "D": "Hipotireoidismo congênito.",
+  "E": "Síndrome de Turner."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "O atraso constitucional do crescimento e da puberdade (ACCP) é a causa mais comum de baixa estatura e atraso puberal em meninos. Características: velocidade de crescimento normal (seguindo um canal abaixo da média), IDADE ÓSSEA ATRASADA em relação à cronológica, atraso puberal e história familiar de 'estirão tardio'. Como a idade óssea está atrasada, há potencial de crescimento remanescente, e a estatura final tende a ser normal e compatível com a altura-alvo. Na baixa estatura familiar, por sua vez, a idade óssea é compatível com a cronológica, a puberdade ocorre na época habitual e a estatura final é baixa, mas compatível com a dos pais. Causas patológicas costumam reduzir a velocidade de crescimento.",
+  "alts": {
+   "A": "Na baixa estatura familiar a idade óssea é igual à cronológica e a puberdade não atrasa. Os pais são baixos. Aqui a idade óssea está atrasada e há história de estirão tardio.",
+   "B": "Correta. Idade óssea atrasada + velocidade de crescimento normal + puberdade tardia + história familiar = ACCP.",
+   "C": "A deficiência de GH cursa com velocidade de crescimento REDUZIDA, desproporção peso/altura (criança 'gordinha e baixinha') e idade óssea muito atrasada.",
+   "D": "O hipotireoidismo (congênito ou adquirido) reduz a velocidade de crescimento e causa outros sinais (ganho de peso, constipação, pele seca, atraso escolar). O congênito é detectado na triagem neonatal.",
+   "E": "A síndrome de Turner ocorre em meninas (45,X e variantes)."
+  },
+  "chave": "Baixa estatura familiar: IO = IC, pais baixos. ACCP: IO atrasada, VC normal, história familiar de estirão tardio. Patológica: VC baixa (desconfiar sempre). Puberdade atrasada: meninos sem aumento testicular aos 14 anos; meninas sem telarca aos 13."
+ }
+},
+{
+ "area": "pediatria", "topic": "nutri", "inst": "Estilo USP-SP", "region": "SE", "uf": "SP", "year": 2026,
+ "stem": "Segundo as recomendações do Ministério da Saúde do Brasil, em qual das situações abaixo o aleitamento materno é CONTRAINDICADO?",
+ "opts": {
+  "A": "Mãe com hepatite B crônica (HBsAg positivo), cujo RN recebeu vacina e imunoglobulina ao nascer.",
+  "B": "Mãe vivendo com HIV, mesmo com carga viral indetectável em uso de terapia antirretroviral.",
+  "C": "Mãe com mastite em uso de cefalexina.",
+  "D": "Mãe com tuberculose pulmonar bacilífera em tratamento há 1 semana, usando máscara cirúrgica.",
+  "E": "Mãe tabagista que não conseguiu parar de fumar."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "No Brasil o Ministério da Saúde contraindica o aleitamento materno (e o aleitamento cruzado) para mulheres vivendo com HIV, independentemente da carga viral, porque há substituto seguro disponível gratuitamente: a fórmula láctea infantil é fornecida pelo SUS até os 6 meses e há orientação para a alimentação complementar. Também contraindicam a amamentação: HTLV-1/2, uso de alguns medicamentos (quimioterápicos, radiofármacos durante o período de excreção), uso de drogas ilícitas sem acompanhamento e galactosemia clássica no lactente. Doenças que NÃO contraindicam (às vezes com medidas específicas): hepatite B (com vacina e imunoglobulina no RN), hepatite C, tuberculose (com máscara; a criança recebe quimioprofilaxia), mastite (a amamentação inclusive ajuda), tabagismo (orientar a não fumar perto do bebê e após as mamadas).",
+  "alts": {
+   "A": "A hepatite B não contraindica a amamentação. O RN deve receber vacina e imunoglobulina anti-hepatite B nas primeiras 12–24 horas.",
+   "B": "Correta. No Brasil, HIV materno contraindica o aleitamento, mesmo com carga viral indetectável. (Algumas diretrizes internacionais, como a da OMS para locais sem substituto seguro, permitem a amamentação com supressão viral; a recomendação brasileira atual é não amamentar.)",
+   "C": "Na mastite a amamentação deve CONTINUAR, inclusive na mama afetada, pois o esvaziamento é parte do tratamento. Cefalexina é compatível com a amamentação.",
+   "D": "A tuberculose não contraindica a amamentação: a mãe usa máscara e mantém o tratamento, e o RN recebe quimioprofilaxia (isoniazida ou rifampicina) e, conforme o caso, BCG.",
+   "E": "O tabagismo não contraindica a amamentação, cujos benefícios superam os riscos. Orienta-se reduzir o consumo e não fumar perto da criança."
+  },
+  "chave": "Contraindicam (Brasil): HIV, HTLV, galactosemia (no bebê), alguns quimioterápicos/radiofármacos, drogas ilícitas. Não contraindicam: hepatites B e C, TB em tratamento, mastite, tabagismo, maioria dos medicamentos."
+ }
+},
+{
+ "area": "pediatria", "topic": "resp", "inst": "Estilo UFBA/SESAB", "region": "NE", "uf": "BA", "year": 2026,
+ "stem": "Criança de 2 anos acorda de madrugada com tosse 'de cachorro' (ladrante), rouquidão e estridor inspiratório em repouso, com tiragem supraesternal moderada, após 2 dias de coriza. Febre baixa, SatO2 95%, ativa e sem salivação. O tratamento indicado é:",
+ "opts": {
+  "A": "Dexametasona (0,15–0,6 mg/kg, dose única) associada a adrenalina nebulizada, com observação por pelo menos 2 a 4 horas após a adrenalina.",
+  "B": "Amoxicilina-clavulanato oral e alta.",
+  "C": "Intubação orotraqueal imediata no centro cirúrgico.",
+  "D": "Salbutamol inalatório de 20 em 20 minutos.",
+  "E": "Apenas umidificação do ar e alta sem medicação."
+ },
+ "ans": "A",
+ "exp": {
+  "resumo": "O quadro é de laringotraqueíte viral aguda (crupe), geralmente por parainfluenza: tosse ladrante, rouquidão e estridor inspiratório após pródromo catarral, em crianças de 6 meses a 3 anos, com piora noturna. A gravidade é estimada pelo escore de Westley ou pela clínica: estridor EM REPOUSO e tiragem indicam crupe moderado. O tratamento combina corticoide (dexametasona em dose única, VO, IM ou IV) para todos os casos, inclusive leves, e adrenalina nebulizada nos casos moderados a graves, pelo efeito vasoconstritor rápido sobre o edema subglótico. Como o efeito da adrenalina dura cerca de 2 horas e pode haver 'rebote', a criança deve ser observada por 2 a 4 horas antes da alta.",
+  "alts": {
+   "A": "Correta. Crupe moderado (estridor em repouso) = dexametasona + adrenalina nebulizada + observação.",
+   "B": "O crupe é viral; antibióticos não têm papel, exceto em complicações como a traqueíte bacteriana.",
+   "C": "A intubação é exceção, reservada à insuficiência respiratória refratária ao tratamento (raro). Também é a conduta na epiglotite, que tem febre alta, toxemia, salivação e posição em tripé, sem a tosse ladrante típica.",
+   "D": "O salbutamol atua no broncoespasmo de vias aéreas inferiores; não tem efeito sobre o edema subglótico do crupe.",
+   "E": "Umidificação não tem eficácia comprovada. Crupe com estridor em repouso requer tratamento medicamentoso."
+  },
+  "chave": "Crupe: corticoide para todos (dexametasona dose única); adrenalina nebulizada se estridor em repouso/moderado-grave; observar 2–4 h após a adrenalina. Epiglotite: toxemia, salivação, tripé → via aérea em ambiente controlado."
+ }
+},
+{
+ "area": "pediatria", "topic": "neonato", "inst": "Estilo SESPA/UEPA", "region": "N", "uf": "PA", "year": 2026,
+ "stem": "RN de 39 semanas nasce de parto vaginal com líquido amniótico claro. Ao nascer está hipotônico e não chora. É levado à mesa de reanimação, onde se faz posicionamento da cabeça, aspiração de vias aéreas apenas por excesso de secreções e secagem. Após esses passos iniciais, permanece em apneia, com FC de 80 bpm. Segundo o Programa de Reanimação Neonatal da SBP, a conduta é:",
+ "opts": {
+  "A": "Iniciar massagem cardíaca imediatamente.",
+  "B": "Iniciar ventilação com pressão positiva com balão e máscara, em ar ambiente (FiO2 21%), dentro do primeiro minuto de vida.",
+  "C": "Administrar adrenalina endotraqueal.",
+  "D": "Oferecer oxigênio inalatório a 100% por cateter e reavaliar em 5 minutos.",
+  "E": "Fazer estímulo tátil vigoroso repetido por mais 2 minutos."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "Pelas diretrizes da SBP, a ventilação com pressão positiva (VPP) é o procedimento mais importante e efetivo da reanimação neonatal. Se, após os passos iniciais (calor, posicionamento, aspiração se necessária, secagem), o RN estiver em apneia, com respiração irregular ou com FC < 100 bpm, deve-se iniciar VPP com balão autoinflável e máscara nos primeiros 60 segundos de vida ('minuto de ouro'). No RN ≥ 34 semanas a VPP é iniciada em ar ambiente (FiO2 21%); no RN < 34 semanas, com FiO2 de 30%, ajustando pela oximetria de pulso no membro superior direito. A massagem cardíaca só é indicada se a FC continuar < 60 bpm após 30 segundos de VPP com técnica adequada (preferencialmente já com cânula traqueal ou máscara laríngea).",
+  "alts": {
+   "A": "Massagem só se a FC ficar < 60 bpm apesar de VPP adequada. Com FC de 80 bpm, o problema é ventilatório: ventilar resolve a maioria dos casos.",
+   "B": "Correta. Apneia ou FC < 100 após os passos iniciais = VPP no minuto de ouro, em ar ambiente no RN ≥ 34 semanas.",
+   "C": "A adrenalina é indicada se a FC permanecer < 60 bpm após 60 segundos de VPP com oxigênio a 100% associada a massagem cardíaca. A via preferencial é a endovenosa (veia umbilical).",
+   "D": "Oxigênio inalatório não ventila um RN em apneia. Além disso, o excesso de oxigênio é tóxico no RN.",
+   "E": "Persistir no estímulo tátil num RN em apneia atrasa a ventilação, que é o tratamento efetivo."
+  },
+  "chave": "Minuto de ouro: passos iniciais em 30 s → se apneia/irregular ou FC < 100 → VPP. FC < 60 após 30 s de VPP efetiva → massagem 3:1 com O2 100%. Persistindo < 60 → adrenalina EV (veia umbilical)."
+ }
+}
+]

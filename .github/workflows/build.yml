@@ -1,0 +1,46 @@
+# Gera o Rodízio para Windows, Mac e Linux (rode em Actions → build → Run workflow, ou crie uma tag v*).
+name: build
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Dependências do Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgirepository1.0-dev libcairo2-dev gir1.2-webkit2-4.1 libwebkit2gtk-4.1-dev
+          pip install "pywebview[gtk]"
+      - run: pip install pywebview pyinstaller
+      - run: python tools/build_app.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Rodizio-${{ runner.os }}
+          path: |
+            dist/Rodizio.exe
+            dist/Rodizio-mac.zip
+            dist/Rodizio
+      - name: Anexar à versão (tags v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/Rodizio.exe
+            dist/Rodizio-mac.zip
+

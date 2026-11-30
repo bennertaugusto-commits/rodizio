@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1015">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rodízio">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<title>Rodízio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="onboarding" class="hidden">
+  <div class="ob-side"><div class="brand"><span class="logo">R</span> Rodízio</div><ol id="ob-steps"></ol><p class="ob-foot">Seus dados ficam só neste aparelho.</p></div>
+  <div class="ob-main"><div id="ob-body" class="ob-card"></div></div>
+</section>
+
+<section id="app" class="hidden">
+  <aside class="sidebar">
+    <div class="brand"><span class="logo">R</span> Rodízio</div>
+    <nav class="nav">
+      <button data-view="today"><i>◎</i><span>Hoje</span></button>
+      <button data-view="study"><i>✦</i><span>Estudar</span></button>
+      <button data-view="questions"><i>✎</i><span>Questões</span></button>
+      <button data-view="cards"><i>❏</i><span>Flashcards</span></button>
+      <button data-view="maps"><i>⌘</i><span>Mapas</span></button>
+      <button data-view="library"><i>▶</i><span>Aulas</span></button>
+      <button data-view="schedule"><i>▦</i><span>Cronograma</span></button>
+      <button data-view="progress"><i>◔</i><span>Desempenho</span></button>
+      <button data-view="costs"><i>$</i><span>Gastos</span></button>
+      <button data-view="settings"><i>⚙</i><span>Ajustes</span></button>
+    </nav>
+    <div class="side-bottom">
+      <div id="rot-pill" class="rot-pill"></div>
+      <div id="pomo"></div>
+      <button id="sync-btn" class="btn ghost full sm">↻ Sincronizar Telegram</button>
+      <div id="sync-status" class="muted small"></div>
+    </div>
+  </aside>
+  <main id="main"></main>
+</section>
+
+<div id="loading" class="loading"><div class="spinner"></div></div>
+<div id="toasts"></div>
+<script src="app.js"></script>
+</body>
+</html>

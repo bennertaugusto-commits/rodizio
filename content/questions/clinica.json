@@ -1,0 +1,301 @@
+[
+{
+ "area": "clinica", "topic": "infecto", "inst": "Estilo SESPA/UEPA", "region": "N", "uf": "PA", "year": 2026,
+ "stem": "Homem de 34 anos, garimpeiro no sudoeste do Pará, apresenta há 4 dias febre alta intermitente com calafrios, cefaleia e mialgia. A gota espessa identifica Plasmodium vivax (parasitemia ++). Não há sinais de gravidade. O teste de atividade da glicose-6-fosfato desidrogenase (G6PD) mostra deficiência da enzima. Qual é a conduta terapêutica mais adequada?",
+ "opts": {
+  "A": "Cloroquina por 3 dias associada a primaquina 0,5 mg/kg/dia por 7 dias.",
+  "B": "Cloroquina por 3 dias associada a primaquina 0,75 mg/kg uma vez por semana durante 8 semanas.",
+  "C": "Artemeter + lumefantrina por 3 dias associado a primaquina em dose única.",
+  "D": "Cloroquina por 3 dias isoladamente, sem qualquer esquema de cura radical.",
+  "E": "Artesunato intravenoso seguido de clindamicina por 7 dias."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "Na malária por P. vivax o tratamento tem dois alvos: as formas sanguíneas (esquizonticida sanguíneo — cloroquina por 3 dias) e os hipnozoítos hepáticos, responsáveis pelas recaídas (cura radical com primaquina). A primaquina é oxidante e pode causar hemólise grave em pacientes com deficiência de G6PD. Por isso o Guia de Tratamento da Malária do Ministério da Saúde recomenda, nesses pacientes, o esquema semanal de primaquina em dose de 0,75 mg/kg/semana por 8 semanas, com vigilância clínica de hemólise, mantendo a cloroquina habitual. Assim se reduz o risco hemolítico sem abrir mão da prevenção de recaídas.",
+  "alts": {
+   "A": "É o esquema padrão para P. vivax em pacientes SEM deficiência de G6PD. A dose diária de primaquina, concentrada em 7 dias, é exatamente o que se quer evitar no deficiente de G6PD, pelo risco de hemólise intravascular aguda.",
+   "B": "Correta. Mantém a cloroquina (3 dias) para as formas sanguíneas e substitui a primaquina diária pelo esquema semanal de 0,75 mg/kg por 8 semanas, estratégia recomendada pelo MS para deficientes de G6PD, com acompanhamento clínico e laboratorial de hemólise.",
+   "C": "Artemeter + lumefantrina com primaquina em dose única é o esquema para P. falciparum (a dose única de primaquina, nesse caso, tem ação gametocitocida, bloqueando a transmissão). Não trata hipnozoítos de P. vivax.",
+   "D": "Omitir a cura radical deixa os hipnozoítos no fígado e expõe o paciente a recaídas. A deficiência de G6PD não contraindica a cura radical; ela exige adaptar o esquema.",
+   "E": "Artesunato IV é reservado para malária grave (qualquer espécie), que o caso não apresenta. Clindamicina é associação usada em gestantes no primeiro trimestre com falciparum, não neste cenário."
+  },
+  "chave": "P. vivax = cloroquina 3 dias + primaquina 7 dias. Deficiência de G6PD = primaquina semanal (0,75 mg/kg) por 8 semanas. Gestantes e crianças < 6 meses não recebem primaquina: fazem cloroquina semanal profilática até o fim da gestação/6 meses."
+ }
+},
+{
+ "area": "clinica", "topic": "infecto", "inst": "Estilo SURCE", "region": "NE", "uf": "CE", "year": 2026,
+ "stem": "Mulher de 41 anos, previamente hígida, procura a UPA de Fortaleza no 5º dia de febre, que cessou ontem. Refere dor abdominal intensa e contínua e quatro episódios de vômitos nas últimas 6 horas. PA 110 × 70 mmHg sem hipotensão postural, FC 96 bpm, tempo de enchimento capilar de 2 segundos. Hematócrito 44% (basal desconhecido), plaquetas 82.000/mm³. Prova do laço positiva. Segundo a classificação de risco do Ministério da Saúde para dengue, a conduta inicial é:",
+ "opts": {
+  "A": "Grupo B: hidratação oral supervisionada na unidade até resultado de exames e retorno em 48 horas.",
+  "B": "Grupo C: internação e reposição volêmica com 10 mL/kg de soro fisiológico 0,9% na primeira hora, com reavaliação clínica e de hematócrito.",
+  "C": "Grupo D: expansão com 20 mL/kg de soro fisiológico em 20 minutos, podendo repetir até três vezes, e leito de UTI.",
+  "D": "Grupo A: hidratação oral domiciliar (60 mL/kg/dia) e retorno no dia de melhora da febre.",
+  "E": "Transfusão de concentrado de plaquetas, pela plaquetopenia inferior a 100.000/mm³."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "O caso está na fase crítica da dengue (defervescência, entre o 3º e o 7º dia), quando ocorre extravasamento plasmático. A paciente tem dois sinais de alarme (dor abdominal intensa e contínua; vômitos persistentes), mas não tem sinais de choque (PA normal, sem hipotensão postural, enchimento capilar normal, pulso cheio). Sinais de alarme sem choque = Grupo C. A conduta é internação e hidratação venosa imediata: 10 mL/kg de SF 0,9% na primeira hora, reavaliando clínica e hematócrito após a etapa. Se houver melhora, passa à fase de manutenção; se não houver, repete-se a fase de expansão até três vezes.",
+  "alts": {
+   "A": "Grupo B é para pacientes sem sinais de alarme, mas com sangramento de pele espontâneo ou prova do laço positiva, ou condições especiais (gestantes, idosos, comorbidades, risco social). A presença de sinais de alarme já reclassifica o caso como Grupo C.",
+   "B": "Correta. Sinais de alarme sem choque = Grupo C. Internação, 10 mL/kg de SF 0,9% na 1ª hora, reavaliação clínica e de hematócrito em 2 horas, com exames complementares obrigatórios (hemograma, albumina, transaminases, imagem se indicado).",
+   "C": "O Grupo D tem sinais de choque (taquicardia com pulso fino, enchimento capilar > 2 s, PA convergente ≤ 20 mmHg, hipotensão, extremidades frias), desconforto respiratório ou sangramento grave/disfunção orgânica. Não é o caso desta paciente, que está hemodinamicamente compensada.",
+   "D": "Grupo A não tem sinais de alarme, sangramentos nem condições especiais. Mandar para casa uma paciente com dor abdominal intensa e vômitos persistentes na defervescência é uma conduta potencialmente fatal.",
+   "E": "Plaquetopenia isolada não indica transfusão profilática na dengue. Plaquetas são reservadas para sangramento ativo grave com plaquetopenia, em decisão individualizada. A gravidade da dengue vem do extravasamento plasmático, não do número de plaquetas."
+  },
+  "chave": "Sinais de alarme da dengue: dor abdominal intensa e contínua, vômitos persistentes, acúmulo de líquidos, hipotensão postural/lipotimia, hepatomegalia > 2 cm, sangramento de mucosa, letargia/irritabilidade, aumento progressivo do hematócrito. Grupo C = alarme sem choque → 10 mL/kg/1ª hora. Grupo D = choque → 20 mL/kg em 20 min."
+ }
+},
+{
+ "area": "clinica", "topic": "endo", "inst": "Estilo SUS-SP", "region": "SE", "uf": "SP", "year": 2026,
+ "stem": "Jovem de 19 anos com diabetes tipo 1 é trazido ao pronto-socorro com poliúria, vômitos e dor abdominal há 2 dias. Está taquipneico (respiração de Kussmaul) e desidratado. Exames: glicemia 520 mg/dL, pH 7,08, bicarbonato 7 mEq/L, cetonemia positiva, sódio 134 mEq/L, potássio 3,1 mEq/L, creatinina 1,4 mg/dL. Após iniciar a hidratação com soro fisiológico 0,9%, a próxima medida deve ser:",
+ "opts": {
+  "A": "Iniciar insulina regular em bomba de infusão contínua a 0,1 U/kg/h imediatamente.",
+  "B": "Administrar bicarbonato de sódio, pois o pH está abaixo de 7,1.",
+  "C": "Repor potássio e adiar a insulina até que o potássio sérico seja de pelo menos 3,3 mEq/L.",
+  "D": "Fazer bolus de insulina regular 0,4 U/kg por via subcutânea e repor potássio após 2 horas.",
+  "E": "Trocar o soro fisiológico por soro glicosado 5% para evitar hipoglicemia."
+ },
+ "ans": "C",
+ "exp": {
+  "resumo": "Na cetoacidose diabética o potássio corporal total está sempre depletado, mesmo quando o potássio sérico parece normal, porque a acidose e a falta de insulina deslocam o potássio para fora das células. A insulina faz o movimento inverso: leva o potássio de volta para dentro das células e pode precipitar hipocalemia grave, com arritmias e fraqueza da musculatura respiratória. Por isso a regra das diretrizes (ADA/SBD) é: com potássio < 3,3 mEq/L, NÃO iniciar insulina. Repõe-se potássio (cerca de 20–30 mEq/h) até atingir ≥ 3,3 mEq/L. Com potássio entre 3,3 e 5,2, insulina e reposição de potássio caminham juntas. Acima de 5,2, insulina sem potássio, monitorando a cada 2 horas.",
+  "alts": {
+   "A": "A dose está correta para a insulina na CAD, mas o momento não: com K 3,1 mEq/L, iniciar insulina antes de repor potássio pode causar hipocalemia grave e arritmia fatal.",
+   "B": "Bicarbonato só tem indicação aceita com pH < 6,9 (ou hipercalemia grave com repercussão), e mesmo assim de forma restrita. Com pH 7,08 ele não está indicado e piora a hipocalemia, porque também desloca potássio para dentro das células.",
+   "C": "Correta. K < 3,3 mEq/L: suspender/adiar insulina e repor potássio até ≥ 3,3 mEq/L. Essa é a pegadinha mais cobrada no manejo da CAD.",
+   "D": "Além de ignorar a hipocalemia, a insulina SC não é a via preferencial no paciente grave e desidratado, com perfusão periférica ruim. A reposição de potássio não pode esperar 2 horas.",
+   "E": "Soro glicosado entra quando a glicemia cai para cerca de 200–250 mg/dL, para permitir que a insulina continue corrigindo a cetose sem causar hipoglicemia. Com glicemia de 520 mg/dL, é precoce."
+  },
+  "chave": "CAD: 1º volume (SF 0,9% 15–20 mL/kg na 1ª hora); 2º olhar o potássio ANTES da insulina (< 3,3 = repor e adiar insulina); bicarbonato só se pH < 6,9; glicose no soro quando a glicemia chegar a 200–250 mg/dL. Critério de resolução: pH > 7,3, HCO3 ≥ 15–18, ânion gap normal."
+ }
+},
+{
+ "area": "clinica", "topic": "cardio", "inst": "Estilo PSU-MG", "region": "SE", "uf": "MG", "year": 2026,
+ "stem": "Homem de 58 anos, com diabetes tipo 2 há 10 anos, em uso de metformina, tem pressão arterial de 152 × 94 mmHg confirmada em três consultas e pela MAPA. A relação albumina/creatinina urinária é de 140 mg/g em duas amostras, e a TFG estimada é de 68 mL/min/1,73 m². Potássio 4,5 mEq/L. Qual anti-hipertensivo deve obrigatoriamente compor o esquema inicial?",
+ "opts": {
+  "A": "Hidroclorotiazida.",
+  "B": "Anlodipino.",
+  "C": "Atenolol.",
+  "D": "Inibidor da enzima conversora de angiotensina (ou bloqueador do receptor de angiotensina).",
+  "E": "Espironolactona."
+ },
+ "ans": "D",
+ "exp": {
+  "resumo": "Em hipertensos com diabetes e albuminúria (≥ 30 mg/g), o bloqueio do sistema renina-angiotensina-aldosterona com IECA ou BRA (nunca os dois juntos) é obrigatório. Além de baixar a pressão, esses fármacos reduzem a pressão intraglomerular e a albuminúria e retardam a progressão da doença renal diabética. A Diretriz Brasileira de Hipertensão e as diretrizes da SBD/ADA/KDIGO dão a recomendação com titulação até a dose máxima tolerada. Associados a eles, os iSGLT2 também têm benefício renal comprovado nesse perfil. Como a PA está ≥ 20/10 acima da meta, a tendência atual é iniciar com combinação (por exemplo, IECA/BRA + bloqueador de canal de cálcio), mas o IECA/BRA é o componente indispensável.",
+  "alts": {
+   "A": "Tiazídicos são anti-hipertensivos de primeira linha e podem compor a combinação, mas não têm o efeito antiproteinúrico específico exigido no paciente com albuminúria.",
+   "B": "Bloqueadores de canal de cálcio di-hidropiridínicos são excelentes parceiros de combinação (ensaio ACCOMPLISH), mas, isolados, não reduzem a albuminúria como o bloqueio do SRAA.",
+   "C": "Betabloqueadores não são primeira linha para HAS sem indicação específica (pós-IAM, insuficiência cardíaca, controle de frequência). O atenolol tem pior desfecho cerebrovascular e pode mascarar hipoglicemia.",
+   "D": "Correta. Diabetes + albuminúria = IECA ou BRA em dose máxima tolerada, monitorando potássio e creatinina em 1 a 2 semanas (uma elevação de creatinina de até 30% é aceitável).",
+   "E": "Espironolactona é o quarto fármaco na hipertensão resistente (estudo PATHWAY-2), não a escolha inicial. A finerenona (antagonista mineralocorticoide não esteroidal) pode ser acrescentada na doença renal diabética albuminúrica já em uso de IECA/BRA."
+  },
+  "chave": "Albuminúria em diabético = IECA ou BRA (não associar os dois). Esperar aumento de creatinina de até 30% e monitorar K+. Meta pressórica no diabético: < 130/80 mmHg."
+ }
+},
+{
+ "area": "clinica", "topic": "pneumo", "inst": "Estilo AMRIGS", "region": "S", "uf": "RS", "year": 2026,
+ "stem": "Mulher de 63 anos, no 6º dia de pós-operatório de artroplastia de quadril, apresenta dispneia súbita e dor torácica pleurítica. PA 78 × 50 mmHg após 1.000 mL de cristaloide, FC 128 bpm, SatO2 86% em ar ambiente, extremidades frias. O ecocardiograma à beira do leito mostra ventrículo direito dilatado e hipocinético. Não há sangramento ativo nem cirurgia intracraniana recente. A conduta mais adequada é:",
+ "opts": {
+  "A": "Solicitar angiotomografia de tórax e só iniciar o tratamento após a confirmação diagnóstica.",
+  "B": "Iniciar enoxaparina 1 mg/kg de 12/12 horas e observar a evolução na enfermaria.",
+  "C": "Indicar trombólise sistêmica (por exemplo, alteplase 100 mg em 2 horas), associada a heparina não fracionada.",
+  "D": "Implantar filtro de veia cava inferior como primeira medida.",
+  "E": "Iniciar rivaroxabana oral em dose plena e programar alta precoce."
+ },
+ "ans": "C",
+ "exp": {
+  "resumo": "Trata-se de tromboembolismo pulmonar de alto risco (antigo 'maciço'): suspeita clínica forte (pós-operatório ortopédico) com instabilidade hemodinâmica (PAS < 90 mmHg persistente) e disfunção de VD no ecocardiograma. No paciente instável, que não pode ir à tomografia, o ecocardiograma à beira do leito mostrando sobrecarga de VD basta para indicar tratamento de reperfusão. A terapia de escolha é a trombólise sistêmica, com heparina não fracionada por ser titulável e reversível. A cirurgia ortopédica há 6 dias é contraindicação relativa, que deve ser pesada diante do risco de morte iminente. Se a contraindicação for absoluta ou a trombólise falhar, as alternativas são embolectomia cirúrgica ou tratamento dirigido por cateter.",
+  "alts": {
+   "A": "No paciente estável a angiotomografia é o exame de escolha. No paciente em choque, adiar o tratamento para transportá-lo à tomografia aumenta a mortalidade; o ecocardiograma à beira do leito já justifica a reperfusão.",
+   "B": "Anticoagulação isolada é o tratamento do TEP de risco intermediário/baixo. No TEP de alto risco, apenas anticoagular não resolve a obstrução e o choque obstrutivo.",
+   "C": "Correta. TEP de alto risco (choque/hipotensão) = reperfusão, sendo a trombólise sistêmica a primeira opção, com HNF.",
+   "D": "O filtro de veia cava é indicado quando a anticoagulação é contraindicada ou falha (recorrência apesar de anticoagulação adequada). Ele não trata o êmbolo que já está obstruindo a circulação pulmonar.",
+   "E": "Anticoagulantes orais diretos são adequados para TEP de baixo risco em pacientes estáveis, que podem até receber alta precoce (PESI/sPESI baixos). Não é o perfil de uma paciente em choque."
+  },
+  "chave": "Estratificação do TEP: ALTO risco = instabilidade hemodinâmica → trombólise. Intermediário = estável, mas com disfunção de VD e/ou troponina elevada → anticoagular e monitorar (trombólise de resgate se deteriorar). Baixo = PESI/sPESI baixo → anticoagulação, possível tratamento ambulatorial."
+ }
+},
+{
+ "area": "clinica", "topic": "cardio", "inst": "Estilo HCPA/UFRGS", "region": "S", "uf": "RS", "year": 2026,
+ "stem": "Mulher de 68 anos, hipertensa, sem outras comorbidades, tem fibrilação atrial não valvar diagnosticada em consulta de rotina. Frequência cardíaca controlada com betabloqueador. Função renal normal e sem antecedente de sangramento. Quanto à prevenção de eventos tromboembólicos, assinale a alternativa correta:",
+ "opts": {
+  "A": "CHA2DS2-VASc = 1; ácido acetilsalicílico é suficiente.",
+  "B": "CHA2DS2-VASc = 3; está indicada anticoagulação oral, preferencialmente com anticoagulante oral direto.",
+  "C": "CHA2DS2-VASc = 2; a anticoagulação é opcional, porque o sexo feminino não pontua.",
+  "D": "Anticoagulação só estaria indicada se a fibrilação atrial fosse permanente.",
+  "E": "Deve-se usar varfarina com alvo de INR entre 3,0 e 4,0."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "Cálculo do CHA2DS2-VASc: C (insuficiência cardíaca) 1; H (hipertensão) 1; A2 (idade ≥ 75) 2; D (diabetes) 1; S2 (AVC/AIT/tromboembolismo prévio) 2; V (doença vascular) 1; A (idade 65–74) 1; Sc (sexo feminino) 1. A paciente soma hipertensão (1) + idade 65–74 (1) + sexo feminino (1) = 3. Anticoagulação é recomendada com escore ≥ 2 em homens e ≥ 3 em mulheres (o sexo feminino funciona como modificador de risco). Os anticoagulantes orais diretos (apixabana, rivaroxabana, dabigatrana, edoxabana) são preferidos à varfarina na FA não valvar: são tão eficazes quanto ela, causam menos hemorragia intracraniana e dispensam controle de INR. A diretriz ESC 2024 passou a usar o CHA2DS2-VA (sem o sexo); por esse critério ela somaria 2, o que também indica anticoagulação.",
+  "alts": {
+   "A": "O escore está errado (é 3) e o AAS não é recomendado para prevenção de AVC na FA: protege muito menos que os anticoagulantes e o risco de sangramento é semelhante.",
+   "B": "Correta. Escore 3 em mulher = anticoagulação oral, com preferência por DOAC.",
+   "C": "O sexo feminino pontua no CHA2DS2-VASc. Mesmo pelo CHA2DS2-VA (ESC 2024) o escore seria 2, o que indica anticoagulação.",
+   "D": "O risco tromboembólico independe do padrão da FA (paroxística, persistente ou permanente); a indicação de anticoagular depende do escore de risco.",
+   "E": "Na FA não valvar o alvo de INR com varfarina é de 2,0 a 3,0. INR de 3,0–3,5 é usado em algumas próteses valvares mecânicas."
+  },
+  "chave": "CHA2DS2-VASc ≥ 2 (homem) ou ≥ 3 (mulher) = anticoagular. DOAC é preferível na FA não valvar. Varfarina é obrigatória em prótese mecânica e em estenose mitral moderada/grave."
+ }
+},
+{
+ "area": "clinica", "topic": "infecto", "inst": "Estilo SES-DF", "region": "CO", "uf": "DF", "year": 2026,
+ "stem": "Homem de 52 anos, natural do interior de Goiás, onde morou em casa de pau a pique até os 20 anos, procura atendimento por palpitações e dispneia aos médios esforços. A sorologia para Trypanosoma cruzi (dois métodos) é reagente. Qual é o achado eletrocardiográfico mais característico da forma cardíaca crônica da doença de Chagas?",
+ "opts": {
+  "A": "Bloqueio de ramo esquerdo isolado.",
+  "B": "Bloqueio de ramo direito associado a bloqueio divisional anterossuperior esquerdo.",
+  "C": "Supradesnivelamento difuso do segmento ST com infradesnivelamento do PR.",
+  "D": "Onda delta com intervalo PR curto.",
+  "E": "Ondas T apiculadas e alargamento do QRS."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "A cardiopatia chagásica crônica é uma miocardite fibrosante com acometimento preferencial do sistema de condução. O achado clássico, cobrado em provas de todo o país e principalmente nas áreas endêmicas (Centro-Oeste, Minas Gerais, Bahia), é o bloqueio de ramo direito associado ao bloqueio divisional anterossuperior esquerdo (BRD + BDAS). Também são frequentes extrassístoles ventriculares polimórficas, taquicardia ventricular não sustentada, bradiarritmias e bloqueios AV, além de aneurisma apical do VE (substrato de tromboembolismo e de arritmias). A morte súbita é a principal causa de óbito.",
+  "alts": {
+   "A": "O bloqueio de ramo esquerdo é mais associado à cardiopatia isquêmica, hipertensiva e à miocardiopatia dilatada idiopática. Na doença de Chagas é bem menos comum que o BRD.",
+   "B": "Correta. BRD + BDAS é a assinatura eletrocardiográfica da cardiopatia chagásica crônica.",
+   "C": "Supra de ST difuso com infra de PR é o padrão da pericardite aguda.",
+   "D": "PR curto com onda delta caracteriza a pré-excitação ventricular (Wolff-Parkinson-White).",
+   "E": "Ondas T apiculadas e alargamento do QRS são sinais de hipercalemia."
+  },
+  "chave": "Chagas crônico: forma indeterminada (a maioria, assintomática); cardíaca (BRD + BDAS, arritmias, aneurisma apical, IC); digestiva (megaesôfago e megacólon). O benzonidazol é indicado na fase aguda, em crianças e na forma crônica indeterminada de pacientes até cerca de 50 anos."
+ }
+},
+{
+ "area": "clinica", "topic": "infecto", "inst": "Estilo SES-GO", "region": "CO", "uf": "GO", "year": 2026,
+ "stem": "Homem de 47 anos, lavrador, tabagista, refere há 4 meses lesões ulceradas dolorosas na mucosa oral, com pontilhado hemorrágico fino sobre fundo granuloso, perda de 8 kg e tosse seca. A radiografia de tórax mostra infiltrado intersticial bilateral simétrico, poupando os ápices. O exame direto do raspado da lesão mostra leveduras com múltiplos brotamentos ('roda de leme'). Qual é o tratamento de escolha para a forma leve a moderada?",
+ "opts": {
+  "A": "Esquema RIPE por 6 meses.",
+  "B": "Itraconazol oral por 9 a 18 meses.",
+  "C": "Anfotericina B lipossomal por 14 dias, seguida de alta.",
+  "D": "Antimoniato de meglumina por 30 dias.",
+  "E": "Fluconazol em dose única."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "O quadro é típico da paracoccidioidomicose crônica do adulto: homem, trabalhador rural, tabagista, com lesões ulceradas de mucosa oral com pontilhado hemorrágico ('estomatite moriforme de Aguiar-Pupo'), acometimento pulmonar intersticial e emagrecimento. O fungo Paracoccidioides spp., visto como levedura com brotamentos múltiplos em 'roda de leme' ou 'orelha de Mickey', confirma o diagnóstico. O Consenso Brasileiro de Paracoccidioidomicose recomenda itraconazol (200 mg/dia) nas formas leves e moderadas, por 9 a 18 meses, até os critérios de cura clínica, radiológica e sorológica. O sulfametoxazol-trimetoprima é alternativa. Anfotericina B fica para as formas graves, seguida de terapia oral de manutenção.",
+  "alts": {
+   "A": "O quadro pulmonar e o emagrecimento podem lembrar tuberculose (inclusive são doenças que coexistem), mas o exame direto mostrou o fungo. RIPE não trata paracoccidioidomicose.",
+   "B": "Correta. Itraconazol é a primeira escolha nas formas leves e moderadas, em tratamento prolongado.",
+   "C": "Anfotericina B é reservada às formas graves ou disseminadas e não dispensa a manutenção prolongada com azólico ou SMX-TMP. Interromper após 14 dias leva a recidiva.",
+   "D": "Antimoniato de meglumina é o tratamento da leishmaniose, diagnóstico diferencial importante das lesões mucosas, mas a leishmaniose mucosa acomete principalmente o nariz (septo) e o exame mostraria amastigotas, não leveduras.",
+   "E": "Fluconazol em dose única é o tratamento de candidíase vulvovaginal não complicada; não tem papel na paracoccidioidomicose."
+  },
+  "chave": "Paracoccidioidomicose: crônica (adulto, rural, tabagista: pulmão + mucosa oral) × aguda/subaguda juvenil (linfonodos, fígado, baço, medula). Tratamento: itraconazol (leve/moderada); SMX-TMP como alternativa; anfotericina B nas formas graves."
+ }
+},
+{
+ "area": "clinica", "topic": "infecto", "inst": "Estilo SES-AM", "region": "N", "uf": "AM", "year": 2026,
+ "stem": "Mulher de 36 anos, moradora de Manaus, apresenta 9 lesões cutâneas eritematoacastanhadas, infiltradas, com bordas mal definidas e hipoestesia térmica, distribuídas no tronco e nos membros. O nervo ulnar direito está espessado. A baciloscopia de raspado intradérmico é positiva. Segundo as diretrizes atuais do Ministério da Saúde, a classificação operacional e o tratamento são:",
+ "opts": {
+  "A": "Paucibacilar; poliquimioterapia única (PQT-U) por 6 meses.",
+  "B": "Multibacilar; poliquimioterapia única (PQT-U: rifampicina, dapsona e clofazimina) por 12 meses.",
+  "C": "Multibacilar; rifampicina e dapsona por 6 meses.",
+  "D": "Paucibacilar; rifampicina em dose única.",
+  "E": "Multibacilar; poliquimioterapia por 24 meses obrigatoriamente."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "A classificação operacional da hanseníase para fins de tratamento é: paucibacilar (PB) com até 5 lesões de pele e baciloscopia negativa; multibacilar (MB) com mais de 5 lesões OU baciloscopia positiva (a positividade sozinha já define MB), além do comprometimento de mais de um tronco nervoso em muitas recomendações. A paciente tem 9 lesões e baciloscopia positiva: é multibacilar. Desde 2021 o Brasil adota a poliquimioterapia única (PQT-U), com os três fármacos (rifampicina, dapsona e clofazimina) para PB e MB; o que muda é a duração: 6 doses (6 meses) para PB e 12 doses (12 meses) para MB. Rifampicina e clofazimina são doses mensais supervisionadas; dapsona e clofazimina, doses diárias autoadministradas.",
+  "alts": {
+   "A": "A classificação está errada: mais de 5 lesões e baciloscopia positiva definem caso multibacilar. O esquema de 6 meses é o do paucibacilar.",
+   "B": "Correta. Multibacilar → PQT-U (rifampicina + dapsona + clofazimina) por 12 doses mensais.",
+   "C": "O esquema com apenas rifampicina e dapsona por 6 meses era o antigo esquema paucibacilar, substituído pela PQT-U. Além disso, o caso é multibacilar.",
+   "D": "Rifampicina em dose única é usada como quimioprofilaxia pós-exposição em contatos (estratégia adotada em alguns contextos), não como tratamento do doente.",
+   "E": "O tratamento do MB é de 12 doses. Prolongar para 24 doses é exceção (casos com melhora insatisfatória após avaliação em serviço de referência), não regra."
+  },
+  "chave": "Hanseníase: PB ≤ 5 lesões e baciloscopia negativa; MB > 5 lesões ou baciloscopia positiva. PQT-U para todos: PB 6 doses, MB 12 doses. Contatos: exame dermatoneurológico + BCG (conforme cicatriz vacinal)."
+ }
+},
+{
+ "area": "clinica", "topic": "gastro", "inst": "Estilo SES-PE", "region": "NE", "uf": "PE", "year": 2026,
+ "stem": "Homem de 29 anos, nascido na Zona da Mata pernambucana, onde tomava banho de rio na infância, é internado por hematêmese volumosa. Exame físico: baço palpável a 8 cm do rebordo costal, sem icterícia, ascite, aranhas vasculares ou eritema palmar. Albumina 3,9 g/dL, bilirrubinas normais, INR 1,1. A endoscopia mostra varizes esofágicas de grosso calibre. A ultrassonografia mostra fibrose periportal com espessamento das paredes dos vasos portais. O mecanismo da hipertensão portal neste paciente é:",
+ "opts": {
+  "A": "Pós-sinusoidal, por obstrução das veias supra-hepáticas.",
+  "B": "Sinusoidal, por cirrose com perda da função hepatocelular.",
+  "C": "Pré-sinusoidal intra-hepática, com função hepatocelular preservada.",
+  "D": "Pré-hepática, por trombose de veia porta secundária a pancreatite.",
+  "E": "Pós-hepática, por insuficiência cardíaca direita."
+ },
+ "ans": "C",
+ "exp": {
+  "resumo": "A forma hepatoesplênica da esquistossomose mansônica é a grande causa de hipertensão portal não cirrótica nas áreas endêmicas (Zona da Mata de Pernambuco e Alagoas, Bahia, Minas Gerais). Os ovos de Schistosoma mansoni ficam retidos nas vênulas portais intra-hepáticas, desencadeando reação granulomatosa e fibrose periportal (fibrose de Symmers, 'em haste de cachimbo'). O bloqueio é pré-sinusoidal: os hepatócitos e a arquitetura lobular são preservados. Por isso o paciente tem hipertensão portal exuberante (esplenomegalia volumosa, varizes que sangram) com função hepática normal (albumina, INR e bilirrubinas normais) e sem os estigmas de insuficiência hepatocelular. A hemorragia digestiva costuma ser bem tolerada e a encefalopatia é rara.",
+  "alts": {
+   "A": "Obstrução de veias supra-hepáticas é a síndrome de Budd-Chiari (pós-sinusoidal), que causa hepatomegalia dolorosa e ascite volumosa de início agudo/subagudo.",
+   "B": "Na cirrose o bloqueio é sinusoidal e há perda da função hepatocelular, com hipoalbuminemia, coagulopatia, icterícia e estigmas periféricos, ausentes neste paciente.",
+   "C": "Correta. Esquistossomose hepatoesplênica = hipertensão portal pré-sinusoidal com função hepatocelular preservada.",
+   "D": "A trombose de veia porta é pré-hepática e também preserva a função hepática, mas a ultrassonografia mostraria trombo/cavernoma portal, não fibrose periportal, e o contexto epidemiológico aponta para esquistossomose.",
+   "E": "Na insuficiência cardíaca direita (hepatopatia congestiva) há turgência jugular, hepatomegalia dolorosa, edema e refluxo hepatojugular."
+  },
+  "chave": "Esquistossomose hepatoesplênica: esplenomegalia volumosa + varizes + função hepática normal + fibrose periportal à US. Tratamento: praziquantel (não reverte a fibrose avançada); profilaxia do ressangramento com betabloqueador e ligadura elástica; a cirurgia clássica é a desconexão ázigo-portal com esplenectomia."
+ }
+},
+{
+ "area": "clinica", "topic": "neuro", "inst": "Estilo UNICAMP", "region": "SE", "uf": "SP", "year": 2026,
+ "stem": "Homem de 66 anos chega à emergência 2 horas após o início súbito de hemiparesia direita e afasia (NIHSS 12). A tomografia de crânio sem contraste não mostra hemorragia nem hipodensidade extensa. Glicemia capilar de 138 mg/dL. PA 204 × 116 mmHg em duas medidas. Não há contraindicações na história. Qual é a conduta adequada?",
+ "opts": {
+  "A": "Iniciar alteplase imediatamente, pois a hipertensão é uma resposta protetora para a perfusão cerebral.",
+  "B": "Contraindicar definitivamente a trombólise devido à pressão arterial.",
+  "C": "Reduzir a PA para menos de 185 × 110 mmHg (por exemplo, com labetalol ou nitroprussiato) e, conseguido o controle, realizar a trombólise, mantendo a PA abaixo de 180 × 105 mmHg nas 24 horas seguintes.",
+  "D": "Reduzir a PA para menos de 120 × 80 mmHg antes de qualquer conduta.",
+  "E": "Administrar ácido acetilsalicílico 300 mg e heparina plena e reavaliar em 24 horas."
+ },
+ "ans": "C",
+ "exp": {
+  "resumo": "O paciente está dentro da janela para trombólise intravenosa (até 4,5 horas do início dos sintomas), com tomografia sem hemorragia e déficit incapacitante. A PA acima de 185/110 mmHg não contraindica a trombólise de forma definitiva: ela precisa ser controlada antes da infusão, porque PA elevada aumenta o risco de transformação hemorrágica. Usam-se anti-hipertensivos IV tituláveis (labetalol, nicardipino, nitroprussiato). Se a PA baixar para < 185/110, trombolisa-se (alteplase 0,9 mg/kg, máximo 90 mg, 10% em bolus; ou tenecteplase, já incorporada em vários protocolos). Depois, mantém-se < 180/105 mmHg por 24 horas. Com NIHSS 12, deve-se ainda investigar oclusão de grande vaso (angiotomografia) para possível trombectomia mecânica, que não deve atrasar a trombólise.",
+  "alts": {
+   "A": "No AVC isquêmico SEM trombólise tolera-se PA até 220/120 mmHg ('hipertensão permissiva'). Para trombolisar, porém, a PA precisa estar abaixo de 185/110 antes da infusão.",
+   "B": "PA acima de 185/110 que não pode ser controlada é contraindicação; PA elevada que responde ao tratamento não é. Desistir da trombólise sem tentar o controle priva o paciente de um tratamento eficaz.",
+   "C": "Correta. Controlar a PA (< 185/110), trombolisar e manter < 180/105 nas 24 horas seguintes.",
+   "D": "Reduções bruscas e intensas da PA no AVC agudo podem ampliar a área isquêmica (penumbra), que depende da pressão de perfusão. Não há indicação de alvos tão baixos.",
+   "E": "AAS é iniciado 24 horas após a trombólise (ou de imediato se não houver trombólise). Heparina plena no AVC agudo não reduz recorrência precoce e aumenta sangramento, exceto em situações específicas."
+  },
+  "chave": "AVC isquêmico: trombólise até 4,5 h (PA < 185/110 antes, < 180/105 depois). Sem trombólise, tolerar até 220/120. Trombectomia: oclusão de grande vaso até 6 h (ou até 24 h com seleção por imagem)."
+ }
+},
+{
+ "area": "clinica", "topic": "emerg", "inst": "Estilo UFBA/SESAB", "region": "NE", "uf": "BA", "year": 2026,
+ "stem": "Mulher de 71 anos, diabética, é trazida ao pronto-socorro com febre, disúria, confusão mental e queda do estado geral há 1 dia. PA 82 × 46 mmHg (PAM 58), FC 118 bpm, FR 26 irpm. Lactato 4,6 mmol/L. Segundo as recomendações da Surviving Sepsis Campaign, além de colher culturas, as medidas a iniciar na primeira hora são:",
+ "opts": {
+  "A": "Antibiótico de amplo espectro e 30 mL/kg de cristaloide; vasopressor (noradrenalina) se a hipotensão persistir durante ou após a reposição, visando PAM ≥ 65 mmHg.",
+  "B": "Albumina 20% como expansor inicial e dopamina como vasopressor de primeira escolha.",
+  "C": "Aguardar o resultado da urocultura para escolher o antibiótico e evitar resistência.",
+  "D": "Hidrocortisona em dose de estresse para todos os pacientes antes da reposição volêmica.",
+  "E": "Bicarbonato de sódio para corrigir a hiperlactatemia e transfusão de hemácias para manter hemoglobina acima de 10 g/dL."
+ },
+ "ans": "A",
+ "exp": {
+  "resumo": "A paciente tem foco infeccioso urinário com disfunção orgânica e hipotensão com lactato ≥ 4 mmol/L, o que caracteriza choque séptico. O 'pacote da 1ª hora' da Surviving Sepsis Campaign inclui: medir lactato (e repetir se > 2), colher hemoculturas antes do antibiótico, iniciar antibiótico de amplo espectro o mais rápido possível (até 1 hora no choque séptico), infundir 30 mL/kg de cristaloide (preferencialmente balanceado) na hipotensão ou com lactato ≥ 4, e iniciar vasopressor se a hipotensão persistir, com alvo de PAM ≥ 65 mmHg. A noradrenalina é o vasopressor de primeira escolha e pode ser iniciada em veia periférica, sem esperar o acesso central.",
+  "alts": {
+   "A": "Correta. Antibiótico precoce + 30 mL/kg de cristaloide + noradrenalina se a hipotensão persistir, mirando PAM ≥ 65 mmHg.",
+   "B": "Cristaloides são os fluidos de escolha. A albumina pode ser considerada quando grandes volumes de cristaloide forem necessários, mas não como expansor inicial. A dopamina causa mais arritmias e não é primeira escolha.",
+   "C": "Cada hora de atraso no antibiótico do choque séptico aumenta a mortalidade. As culturas devem ser colhidas antes, sem atrasar o início do tratamento empírico.",
+   "D": "Hidrocortisona (200 mg/dia) é indicada quando há necessidade contínua de vasopressor em dose moderada a alta, não rotineiramente para todos e não antes da ressuscitação volêmica.",
+   "E": "Bicarbonato não é recomendado para acidose lática com pH ≥ 7,2. O alvo transfusional na sepse é hemoglobina ≥ 7 g/dL (estratégia restritiva), salvo isquemia miocárdica, hemorragia ativa ou hipoxemia grave."
+  },
+  "chave": "Pacote da 1ª hora: lactato, hemoculturas, antibiótico, 30 mL/kg de cristaloide, noradrenalina (PAM ≥ 65). Choque séptico = vasopressor para PAM ≥ 65 + lactato > 2 apesar de volume adequado."
+ }
+},
+{
+ "area": "clinica", "topic": "psiq", "inst": "Estilo UFPR", "region": "S", "uf": "PR", "year": 2026,
+ "stem": "Homem de 45 anos com transtorno bipolar tipo I, estável há 3 anos em uso de carbonato de lítio 900 mg/dia (litemia de controle 0,8 mEq/L), teve hidroclorotiazida associada recentemente pela UBS para tratar hipertensão. Três semanas depois apresenta tremor grosseiro, diarreia, ataxia de marcha e sonolência. Qual é a explicação mais provável e a conduta inicial?",
+ "opts": {
+  "A": "Recaída maníaca; aumentar a dose de lítio.",
+  "B": "Intoxicação por lítio por redução da excreção renal causada pelo tiazídico; suspender lítio e tiazídico, hidratar, dosar litemia e função renal e considerar hemodiálise se grave.",
+  "C": "Hipotireoidismo induzido por lítio; iniciar levotiroxina e manter as doses.",
+  "D": "Síndrome neuroléptica maligna; administrar dantroleno.",
+  "E": "Efeito colateral esperado e benigno do lítio; manter tudo e reavaliar em 3 meses."
+ },
+ "ans": "B",
+ "exp": {
+  "resumo": "O lítio tem janela terapêutica estreita (cerca de 0,6–1,2 mEq/L) e é excretado quase exclusivamente pelos rins, sendo reabsorvido no túbulo proximal junto com o sódio. Os tiazídicos causam depleção de sódio e volume, o que aumenta a reabsorção proximal de sódio e, com ela, de lítio, elevando a litemia em 25–40%. IECA/BRA e AINEs têm efeito semelhante. O quadro de tremor grosseiro, sintomas gastrointestinais, ataxia, disartria e rebaixamento do nível de consciência é típico de intoxicação. A conduta é suspender o lítio e o fármaco interativo, hidratar com soro fisiológico, dosar litemia seriada, eletrólitos e função renal e indicar hemodiálise em casos graves: litemia > 4,0 mEq/L, ou > 2,5 mEq/L com sintomas neurológicos importantes ou insuficiência renal.",
+  "alts": {
+   "A": "Os sintomas são neurológicos e gastrointestinais (toxicidade), não de humor elevado. Aumentar a dose agravaria a intoxicação.",
+   "B": "Correta. A interação tiazídico–lítio é clássica; suspender, hidratar, dosar litemia e avaliar diálise.",
+   "C": "O lítio causa hipotireoidismo com frequência, mas o quadro é de instalação lenta (fadiga, ganho de peso, intolerância ao frio) e não explica ataxia aguda com diarreia após a introdução do tiazídico.",
+   "D": "A síndrome neuroléptica maligna ocorre com antipsicóticos e cursa com rigidez muscular 'em cano de chumbo', hipertermia, instabilidade autonômica e CPK muito elevada.",
+   "E": "Tremor fino é efeito colateral comum do lítio. Tremor grosseiro com ataxia e sonolência é sinal de toxicidade e exige ação imediata."
+  },
+  "chave": "Aumentam a litemia: tiazídicos, IECA/BRA, AINEs, desidratação. Intoxicação: tremor grosseiro, ataxia, disartria, confusão, convulsões. Hemodiálise se litemia > 4,0, ou > 2,5 com sintomas graves ou insuficiência renal."
+ }
+}
+]
