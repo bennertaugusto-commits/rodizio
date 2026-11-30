@@ -95,3 +95,71 @@ export function filterQuestions(f = {}) {
     (!f.onlyExplained || q.exp));
 }
 export const sourceLabel = (q) => q.src === "Original" ? `Original Rodízio · ${q.inst}` : `${q.src} ${q.edition || q.year}${q.inst && q.src === "FUVEST/USP" ? " · SP" : ""}`;
+
+// ---------- questões pelo ASSUNTO de uma aula (palavras-chave do título) ----------
+const STOP = new Set(("aula aulas parte partes modulo mod video videos resumo resumao revisao revisoes questoes questao comentadas comentario " +
+  "intensivo extensivo semana bloco capitulo cap prof professor professora dr dra pdf mp4 mkv final inicial introducao intro geral basico " +
+  "avancado completo completa sobre para com sem dos das nos nas pelo pela entre como quando principais principal tudo nova novo mais " +
+  "medicina residencia medica medico revalida enare enamed prova provas tema temas assunto clinica cirurgia pediatria ginecologia " +
+  "obstetricia preventiva saude coletiva area ciclo turma live").split(" "));
+let qIndex = null;
+function buildIndex() {
+  const docs = D.questions.map((q) => norm(q.stem + " " + Object.values(q.opts).join(" ")));
+  const df = new Map();
+  for (const d of docs) for (const w of new Set(d.match(/[a-z0-9-]{3,}/g) || [])) df.set(w, (df.get(w) || 0) + 1);
+  qIndex = { docs, df, N: docs.length };
+}
+/** Palavras-chave do assunto: tira palavras genéricas, números e o nome da área/tema da aula. */
+export function subjectTerms(lesson) {
+  const generic = new Set([...norm(areaName(lesson.area) + " " + topicName(lesson.topic)).split(/\s+/)].filter(Boolean));
+  const text = norm(`${lesson.title || ""} ${(lesson.caption || "").split("\n")[0]}`);
+  const words = (text.match(/[a-z][a-z0-9-]{2,}/g) || []).filter((w) => w.length >= 4 && !STOP.has(w) && !generic.has(w));
+  // siglas curtas importantes (AVC, IAM, DPOC, HIV, TEP, ITU, DRGE, LES...)
+  const acr = ((lesson.title || "").match(/\b[A-Z]{2,5}\b/g) || []).map((a) => a.toLowerCase()).filter((a) => !STOP.has(a));
+  return [...new Set([...words, ...acr])].slice(0, 8);
+}
+// siglas comuns nos títulos e como aparecem escritas por extenso nas provas (texto já sem acento)
+const SYN = {
+  avc: ["acidente vascular cerebral", "acidente vascular encefalico"], ave: ["acidente vascular encefalico", "acidente vascular cerebral", "avc"],
+  iam: ["infarto agudo do miocardio", "infarto do miocardio"], sca: ["sindrome coronariana aguda"], icc: ["insuficiencia cardiaca"], ic: ["insuficiencia cardiaca"],
+  tep: ["tromboembolismo pulmonar", "embolia pulmonar"], tvp: ["trombose venosa profunda"], tev: ["tromboembolismo venoso"],
+  dpoc: ["doenca pulmonar obstrutiva cronica"], itu: ["infeccao urinaria", "infeccao do trato urinario"], drge: ["doenca do refluxo gastroesofagico", "refluxo gastroesofagico"],
+  hda: ["hemorragia digestiva alta"], hdb: ["hemorragia digestiva baixa"], has: ["hipertensao arterial"], dm: ["diabetes"], dm2: ["diabetes tipo 2", "diabetes mellitus tipo 2"],
+  les: ["lupus"], ar: ["artrite reumatoide"], ira: ["insuficiencia renal aguda", "lesao renal aguda"], lra: ["lesao renal aguda", "insuficiencia renal aguda"], drc: ["doenca renal cronica"],
+  tce: ["traumatismo cranioencefalico", "trauma cranioencefalico"], pcr: ["parada cardiorrespiratoria"], rcp: ["reanimacao cardiopulmonar"], cad: ["cetoacidose diabetica"],
+  hiv: ["virus da imunodeficiencia humana"], aids: ["sindrome da imunodeficiencia adquirida"], tb: ["tuberculose"], dip: ["doenca inflamatoria pelvica"],
+  ist: ["infeccao sexualmente transmissivel", "infeccoes sexualmente transmissiveis", "dst"], dmg: ["diabetes gestacional", "diabetes mellitus gestacional"],
+  dpp: ["descolamento prematuro de placenta"], rpm: ["rotura prematura de membranas", "ruptura prematura de membranas"], hpp: ["hemorragia pos-parto"],
+  sop: ["ovarios policisticos", "ovario policistico"], sus: ["sistema unico de saude"], aps: ["atencao primaria"], esf: ["estrategia saude da familia"],
+  rn: ["recem-nascido", "recem-nascidos"], dii: ["doenca inflamatoria intestinal"], hpb: ["hiperplasia prostatica"], ivas: ["infeccao de vias aereas superiores"],
+};
+const stemOf = (w) => (w.length >= 7 ? w.slice(0, w.length - 2) : w);  // endocardite ~ endocardites
+/** Questões que tratam do assunto da aula, da mais para a menos relacionada (mesma área primeiro em caso de empate). */
+export function questionsBySubject(lesson, { area } = {}) {
+  const terms = subjectTerms(lesson);
+  if (!terms.length) return [];
+  if (!qIndex) buildIndex();
+  const { docs, df, N } = qIndex;
+  // siglas e palavras curtas precisam casar inteiras (TEP ≠ TEPT); palavras longas aceitam variações (endocardite/endocardites)
+  const pattern = (t) => {
+    if (SYN[t]) return new RegExp(`(?<![a-z0-9])(${[t, ...SYN[t]].join("|")})(?![a-z0-9])`);
+    return t.length <= 4 ? new RegExp(`(?<![a-z0-9])${t}(?![a-z0-9])`) : new RegExp(`(?<![a-z0-9])${stemOf(t).replace(/-/g, "\\-")}`);
+  };
+  const idf = (re) => { let n = 0; for (const [w, c] of df) if (re.test(` ${w} `)) n += c; return n ? Math.log(N / n) : 0; };
+  const weights = terms.map((t) => { const re = pattern(t); return { t, re, w: idf(re) }; }).filter((x) => x.w > 0.7);  // ignora termos muito comuns
+  if (!weights.length) return [];
+  const max = Math.max(...weights.map((x) => x.w));
+  const strong = weights.filter((x) => x.w >= max * 0.6);  // termos específicos do assunto
+  const total = weights.reduce((a, x) => a + x.w, 0);
+  const main = [], related = [];
+  D.questions.forEach((q, i) => {
+    const d = docs[i];
+    if (!strong.some((x) => x.re.test(d))) return;  // precisa citar pelo menos um termo específico
+    const share = weights.reduce((a, x) => a + (x.re.test(d) ? x.w : 0), 0) / total;
+    const score = share + (area && q.area === area ? 0.05 : 0);
+    // assunto principal: cita todos os termos específicos ou a maior parte do "peso" do título
+    (strong.every((x) => x.re.test(d)) || share >= 0.6 ? main : related).push({ q, score });
+  });
+  const sort = (arr) => arr.sort((a, b) => b.score - a.score).map((x) => x.q);
+  return Object.assign([...sort(main), ...sort(related)], { primary: main.length });
+}

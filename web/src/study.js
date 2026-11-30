@@ -1,6 +1,6 @@
 // Regras de estudo: revisão espaçada (flashcards, aulas, questões), plano diário e estatísticas.
 import { db, kv } from "./store.js";
-import { D, filterQuestions, regionPriority } from "./data.js";
+import { D, filterQuestions, regionPriority, questionsBySubject } from "./data.js";
 import { lessonOrder } from "./tg.js";
 
 export const today = () => iso(new Date());
@@ -80,6 +80,26 @@ export async function pickQuestions(filter, n, { mode = "mix" } = {}) {
   const rest = regionPriority(pool.filter((q) => ans.has(q.id) && !(ans.get(q.id).due && ans.get(q.id).due <= t)));
   const out = [...due.slice(0, Math.ceil(n / 3)), ...fresh, ...due.slice(Math.ceil(n / 3)), ...rest];
   return [...new Set(out)].slice(0, n);
+}
+
+/** Questões para uma aula: primeiro as do assunto (inéditas e erros vencidos antes), depois completa com o tema. */
+export async function questionsForLesson(lesson, n = 10) {
+  const ans = await answersMap();
+  const t = today();
+  const all = questionsBySubject(lesson, { area: D.areaById[lesson.area] ? lesson.area : undefined });
+  const rank = (q) => { const a = ans.get(q.id); return !a ? 0 : a.due && a.due <= t ? 1 : 2; };
+  const order = (arr) => arr.map((q, i) => ({ q, i })).sort((a, b) => rank(a.q) - rank(b.q) || a.i - b.i).map((x) => x.q.id);
+  // assunto principal primeiro (inéditas e erros vencidos antes); as só relacionadas entram para completar
+  const mainIds = order(all.slice(0, all.primary)).slice(0, n);
+  const relatedIds = order(all.slice(all.primary)).slice(0, n - mainIds.length);
+  const subjIds = [...mainIds, ...relatedIds];
+  const subj = all.slice(0, all.primary);
+  let rest = [];
+  if (subjIds.length < n) {
+    const filter = { areas: D.areaById[lesson.area] ? [lesson.area] : undefined, topics: lesson.topic !== "geral" ? [lesson.topic] : undefined, includeRplus: false };
+    rest = (await pickQuestions(filter, n * 2)).map((q) => q.id).filter((id) => !subjIds.includes(id)).slice(0, n - subjIds.length);
+  }
+  return { ids: [...subjIds, ...rest], subjectIds: mainIds, relatedIds, totalSubject: subj.length };
 }
 
 // ---------- aulas ----------
@@ -244,6 +264,17 @@ export async function buildPlan() {
       const past = track.blocks.filter((b) => b.end < t && b.topic !== "revisao").map((b) => b.topic);
       if (past.length) a.push(...await pickQuestions({ areas: [cur.area], topics: past, includeRplus: false }, nFocus - a.length));
     } else if (cur) a = await pickQuestions({ areas: [cur.area], topics: track.chosen, includeRplus: false }, nFocus);
+    // fixação: questões do assunto das aulas assistidas nos últimos 3 dias (até 40% das questões de foco)
+    const recent = lessons.filter((l) => l.watchedAt && daysBetween(l.watchedAt, t) <= 3).sort((x, y) => y.watchedAt.localeCompare(x.watchedAt));
+    // vale com ou sem rodízio cadastrado
+    const fixN = Math.ceil((nFocus || s.qPerDay) * 0.4);
+    const fix = [];
+    for (const l of recent) {
+      if (fix.length >= fixN) break;
+      const r = await questionsForLesson(l, Math.max(3, Math.ceil(fixN / Math.min(recent.length, 4))));
+      for (const id of [...r.subjectIds, ...r.relatedIds]) if (!fix.some((q) => q.id === id)) fix.push(D.qById[id]);
+    }
+    a = [...fix.slice(0, fixN), ...a];
     const b = focusArea && a.length < nFocus ? await pickQuestions({ areas: [focusArea], includeRplus: false }, nFocus - a.length) : [];
     const c = await pickQuestions({ includeRplus: false }, s.qPerDay * 2);
     qids = [...new Set([...a, ...b, ...c].map((q) => q.id))].slice(0, s.qPerDay);

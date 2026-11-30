@@ -2,7 +2,8 @@ import { $, $$, el, esc, toast, dot, areaTag, topicTag, fmtDur, fmtD, fmtDLong, 
 import { D, areaName, areaColor, topicName } from "../data.js";
 import { db, kv } from "../store.js";
 import * as tg from "../tg.js";
-import { markWatched, markReviewed, lessonSeconds, settings, today, pickQuestions } from "../study.js";
+import { markWatched, markReviewed, lessonSeconds, settings, today, pickQuestions, questionsForLesson } from "../study.js";
+import { subjectTerms } from "../data.js";
 
 const PLAN_LABEL = { review: "Revisão", focus: "Tema do dia", catchup: "Recuperar temas anteriores da trilha", next: "Pré-estudo do próximo rodízio", other: "Temas que mais caem nas outras áreas" };
 const dl = {};
@@ -113,7 +114,7 @@ register("player", async (v, { id, back }) => {
       <button class="btn ${l.watchedAt ? "" : "primary"} full" id="p-watch">${l.watchedAt ? "✓ Assistida · desmarcar" : "Marcar como assistida"}</button>
       ${reviewDue ? `<button class="btn full" id="p-review">✓ Revisão feita</button>` : ""}
       ${l.nextReview ? `<div class="muted small">Próxima revisão: ${fmtD(l.nextReview)}</div>` : ""}
-      <button class="btn full" id="p-q">📝 Questões deste tema</button>
+      <button class="btn full" id="p-q">📝 Questões desta aula</button><div class="muted small" id="p-q-info"></div>
       ${url ? `<button class="btn ghost sm" id="p-save">Salvar arquivo</button><button class="btn ghost danger sm" id="p-del">Apagar do aparelho</button>` : ""}
     </div></div>`;
   const b = $("[data-dl]", v); if (b) renderDl(b, l);
@@ -126,9 +127,12 @@ register("player", async (v, { id, back }) => {
   let nt; $("#p-note", v).oninput = (e) => { clearTimeout(nt); nt = setTimeout(() => save({ note: e.target.value }), 500); };
   $("#p-watch", v).onclick = async () => { await markWatched(id, !l.watchedAt); show("player", { id, back: playerBack }); };
   $("#p-review", v) && ($("#p-review", v).onclick = async () => { await markReviewed(id); toast("Revisão registrada ✓"); show("player", { id, back: playerBack }); });
+  questionsForLesson(l, 10).then((r) => { const box = $("#p-q-info", v); if (box) box.textContent = r.totalSubject ? `${r.totalSubject} questões do banco tratam do assunto desta aula` : "Sem questões específicas do assunto; usa questões do tema"; });
   $("#p-q", v).onclick = async () => {
-    const qs = await pickQuestions({ areas: D.areaById[l.area] ? [l.area] : undefined, topics: l.topic !== "geral" ? [l.topic] : undefined }, 10);
-    show("questions", { session: { qids: qs.map((q) => q.id), title: `Questões · ${topicName(l.topic) || areaName(l.area)}` }, back: "player", backParams: { id, back: playerBack }, navAs: "questions" });
+    const r = await questionsForLesson(l, 10);
+    const terms = subjectTerms(l);
+    const title = r.subjectIds.length || r.relatedIds.length ? `Questões · ${l.title}` : `Questões · ${topicName(l.topic) || areaName(l.area)}`;
+    show("questions", { session: { qids: r.ids, title, subjectIds: r.subjectIds, relatedIds: r.relatedIds, subjectNote: r.subjectIds.length || r.relatedIds.length ? [r.subjectIds.length && `${r.subjectIds.length} do assunto da aula`, r.relatedIds.length && `${r.relatedIds.length} relacionada${r.relatedIds.length > 1 ? "s" : ""} ao assunto`, r.ids.length - r.subjectIds.length - r.relatedIds.length > 0 && `${r.ids.length - r.subjectIds.length - r.relatedIds.length} do tema ${topicName(l.topic)}`].filter(Boolean).join(" + ") : `Nenhuma questão do banco cita ${terms.length ? `“${terms.slice(0, 3).join(", ")}”` : "o assunto do título"}; questões do tema ${topicName(l.topic)}` }, back: "player", backParams: { id, back: playerBack }, navAs: "questions" });
   };
   $("#p-save", v) && ($("#p-save", v).onclick = () => download(blob, l.filename || `${l.title}.${l.kind === "pdf" ? "pdf" : "mp4"}`));
   $("#p-del", v) && ($("#p-del", v).onclick = async () => { if (confirm("Apagar o arquivo desta aula do aparelho? Você pode baixar de novo depois.")) { await tg.deleteLessonFile(id); show("player", { id, back: playerBack }); } });

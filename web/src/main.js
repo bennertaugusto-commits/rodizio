@@ -1,6 +1,6 @@
-// Rodízio — ponto de entrada (roda igual no iPad, no navegador e dentro do app de desktop).
+﻿// Rodízio — ponto de entrada (roda igual no iPad, no navegador e dentro do app de desktop).
 import { kv, persistStorage } from "./store.js";
-import { D, loadData, areaName, areaColor } from "./data.js";
+import { D, loadData, areaName, areaColor, questionsBySubject, subjectTerms } from "./data.js";
 import * as tg from "./tg.js";
 import { rotationOn, daysBetween, today, addActivity } from "./study.js";
 import { $, $$, esc, toast, show, refresh, currentView } from "./ui/core.js";
@@ -89,4 +89,5 @@ async function boot() {
   } else startOnboarding(0, enterApp);
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => { });
 }
+if (__DEV__) window.__dev = { D, questionsBySubject, subjectTerms };
 boot();

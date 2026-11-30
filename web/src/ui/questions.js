@@ -8,7 +8,8 @@ import { confirmCost, costHint } from "./costs.js";
 const SOURCES = ["Revalida", "ENARE", "ENAMED", "FUVEST/USP", "Original"];
 
 /* ================= Sessão de questões ================= */
-export async function runSession(root, qids, { title = "Questões", mode = "practice", minutes = 0, onExit, examId } = {}) {
+export async function runSession(root, qids, { title = "Questões", mode = "practice", minutes = 0, onExit, examId, subjectIds = [], relatedIds = [], subjectNote = "" } = {}) {
+  const subjSet = new Set(subjectIds), relSet = new Set(relatedIds);
   if (!qids.length) { root.innerHTML = `<div class="empty"><div class="ic">🔎</div><h2>Nenhuma questão encontrada</h2><p>Mude os filtros e tente de novo.</p></div>`; return; }
   const exam = mode === "exam";
   const state = { i: 0, picks: {}, struck: {}, answered: {}, started: Date.now(), qStart: Date.now(), results: [] };
@@ -17,6 +18,7 @@ export async function runSession(root, qids, { title = "Questões", mode = "prac
   root.innerHTML = `<div class="sess">
     <div class="sess-head"><button class="btn ghost" id="s-exit">← Sair</button><div><b>${esc(title)}</b><div class="muted small" id="s-sub"></div></div><span class="spacer"></span>
       ${exam ? `<div class="timer" id="s-timer"></div><button class="btn primary" id="s-finish">Finalizar simulado</button>` : ""}</div>
+    ${subjectNote ? `<div class="notice small" style="margin-bottom:12px">📌 ${esc(subjectNote)}</div>` : ""}
     <div class="bar thin"><span id="s-bar"></span></div>
     ${exam ? `<div class="qgrid" id="s-grid"></div>` : ""}
     <div id="s-body"></div></div>`;
@@ -38,7 +40,7 @@ export async function runSession(root, qids, { title = "Questões", mode = "prac
     drawGrid();
     const prev = answersCache.get(id);
     body.innerHTML = `<div class="qcard">
-      <div class="qmeta">${areaTag(q.area)}${topicTag(q.topic)}<span class="tag ghost">${esc(sourceLabel(q))}</span><span class="tag ghost">${esc(regionName(q.region))}</span>
+      <div class="qmeta">${subjSet.has(id) ? `<span class="tag okc">Assunto da aula</span>` : relSet.has(id) ? `<span class="tag">Relacionada ao assunto</span>` : ""}${areaTag(q.area)}${topicTag(q.topic)}<span class="tag ghost">${esc(sourceLabel(q))}</span><span class="tag ghost">${esc(regionName(q.region))}</span>
         ${prev ? `<span class="tag ${prev.lastOk ? "okc" : "badc"}">Você já fez: ${prev.lastOk ? "acertou" : "errou"}</span>` : ""}<span class="spacer"></span>
         <button class="icon-btn ${prev?.fav ? "on" : ""}" id="q-fav" title="Favoritar">★</button></div>
       <div class="qstem">${esc(q.stem).replace(/\n/g, "<br>")}</div>

@@ -1,4 +1,4 @@
-// Bundles src/main.js for the browser (iPad/desktop). Usage: node build.mjs [--watch]
+﻿// Bundles src/main.js for the browser (iPad/desktop). Usage: node build.mjs [--watch]
 import * as esbuild from "esbuild";
 import path from "node:path";
 import fs from "node:fs";
@@ -18,7 +18,7 @@ const browserShims = {
 const opts = {
   entryPoints: ["src/main.js"], bundle: true, format: "iife", platform: "browser", target: ["safari15", "chrome100"],
   outfile: "public/app.js", inject: ["src/shims/node-globals.js"], plugins: [browserShims], minify: !process.argv.includes("--dev"),
-  define: { "process.env.NODE_DEBUG": "false" }, logLevel: "warning", sourcemap: false,
+  define: { "process.env.NODE_DEBUG": "false", __DEV__: String(process.argv.includes("--dev")) }, logLevel: "warning", sourcemap: false,
 };
 fs.writeFileSync("public/style.css", fs.readFileSync("src/style-base.css", "utf8") + fs.readFileSync("src/style-v2.css", "utf8"));
 if (process.argv.includes("--watch")) { (await esbuild.context(opts)).watch(); } else { await esbuild.build(opts); console.log("built", fs.statSync(opts.outfile).size, "bytes"); }
