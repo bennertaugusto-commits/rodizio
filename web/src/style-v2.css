@@ -188,3 +188,11 @@ label.check input { width: 16px; height: 16px; accent-color: var(--accent); }
 .ctable th { text-align: left; color: var(--faint); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; padding: 6px 4px; }
 .ctable td { padding: 8px 4px; border-top: 1px solid var(--border); }
 .hist-list { max-height: 360px; overflow: auto; }
+
+/* vários canais */
+.flabel { font-size: 12px; color: var(--faint); text-transform: uppercase; letter-spacing: .06em; margin: 14px 0 8px; font-weight: 600; }
+.ch-check { width: 22px; height: 22px; flex: none; border-radius: 6px; border: 2px solid var(--faint); display: grid; place-items: center; font-size: 13px; font-weight: 800; color: var(--accent-ink); }
+.ch-item.sel .ch-check { background: var(--accent); border-color: var(--accent); }
+.ch-manage { display: flex; flex-direction: column; gap: 6px; }
+.ch-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); }
+.ch-row .avatar { width: 30px; height: 30px; border-radius: 8px; font-size: 13px; }

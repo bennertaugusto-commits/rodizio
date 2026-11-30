@@ -24,6 +24,7 @@ function finish() {
   onDone();
 }
 function go(step) {
+  if (step < 0) return finish();
   $("#ob-steps").innerHTML = STEPS.map((s, i) => `<li class="${i < step ? "done" : i === step ? "current" : ""}">${s}</li>`).join("");
   const b = $("#ob-body");
   b.innerHTML = "";
@@ -114,33 +115,46 @@ function login(b) {
 function channel(b) {
   b.append(el(`<div>
     <h1>Onde estão as aulas?</h1>
-    <p class="lead">Escolha o canal ou grupo com as videoaulas. Pode ser um canal com tudo misturado: o Rodízio separa por área e tema.</p>
+    <p class="lead">Marque um ou mais canais e grupos com videoaulas. Podem ser canais com tudo misturado: o Rodízio separa cada aula por área e tema, e junta tudo no mesmo plano de estudos.</p>
     <input type="text" id="ch-search" placeholder="Buscar canal…" style="width:100%">
     <div class="ch-list" id="ch-list"><div class="row muted"><span class="spinner sm"></span> Carregando seus canais…</div></div>
-    ${actions(reconfig ? null : 2, "Usar este canal →", reconfig ? `<button class="btn ghost" data-cancel>Cancelar</button>` : "")}
+    ${actions(reconfig ? null : 2, "Continuar →", reconfig ? `<button class="btn ghost" data-cancel>Cancelar</button>` : "")}
   </div>`));
-  let chans = [], sel = null;
-  const next = $("[data-next]", b); next.disabled = true;
+  let chans = [];
+  const before = tg.channels();
+  const sel = new Map(before.map((c) => [c.id, c]));
+  const next = $("[data-next]", b);
+  const label = () => { next.disabled = !sel.size; next.textContent = sel.size > 1 ? `Usar ${sel.size} canais →` : sel.size ? "Usar este canal →" : "Escolha pelo menos um"; };
   const draw = () => {
     const q = $("#ch-search").value.toLowerCase();
     const list = $("#ch-list"); list.innerHTML = "";
-    chans.filter((c) => c.title.toLowerCase().includes(q)).forEach((c) => {
-      const it = el(`<div class="ch-item ${c.protected ? "locked" : ""} ${sel?.id === c.id ? "sel" : ""}"><div class="avatar">${esc(c.title[0] || "?")}</div>
+    // os já escolhidos aparecem primeiro
+    chans.filter((c) => c.title.toLowerCase().includes(q)).sort((x, y) => sel.has(y.id) - sel.has(x.id)).forEach((c) => {
+      const on = sel.has(c.id);
+      const it = el(`<div class="ch-item ${c.protected ? "locked" : ""} ${on ? "sel" : ""}"><span class="ch-check">${on ? "✓" : ""}</span><div class="avatar">${esc(c.title[0] || "?")}</div>
         <div style="flex:1;min-width:0"><div style="font-weight:600">${esc(c.title)}</div><div class="muted small">${c.kind}${c.members ? ` · ${c.members} membros` : ""}${c.protected ? " · 🔒 conteúdo protegido pelo dono" : ""}</div></div></div>`);
-      it.onclick = () => { sel = c; next.disabled = false; draw(); };
+      it.onclick = () => {
+        if (c.protected) return toast("Este canal tem o conteúdo protegido pelo dono (salvar e encaminhar desativados). O Rodízio respeita essa proteção e não baixa aulas dele.", true);
+        on ? sel.delete(c.id) : sel.set(c.id, { id: c.id, title: c.title });
+        label(); draw();
+      };
       list.append(it);
     });
   };
+  label();
   tg.listChannels().then((r) => { chans = r; draw(); }).catch((e) => { $("#ch-list").innerHTML = `<div class="notice warn">${esc(tg.friendly(e))}</div>`; });
   $("#ch-search", b).oninput = draw;
   $("[data-back]", b) && ($("[data-back]", b).onclick = () => go(2));
   $("[data-cancel]", b) && ($("[data-cancel]", b).onclick = finish);
   next.onclick = async () => {
-    if (sel.protected) return toast("Este canal tem o conteúdo protegido pelo dono (salvar e encaminhar desativados). O Rodízio respeita essa proteção e não baixa aulas dele.", true);
-    const old = kv.get("channel");
-    if (old && old.id !== sel.id) { await kv.set("lastMsgId", 0); await kv.set("lastContext", { area: null, topic: "geral", msg: 0 }); }
-    await kv.set("channel", { id: sel.id, title: sel.title });
-    go(reconfig ? 7 : 4);
+    const removed = before.filter((c) => !sel.has(c.id));
+    if (removed.length && !confirm(`Remover ${removed.map((c) => `“${c.title}”`).join(", ")}? As aulas desse(s) canal(is) e os vídeos baixados deles serão apagados deste aparelho.`)) return;
+    for (const c of removed) await tg.removeChannel(c.id, true);
+    // mantém a ordem dos que já existiam e acrescenta os novos no fim
+    const keep = before.filter((c) => sel.has(c.id));
+    const added = [...sel.values()].filter((c) => !before.some((x) => x.id === c.id));
+    await tg.setChannels([...keep, ...added]);
+    go(reconfig ? (added.length ? 7 : -1) : 4);
   };
 }
 
@@ -179,10 +193,10 @@ function internship(b) {
     <h1>Seu internato</h1>
     <p class="lead">Cadastre os rodízios. Durante cada um, as aulas e questões do dia priorizam aquela área; nas 2 semanas antes de trocar, o plano adianta a próxima. Se ainda não sabe as datas, pode pular.</p>
     <div id="rot-ed"></div>
-    ${actions(kv.get("channel") ? 3 : 0, "Continuar →", `<button class="btn ghost" data-skip>Pular</button>`)}
+    ${actions(tg.hasChannels() ? 3 : 0, "Continuar →", `<button class="btn ghost" data-skip>Pular</button>`)}
   </div>`));
   const get = rotationEditor($("#rot-ed", b), kv.get("rotations", []));
-  $("[data-back]", b).onclick = () => go(kv.get("channel") ? 3 : 0);
+  $("[data-back]", b).onclick = () => go(tg.hasChannels() ? 3 : 0);
   $("[data-skip]", b).onclick = () => go(5);
   $("[data-next]", b).onclick = async () => { const r = get(); if (!r) return; await kv.set("rotations", r); go(5); };
 }
@@ -233,25 +247,25 @@ export function routineEditor(container, st) {
   };
 }
 function routine(b) {
-  b.append(el(`<div><h1>Sua rotina</h1><p class="lead">Seja realista: no internato, 2 a 4 horas por dia já rendem muito.</p><div id="rt"></div>${actions(5, kv.get("channel") ? "Continuar →" : "Começar a estudar →")}</div>`));
+  b.append(el(`<div><h1>Sua rotina</h1><p class="lead">Seja realista: no internato, 2 a 4 horas por dia já rendem muito.</p><div id="rt"></div>${actions(5, tg.hasChannels() ? "Continuar →" : "Começar a estudar →")}</div>`));
   const get = routineEditor($("#rt", b), settings());
   $("[data-back]", b).onclick = () => go(5);
   $("[data-next]", b).onclick = async () => {
     const st = get(); if (!st) return;
     await kv.set("study", { ...settings(), ...st });
     await kv.del(`plan:${today()}`);
-    if (kv.get("channel")) go(7); else { await kv.set("onboarded", true); finish(); }
+    if (tg.hasChannels()) go(7); else { await kv.set("onboarded", true); finish(); }
   };
 }
 
 function firstSync(b) {
-  b.append(el(`<div><h1>Lendo o canal ${esc(kv.get("channel")?.title || "")}</h1>
+  b.append(el(`<div><h1>${tg.channels().length > 1 ? `Lendo ${tg.channels().length} canais` : `Lendo o canal ${esc(tg.channels()[0]?.title || "")}`}</h1>
     <p class="lead">O Rodízio lista as videoaulas e PDFs e separa por área e tema. Nada é baixado agora: você baixa só o que for estudar.</p>
     <div class="card" id="ob-sync"><div class="row"><span class="spinner sm"></span> Conectando…</div></div></div>`));
   const box = $("#ob-sync", b);
   const off = (ev, d) => {
     if (ev !== "sync" || !document.body.contains(box)) return;
-    if (d.state === "running") box.innerHTML = `<div class="row"><span class="spinner sm"></span> ${d.scanned} mensagens lidas · ${d.added} aulas</div>`;
+    if (d.state === "running") box.innerHTML = `<div class="row"><span class="spinner sm"></span> ${d.channel ? `${esc(d.channel)} · ` : ""}${d.scanned} mensagens lidas · ${d.added} aulas</div>`;
     if (d.state === "error") box.innerHTML = `<div class="notice warn">${esc(d.error)}</div><div class="ob-actions"><span class="spacer"></span><button class="btn" id="retry">Tentar de novo</button></div>`, $("#retry").onclick = () => go(7);
     if (d.state === "done") summary();
   };

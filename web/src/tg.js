@@ -101,63 +101,111 @@ export async function listChannels() {
   return out;
 }
 
-// ---------- indexação do canal ----------
+// ---------- canais (vários ao mesmo tempo) ----------
+const NEW_CTX = () => ({ area: null, topic: "geral", msg: 0 });
+/** Lista de canais escolhidos. Converte o formato antigo (um canal só) na primeira leitura. */
+export function channels() {
+  let list = kv.get("channels");
+  if (!list) {
+    const old = kv.get("channel");
+    list = old ? [{ id: old.id, title: old.title, lastMsgId: kv.get("lastMsgId", 0), lastContext: kv.get("lastContext", NEW_CTX()), lastSync: kv.get("lastSync", 0) }] : [];
+    kv.set("channels", list);
+  }
+  return list;
+}
+export const hasChannels = () => channels().length > 0;
+const changed = () => window.dispatchEvent(new Event("rodizio:channels"));
+async function saveChannel(id, patch) {
+  const list = channels().map((c) => (c.id === id ? { ...c, ...patch } : c));
+  await kv.set("channels", list);
+}
+/** Define quais canais usar: mantém o progresso de leitura dos que já estavam e começa do zero os novos. */
+export async function setChannels(selected) {
+  const cur = new Map(channels().map((c) => [c.id, c]));
+  await kv.set("channels", selected.map((s) => cur.get(s.id) ? { ...cur.get(s.id), title: s.title } : { id: s.id, title: s.title, lastMsgId: 0, lastContext: NEW_CTX(), lastSync: 0 }));
+  changed();
+}
+/** Remove um canal; se pedido, apaga também as aulas dele (e os vídeos baixados). */
+export async function removeChannel(id, deleteLessons) {
+  await kv.set("channels", channels().filter((c) => c.id !== id));
+  if (deleteLessons) for (const l of await db.all("lessons")) if (l.chatId === id) { await db.delIndex("chunks", "lessonId", l.id); await db.del("lessons", l.id); }
+  changed();
+}
+export const channelTitle = (id) => channels().find((c) => c.id === id)?.title || "canal removido";
+/** Ordem das aulas: canal (na ordem em que foram adicionados) e depois a ordem de postagem no canal. */
+export function lessonOrder() {
+  const idx = new Map(channels().map((c, i) => [c.id, i]));
+  return (a, b) => (idx.get(a.chatId) ?? 99) - (idx.get(b.chatId) ?? 99) || a.msgId - b.msgId;
+}
+export const lastSync = () => Math.max(0, ...channels().map((c) => c.lastSync || 0));
+
+// ---------- indexação ----------
 let syncing = false;
 export const isSyncing = () => syncing;
-export async function sync() {
+/** Lê as mensagens novas de todos os canais (ou só de `only`), um de cada vez. */
+export async function sync(only) {
   if (syncing) return;
   syncing = true;
+  const list = channels().filter((ch) => !only || ch.id === only);
+  let scanned = 0, added = 0;
+  const errors = [], protectedCh = [];
   try {
-    const ch = kv.get("channel");
     const c = await ensure();
-    const entity = await c.getEntity(bigInt(ch.id));
-    const chatProtected = !!entity.noforwards;
-    let lastId = kv.get("lastMsgId", 0);
-    let ctx = kv.get("lastContext", { area: null, topic: "geral", msg: 0 });
-    let scanned = 0, added = 0, batch = [];
-    emit("sync", { state: "running", scanned, added });
-    for await (const m of c.iterMessages(entity, { reverse: true, minId: lastId, limit: undefined })) {
-      scanned++;
-      const text = m.message || "";
-      const f = m.file;
-      let kind = null;
-      if (f) {
-        const mime = (f.mimeType || "").toLowerCase();
-        if (m.video || mime.startsWith("video/")) kind = "video";
-        else if (mime === "application/pdf") kind = "pdf";
-      }
-      if (!kind) {
-        const r = classifyText(text);
-        if (r.area && r.conf >= 2) ctx = { area: r.area, topic: r.topic, msg: m.id };
-      } else {
-        const name = f.name || "";
-        let r = classifyText(text, name), source = "auto";
-        if (r.area) { if (r.conf >= 2) ctx = { area: r.area, topic: r.topic, msg: m.id }; }
-        else if (ctx.area && m.id - ctx.msg <= CONTEXT_WINDOW) { r = { area: ctx.area, topic: ctx.topic }; source = "contexto"; }
-        else r = { area: "outros", topic: "geral" };
-        let title = (text.split("\n").map((s) => s.trim()).find(Boolean) || "");
-        if (!title) title = name.replace(/\.[a-z0-9]{2,4}$/i, "").replace(/_/g, " ").trim();
-        const dur = (m.document?.attributes || []).find((a) => a.className === "DocumentAttributeVideo")?.duration || 0;
-        batch.push({
-          id: `${ch.id}:${m.id}`, chatId: ch.id, msgId: m.id, title: (title || `Aula #${m.id}`).slice(0, 160), caption: text, filename: name,
-          mime: f.mimeType, size: Number(f.size || 0), duration: Math.round(dur), date: new Date(m.date * 1000).toISOString(), kind,
-          area: r.area, topic: r.topic, src: source, protected: chatProtected || !!m.noforwards, status: "remote", bytes: 0,
-          position: 0, watchedAt: null, reviewStage: 0, nextReview: null, note: "",
-        });
-        added++;
-      }
-      lastId = Math.max(lastId, m.id);
-      if (scanned % 200 === 0) {
-        await db.putMany("lessons", batch); batch = [];
-        await kv.set("lastMsgId", lastId);
-        emit("sync", { state: "running", scanned, added });
+    for (const [i, ch] of list.entries()) {
+      const label = list.length > 1 ? `${ch.title} (${i + 1}/${list.length})` : ch.title;
+      try {
+        const entity = await c.getEntity(bigInt(ch.id));
+        const chatProtected = !!entity.noforwards;
+        if (chatProtected) protectedCh.push(ch.title);
+        let lastId = ch.lastMsgId || 0;
+        let ctx = ch.lastContext || NEW_CTX();
+        let batch = [];
+        emit("sync", { state: "running", scanned, added, channel: label });
+        for await (const m of c.iterMessages(entity, { reverse: true, minId: lastId, limit: undefined })) {
+          scanned++;
+          const text = m.message || "";
+          const f = m.file;
+          let kind = null;
+          if (f) {
+            const mime = (f.mimeType || "").toLowerCase();
+            if (m.video || mime.startsWith("video/")) kind = "video";
+            else if (mime === "application/pdf") kind = "pdf";
+          }
+          if (!kind) {
+            const r = classifyText(text);
+            if (r.area && r.conf >= 2) ctx = { area: r.area, topic: r.topic, msg: m.id };
+          } else {
+            const name = f.name || "";
+            let r = classifyText(text, name), source = "auto";
+            if (r.area) { if (r.conf >= 2) ctx = { area: r.area, topic: r.topic, msg: m.id }; }
+            else if (ctx.area && m.id - ctx.msg <= CONTEXT_WINDOW) { r = { area: ctx.area, topic: ctx.topic }; source = "contexto"; }
+            else r = { area: "outros", topic: "geral" };
+            let title = (text.split("\n").map((s) => s.trim()).find(Boolean) || "");
+            if (!title) title = name.replace(/\.[a-z0-9]{2,4}$/i, "").replace(/_/g, " ").trim();
+            const dur = (m.document?.attributes || []).find((a) => a.className === "DocumentAttributeVideo")?.duration || 0;
+            batch.push({
+              id: `${ch.id}:${m.id}`, chatId: ch.id, msgId: m.id, title: (title || `Aula #${m.id}`).slice(0, 160), caption: text, filename: name,
+              mime: f.mimeType, size: Number(f.size || 0), duration: Math.round(dur), date: new Date(m.date * 1000).toISOString(), kind,
+              area: r.area, topic: r.topic, src: source, protected: chatProtected || !!m.noforwards, status: "remote", bytes: 0,
+              position: 0, watchedAt: null, reviewStage: 0, nextReview: null, note: "",
+            });
+            added++;
+          }
+          lastId = Math.max(lastId, m.id);
+          if (scanned % 200 === 0) {
+            await db.putMany("lessons", batch); batch = [];
+            await saveChannel(ch.id, { lastMsgId: lastId, lastContext: ctx });
+            emit("sync", { state: "running", scanned, added, channel: label });
+          }
+        }
+        await db.putMany("lessons", batch);
+        await saveChannel(ch.id, { lastMsgId: lastId, lastContext: ctx, lastSync: Date.now() });
+      } catch (e) {
+        errors.push(`${ch.title}: ${friendly(e)}`);
       }
     }
-    await db.putMany("lessons", batch);
-    await kv.set("lastMsgId", lastId);
-    await kv.set("lastContext", ctx);
-    await kv.set("lastSync", Date.now());
-    emit("sync", { state: "done", scanned, added, protected: chatProtected });
+    if (errors.length && errors.length === list.length) emit("sync", { state: "error", error: errors.join(" · ") });
+    else emit("sync", { state: "done", scanned, added, channels: list.length, errors, protected: protectedCh });
   } catch (e) {
     emit("sync", { state: "error", error: friendly(e) });
   } finally { syncing = false; }

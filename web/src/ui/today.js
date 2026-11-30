@@ -97,7 +97,7 @@ register("study", async (v, { area, topic } = {}) => {
 async function topicHub(v, area, topic) {
   const st = await stats();
   const s = st.byTopic[topic];
-  const lessons = (await db.all("lessons")).filter((l) => l.topic === topic).sort((a, b) => a.msgId - b.msgId);
+  const lessons = (await db.all("lessons")).filter((l) => l.topic === topic).sort(tg.lessonOrder());
   const qs = D.questions.filter((q) => q.topic === topic);
   const r = await dueCards({ area, topic });
   const cards = [...r.due, ...r.fresh];

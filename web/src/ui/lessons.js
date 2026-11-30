@@ -36,7 +36,7 @@ export function lessonRow(l, opts = {}) {
     <button class="check ${done ? "on" : ""}" title="${review ? "Marcar revisão como feita" : "Marcar como assistida"}">✓</button>
     <div class="info"><div class="title" title="${esc(l.title)}">${esc(l.title)}</div>
       <div class="meta">${opts.plan ? `<span class="tag">${PLAN_LABEL[l.planType]}</span>` : ""}${opts.select ? "" : areaTag(l.area)}${topicTag(l.topic)}
-        <span>${l.kind === "pdf" ? "PDF" : "Vídeo"} · ${fmtDur(opts.plan ? l.est : l.duration)}</span>${l.src === "contexto" ? `<span title="Área deduzida pelas mensagens vizinhas do canal">· por contexto</span>` : ""}${l.status === "done" ? "<span>· no aparelho</span>" : ""}</div></div>
+        <span>${l.kind === "pdf" ? "PDF" : "Vídeo"} · ${fmtDur(opts.plan ? l.est : l.duration)}</span>${l.src === "contexto" ? `<span title="Área deduzida pelas mensagens vizinhas do canal">· por contexto</span>` : ""}${l.status === "done" ? "<span>· no aparelho</span>" : ""}${tg.channels().length > 1 ? `<span>· ${esc(tg.channelTitle(l.chatId))}</span>` : ""}</div></div>
     ${opts.select ? `<select class="sel-area">${[...D.areas.map((a) => [a.id, a.name]), ["outros", "Outros"]].map(([id, n]) => `<option value="${id}" ${id === l.area ? "selected" : ""}>${esc(n)}</option>`).join("")}</select>` : ""}
     <button class="btn sm dl" data-dl="${esc(l.id)}" data-kind="${l.kind}"></button></div>`);
   renderDl($("[data-dl]", row), l);
@@ -50,18 +50,21 @@ export function lessonRow(l, opts = {}) {
 }
 
 /* ---------- Biblioteca ---------- */
-const lib = { area: null, search: "", status: "" };
+const lib = { area: null, search: "", status: "", channel: "" };
 register("library", async (v) => {
-  const all = (await db.all("lessons")).sort((a, b) => a.msgId - b.msgId);
+  const all = (await db.all("lessons")).sort(tg.lessonOrder());
+  const chans = tg.channels();
+  if (lib.channel && (chans.length < 2 || !chans.some((c) => c.id === lib.channel))) lib.channel = "";
   if (!all.length) {
-    v.innerHTML = `<div class="view-head"><div><h1>Aulas</h1></div></div><div class="empty"><div class="ic">📭</div><h2>Nenhuma aula ainda</h2><p>${kv.get("channel") ? "Toque em “Sincronizar Telegram” para ler o canal." : "Conecte seu Telegram em Ajustes para trazer as aulas do seu canal."}</p></div>`;
+    v.innerHTML = `<div class="view-head"><div><h1>Aulas</h1></div></div><div class="empty"><div class="ic">📭</div><h2>Nenhuma aula ainda</h2><p>${tg.hasChannels() ? "Toque em “Sincronizar” para ler os canais." : "Conecte seu Telegram em Ajustes e escolha um ou mais canais de aulas."}</p></div>`;
     return;
   }
   const counts = {}; all.forEach((l) => counts[l.area] = (counts[l.area] || 0) + 1);
   const used = all.filter((l) => l.status === "done").reduce((s, l) => s + (l.bytes || 0), 0);
-  v.innerHTML = `<div class="view-head"><div><h1>Aulas</h1><p>${all.length} aulas do canal ${esc(kv.get("channel")?.title || "")} · ${fmtBytes(used)} baixados neste aparelho</p></div><span class="spacer"></span>${kv.get("tgSession") ? `<button class="btn" id="l-sync">↻ Sincronizar</button>` : ""}</div>
+  v.innerHTML = `<div class="view-head"><div><h1>Aulas</h1><p>${all.length} aulas de ${chans.length > 1 ? `${chans.length} canais` : `“${esc(chans[0]?.title || "")}”`} · ${fmtBytes(used)} baixados neste aparelho</p></div><span class="spacer"></span>${kv.get("tgSession") ? `<button class="btn" id="l-sync">↻ Sincronizar</button>` : ""}</div>
     <div class="chips" id="l-chips">${[[null, "Todas", all.length], ...[...D.areas.map((a) => a.id), "outros"].map((a) => [a, areaName(a), counts[a] || 0])].map(([k, n, c]) => `<span class="chip ${lib.area === k ? "active" : ""}" data-a="${k ?? ""}">${k ? dot(k) : ""}${esc(n)} <b>${c}</b></span>`).join("")}</div>
     <div class="toolbar"><input type="text" id="l-search" placeholder="Buscar por título…" value="${esc(lib.search)}">
+      ${chans.length > 1 ? `<select id="l-ch"><option value="">Todos os canais</option>${chans.map((c) => `<option value="${esc(c.id)}" ${lib.channel === c.id ? "selected" : ""}>${esc(c.title)}</option>`).join("")}</select>` : ""}
       <select id="l-status"><option value="">Todas</option><option value="pending">Não assistidas</option><option value="watched">Assistidas</option><option value="done">Baixadas</option></select></div>
     <div id="l-list" class="plan-list"></div>`;
   $("#l-status", v).value = lib.status;
@@ -69,9 +72,10 @@ register("library", async (v) => {
   $$("#l-chips .chip", v).forEach((c) => c.onclick = () => { lib.area = c.dataset.a || null; show("library"); });
   let t; $("#l-search", v).oninput = (e) => { clearTimeout(t); t = setTimeout(() => { lib.search = e.target.value; draw(); }, 200); };
   $("#l-status", v).onchange = (e) => { lib.status = e.target.value; draw(); };
+  $("#l-ch", v) && ($("#l-ch", v).onchange = (e) => { lib.channel = e.target.value; draw(); });
   const draw = () => {
     const s = lib.search.toLowerCase();
-    const list = all.filter((l) => (!lib.area || l.area === lib.area) && (!s || (l.title + " " + l.caption).toLowerCase().includes(s)) &&
+    const list = all.filter((l) => (!lib.area || l.area === lib.area) && (!lib.channel || l.chatId === lib.channel) && (!s || (l.title + " " + l.caption).toLowerCase().includes(s)) &&
       (!lib.status || (lib.status === "pending" ? !l.watchedAt : lib.status === "watched" ? l.watchedAt : l.status === "done")));
     const box = $("#l-list", v); box.innerHTML = "";
     if (!list.length) { box.innerHTML = `<div class="empty"><p>Nenhuma aula encontrada.</p></div>`; return; }

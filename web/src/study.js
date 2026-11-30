@@ -1,6 +1,7 @@
 // Regras de estudo: revisão espaçada (flashcards, aulas, questões), plano diário e estatísticas.
 import { db, kv } from "./store.js";
 import { D, filterQuestions, regionPriority } from "./data.js";
+import { lessonOrder } from "./tg.js";
 
 export const today = () => iso(new Date());
 export const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -114,7 +115,7 @@ export async function buildPlan() {
   const s = settings();
   const t = today();
   const budget = s.hours * 3600;
-  const lessons = (await db.all("lessons")).sort((a, b) => a.msgId - b.msgId);
+  const lessons = (await db.all("lessons")).sort(lessonOrder());
   const items = [];
   let used = 0;
   const taken = new Set();

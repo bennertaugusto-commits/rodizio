@@ -49,7 +49,7 @@ register("schedule", async (v) => {
   }
   const get = rotationEditor($("#rot-ed", v), rots);
   $("#save-rot", v).onclick = async () => { const r = get(); if (!r) return; await kv.set("rotations", r); await kv.del(`plan:${today()}`); toast("Rodízios salvos ✓"); show("schedule"); window.dispatchEvent(new Event("rodizio:rotations")); };
-  const dlArea = async (r) => { if (!r) return toast("Nenhum rodízio encontrado.", true); const ids = lessons.filter((l) => l.area === r.area && !l.watchedAt && l.status !== "done").sort((a, b) => a.msgId - b.msgId).map((l) => l.id); const k = await tg.enqueue(ids); toast(`${k} aulas de ${areaName(r.area)} na fila`); };
+  const dlArea = async (r) => { if (!r) return toast("Nenhum rodízio encontrado.", true); const ids = lessons.filter((l) => l.area === r.area && !l.watchedAt && l.status !== "done").sort(tg.lessonOrder()).map((l) => l.id); const k = await tg.enqueue(ids); toast(`${k} aulas de ${areaName(r.area)} na fila`); };
   $("#dl-cur", v) && ($("#dl-cur", v).onclick = () => dlArea(rots.find((r) => r.start <= t && r.end >= t)));
   $("#dl-next", v) && ($("#dl-next", v).onclick = () => dlArea(rots.find((r) => r.start > t)));
 });
@@ -87,13 +87,17 @@ register("progress", async (v) => {
 /* ================= AJUSTES ================= */
 register("settings", async (v, { section } = {}) => {
   const est = await storageEstimate();
-  const me = kv.get("me"), ch = kv.get("channel");
+  const me = kv.get("me"), chans = tg.channels();
+  const perCh = {}; for (const l of await db.all("lessons")) { const x = (perCh[l.chatId] ||= { n: 0, done: 0 }); x.n++; if (l.status === "done") x.done++; }
   const connected = !!kv.get("tgSession");
   v.innerHTML = `<div class="view-head"><div><h1>Ajustes</h1></div></div>
     <div class="grid2">
       <div class="card"><h2>Telegram</h2>
-        ${connected ? `<p><span class="muted">Conta:</span> ${esc(me?.name || "—")} ${me?.username ? `<span class="muted">@${esc(me.username)}</span>` : ""}</p><p><span class="muted">Canal:</span> ${esc(ch?.title || "nenhum")}</p>
-          <div class="row wrap"><button class="btn" id="tg-ch">Trocar canal</button><button class="btn danger" id="tg-out">Sair da conta</button></div>`
+        ${connected ? `<p><span class="muted">Conta:</span> ${esc(me?.name || "—")} ${me?.username ? `<span class="muted">@${esc(me.username)}</span>` : ""}</p><div class="flabel" style="margin-top:14px">Canais das aulas (${chans.length})</div>
+          <div class="ch-manage">${chans.map((c) => `<div class="ch-row"><div class="avatar">${esc(c.title[0] || "?")}</div><div style="flex:1;min-width:0"><b>${esc(c.title)}</b>
+            <div class="muted small">${perCh[c.id]?.n || 0} aulas${perCh[c.id]?.done ? ` · ${perCh[c.id].done} baixadas` : ""} · ${c.lastSync ? "lido em " + new Date(c.lastSync).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "ainda não lido"}</div></div>
+            <button class="btn sm ghost" data-sync="${esc(c.id)}" title="Ler mensagens novas deste canal">↻</button><button class="btn sm ghost danger" data-remove="${esc(c.id)}">Remover</button></div>`).join("") || `<p class="muted small">Nenhum canal escolhido.</p>`}</div>
+          <div class="row wrap" style="margin-top:12px"><button class="btn" id="tg-ch">+ Adicionar ou trocar canais</button><button class="btn danger" id="tg-out">Sair da conta</button></div>`
         : `<p class="muted">Conecte sua conta para trazer as videoaulas do seu canal para dentro do app.</p><button class="btn primary" id="tg-in">Conectar Telegram</button>`}</div>
       <div class="card" id="sec-ai"><h2>Inteligência artificial</h2>
         <p class="muted small">Opcional. Com uma chave da API do Claude (Anthropic), o app pode gerar explicações completas das questões de provas reais, mapas mentais e flashcards. Cada uso é cobrado na sua conta da Anthropic; o app mostra o custo estimado antes e registra tudo na aba <a href="#" id="go-costs">Gastos</a> (este mês: ${fmtCost(monthSpend())}). A chave fica só neste aparelho. Crie em <b>console.anthropic.com → API Keys</b>.</p>
@@ -119,6 +123,12 @@ register("settings", async (v, { section } = {}) => {
   const back = () => { document.querySelector("#onboarding").classList.add("hidden"); show("settings"); };
   $("#tg-in", v) && ($("#tg-in", v).onclick = () => startOnboarding(kv.get("api") ? 2 : 1, back));
   $("#tg-ch", v) && ($("#tg-ch", v).onclick = () => startOnboarding(3, back, { reconfigChannel: true }));
+  $$("[data-sync]", v).forEach((b) => b.onclick = () => { if (tg.isSyncing()) return toast("Já há uma sincronização em andamento."); tg.sync(b.dataset.sync); toast(`Lendo ${tg.channelTitle(b.dataset.sync)}…`); });
+  $$("[data-remove]", v).forEach((b) => b.onclick = async () => {
+    const c = chans.find((x) => x.id === b.dataset.remove);
+    if (!confirm(`Remover o canal “${c.title}”? As ${perCh[c.id]?.n || 0} aulas dele e os vídeos baixados serão apagados deste aparelho (o canal no Telegram não é afetado).`)) return;
+    await tg.removeChannel(c.id, true); toast("Canal removido"); show("settings");
+  });
   $("#tg-out", v) && ($("#tg-out", v).onclick = async () => { if (confirm("Sair da conta do Telegram neste aparelho? Seu progresso continua salvo.")) { await tg.logout(); toast("Você saiu do Telegram."); show("settings"); } });
   featureToggles($("#ai-feats", v));
   $("#go-costs", v).onclick = (e) => { e.preventDefault(); show("costs"); };

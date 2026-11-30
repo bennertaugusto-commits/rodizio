@@ -24,8 +24,9 @@ function sidebar() {
     pill.innerHTML = `<div class="lbl">Rodízio atual</div><div class="row" style="margin:4px 0 8px;font-weight:600"><span class="dot" style="background:${areaColor(r.area)}"></span> ${esc(r.name || areaName(r.area))}</div>
       <div class="bar"><span style="width:${(gone / total) * 100}%;background:${areaColor(r.area)}"></span></div><div class="muted small" style="margin-top:6px">Dia ${gone} de ${total}</div>`;
   } else pill.innerHTML = `<div class="lbl">Rodízio atual</div><div class="muted small" style="margin-top:4px">Nenhum hoje</div>`;
-  const ls = kv.get("lastSync");
-  $("#sync-btn").classList.toggle("hidden", !kv.get("channel") || !kv.get("tgSession"));
+  const ls = tg.lastSync();
+  $("#sync-btn").classList.toggle("hidden", !tg.hasChannels() || !kv.get("tgSession"));
+  $("#sync-btn").textContent = tg.channels().length > 1 ? `↻ Sincronizar ${tg.channels().length} canais` : "↻ Sincronizar Telegram";
   if (ls && !tg.isSyncing()) $("#sync-status").textContent = "Atualizado " + new Date(ls).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
 }
 
@@ -60,8 +61,8 @@ function enterApp() {
 tg.onTg((ev, d) => {
   if (ev !== "sync" || !$("#onboarding").classList.contains("hidden")) return;
   const st = $("#sync-status");
-  if (d.state === "running") st.innerHTML = `<span class="spinner sm"></span> ${d.scanned} mensagens · ${d.added} aulas novas`;
-  if (d.state === "done") { st.textContent = `Atualizado agora · ${d.added} aulas novas`; toast(d.added ? `${d.added} aulas novas encontradas` : "Canal sincronizado — nada novo"); if (["today", "library", "study"].includes(currentView())) refresh(); }
+  if (d.state === "running") st.innerHTML = `<span class="spinner sm"></span> ${d.channel ? esc(d.channel) + " · " : ""}${d.scanned} mensagens · ${d.added} aulas novas`;
+  if (d.state === "done") { st.textContent = `Atualizado agora · ${d.added} aulas novas`; toast(d.added ? `${d.added} aulas novas encontradas${d.channels > 1 ? ` em ${d.channels} canais` : ""}` : d.channels > 1 ? "Canais sincronizados — nada novo" : "Canal sincronizado — nada novo"); (d.errors || []).forEach((x) => toast("Não foi possível ler " + x, true)); if (d.protected?.length) toast(`Conteúdo protegido pelo dono (sem download): ${d.protected.join(", ")}`, true); if (["today", "library", "study"].includes(currentView())) refresh(); }
   if (d.state === "error") { st.textContent = "Erro na sincronização"; toast("Erro ao sincronizar: " + d.error, true); }
 });
 
@@ -78,12 +79,13 @@ async function boot() {
   $$(".nav button").forEach((b) => b.onclick = () => show(b.dataset.view));
   $("#sync-btn").onclick = () => tg.sync();
   window.addEventListener("rodizio:rotations", sidebar);
+  window.addEventListener("rodizio:channels", sidebar);
   pomodoro();
   $("#loading").classList.add("hidden");
   if (kv.get("onboarded")) {
     enterApp();
     // sincroniza em segundo plano se já passou 6 h
-    if (kv.get("tgSession") && kv.get("channel") && Date.now() - kv.get("lastSync", 0) > 6 * 3600e3) tg.isAuthorized().then((ok) => ok && tg.sync());
+    if (kv.get("tgSession") && tg.hasChannels() && Date.now() - tg.lastSync() > 6 * 3600e3) tg.isAuthorized().then((ok) => ok && tg.sync());
   } else startOnboarding(0, enterApp);
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => { });
 }
