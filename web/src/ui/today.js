@@ -35,14 +35,15 @@ register("today", async (v, { regen } = {}) => {
   v.innerHTML = `<div class="view-head"><div><h1>${greet}${me?.name ? ", " + esc(me.name.split(" ")[0]) : ""}</h1><p>${fmtDLong(p.date)}</p></div><span class="spacer"></span>
       <button class="btn" id="regen" title="Recalcula o plano de hoje">↻ Refazer plano</button>${items.length && kv.get("tgSession") ? `<button class="btn primary" id="dl-today">⬇ Baixar aulas de hoje</button>` : ""}</div>
     <div class="hero">
-      <div class="card rot-card">${r ? `<div class="muted small">RODÍZIO ATUAL</div><div class="big" style="color:${areaColor(r.area)}">${esc(r.name || areaName(r.area))}</div><div class="muted">${fmtD(r.start)} → ${fmtD(r.end)} · faltam ${daysBetween(p.date, r.end)} dias</div>`
+      <div class="card rot-card">${r ? `<div class="muted small">RODÍZIO ATUAL</div><div class="big" style="color:${areaColor(r.area)}">${esc(r.name || areaName(r.area))}</div><div class="muted">${fmtD(r.start)} → ${fmtD(r.end)} · faltam ${daysBetween(p.date, r.end)} dias</div>
+        ${p.block ? `<div class="today-topic"><span class="muted small">${p.block.topic === "revisao" ? "FASE" : "TEMA DO DIA"}</span><b>${esc(p.block.name)}</b><span class="muted small">${fmtD(p.block.start)}${p.block.days > 1 ? ` → ${fmtD(p.block.end)}` : ""} · trilha dos temas que mais caem</span></div>` : ""}`
       : `<div class="muted small">SEM RODÍZIO HOJE</div><div class="big">Estudo geral</div><div class="muted">Cadastre seus rodízios em Cronograma, ou estude o que quiser na aba Estudar.</div>`}
         ${n ? `<div class="muted small" style="margin-top:12px">Próximo: ${dot(n.area)} <b style="color:var(--text)">${esc(n.name || areaName(n.area))}</b> em ${daysBetween(p.date, n.start)} dias</div>` : ""}</div>
       <div class="card ring-wrap"><svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--surface-3)" stroke-width="9"/><circle cx="50" cy="50" r="42" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - ratio)}" transform="rotate(-90 50 50)"/><text x="50" y="56" text-anchor="middle" fill="var(--text)" font-size="20" font-weight="700">${Math.round(ratio * 100)}%</text></svg>
         <div><div class="muted small">META DE HOJE</div><div style="font-size:20px;font-weight:650">${fmtDur(doneSec, "0 min")} de ${fmtDur(totSec, "0 min")}</div><div class="muted small">aulas, questões e flashcards</div></div></div>
     </div>
     <div class="tiles">
-      <button class="tile" id="t-q" ${p.qids.length ? "" : "disabled"}><span class="ic">📝</span><b>Questões do dia</b><span class="muted small">${qDone} de ${p.qids.length} feitas${r ? ` · foco em ${esc(areaName(r.area))}` : ""}</span></button>
+      <button class="tile" id="t-q" ${p.qids.length ? "" : "disabled"}><span class="ic">📝</span><b>Questões do dia</b><span class="muted small">${qDone} de ${p.qids.length} feitas${p.block && p.block.topic !== "revisao" ? ` · foco em ${esc(p.block.name)}` : r ? ` · foco em ${esc(areaName(r.area))}` : ""}</span></button>
       <button class="tile" id="t-c"><span class="ic">🧠</span><b>Flashcards</b><span class="muted small">${cardsLeft} para revisar hoje</span></button>
       <button class="tile" id="t-s"><span class="ic">🎯</span><b>Estudo livre</b><span class="muted small">Escolha qualquer tema</span></button>
     </div>
@@ -59,7 +60,7 @@ register("today", async (v, { regen } = {}) => {
         : `<div class="empty small-empty"><p class="muted">Nenhuma aula pendente para hoje.</p></div>`;
     return;
   }
-  for (const type of ["review", "focus", "next", "other"]) {
+  for (const type of ["review", "focus", "catchup", "next", "other"]) {
     const g = items.filter((i) => i.planType === type); if (!g.length) continue;
     plan.append(el(`<div class="section-title">${PLAN_LABEL[type]} <span class="tag">${g.length}</span></div>`));
     const list = el(`<div class="plan-list"></div>`);

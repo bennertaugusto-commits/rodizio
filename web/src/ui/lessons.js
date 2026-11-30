@@ -4,7 +4,7 @@ import { db, kv } from "../store.js";
 import * as tg from "../tg.js";
 import { markWatched, markReviewed, lessonSeconds, settings, today, pickQuestions } from "../study.js";
 
-const PLAN_LABEL = { review: "Revisão", focus: "Foco do rodízio", next: "Pré-estudo do próximo rodízio", other: "Outras áreas" };
+const PLAN_LABEL = { review: "Revisão", focus: "Tema do dia", catchup: "Recuperar temas anteriores da trilha", next: "Pré-estudo do próximo rodízio", other: "Temas que mais caem nas outras áreas" };
 const dl = {};
 
 tg.onTg((ev, d) => {

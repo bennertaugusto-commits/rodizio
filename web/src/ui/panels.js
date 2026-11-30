@@ -3,7 +3,7 @@ import { $, $$, el, esc, toast, busy, dot, fmtDur, fmtD, fmtBytes, fmtNum, regis
 import { D, areaName, areaColor, topicName, regionName } from "../data.js";
 import { db, kv, exportBackup, importBackup, storageEstimate } from "../store.js";
 import * as tg from "../tg.js";
-import { settings, rotations, today, daysBetween, addDays, lessonSeconds, stats, incidence } from "../study.js";
+import { settings, rotations, today, daysBetween, addDays, lessonSeconds, stats, incidence, rotationTrack, setTrackTopics, rotationId, COVERAGE } from "../study.js";
 import { rotationEditor, regionPicker, routineEditor, startOnboarding, isIOS, isStandalone } from "./onboarding.js";
 import { testKey, friendlyAI, monthSpend, fmtCost } from "../ai.js";
 import { featureToggles, costHint } from "./costs.js";
@@ -29,7 +29,10 @@ register("schedule", async (v) => {
   v.innerHTML = `<div class="view-head"><div><h1>Cronograma do internato</h1><p>O foco do plano diário acompanha o rodízio em que você está.</p></div><span class="spacer"></span>
       ${kv.get("tgSession") ? `<button class="btn" id="dl-next">⬇ Adiantar próximo rodízio</button><button class="btn primary" id="dl-cur">⬇ Baixar rodízio atual</button>` : ""}</div>
     ${rots.length ? `<div class="timeline">${timeline}</div><div class="row muted small" style="justify-content:space-between;margin-bottom:22px"><span>${fmtD(rots[0].start)}</span><span>${fmtD(rots[rots.length - 1].end)}</span></div>` : ""}
-    <div class="card" style="margin-bottom:18px"><h2>Dá tempo de ver tudo?</h2><div id="covers"></div></div>
+    <div class="card" style="margin-bottom:18px"><h2>Trilha de cada rodízio</h2>
+      <p class="muted small" style="margin-top:-6px">Em cada rodízio o plano diário segue só os temas que mais caem nas provas (somando cerca de ${Math.round(COVERAGE * 100)}% das questões de acesso direto da área, com peso maior para as regiões que você escolheu). Os dias são divididos de acordo com a incidência de cada tema, com revisão e simulado no fim. Os outros temas continuam disponíveis na aba Estudar e em Aulas para estudar por conta.</p>
+      <div id="tracks"></div></div>
+    <div class="card" style="margin-bottom:18px"><h2>Dá tempo de ver as aulas da trilha?</h2><div id="covers"></div></div>
     <div class="card"><h2>Editar rodízios</h2><div id="rot-ed"></div><div class="row" style="margin-top:14px"><span class="spacer"></span><button class="btn primary" id="save-rot">Salvar rodízios</button></div></div>`;
   const covers = $("#covers", v);
   if (!rots.length) covers.innerHTML = `<p class="muted">Cadastre seus rodízios abaixo.</p>`;
@@ -37,7 +40,8 @@ register("schedule", async (v) => {
     const start = r.start > t ? r.start : t;
     let days = 0; for (let d = start; d <= r.end; d = addDays(d, 1)) { const wd = (new Date(d + "T12:00").getDay() + 6) % 7; if (s.days.includes(wd)) days++; }
     const avail = days * s.hours * 3600 * s.focus * 0.6; // ~60% do tempo vai para aulas; o resto para questões e flashcards
-    const pend = lessons.filter((l) => l.area === r.area && !l.watchedAt);
+    const trackSet = new Set(rotationTrack(r).chosen);
+    const pend = lessons.filter((l) => l.area === r.area && trackSet.has(l.topic) && !l.watchedAt);
     const need = pend.reduce((a, l) => a + lessonSeconds(l, s.speed), 0);
     const cov = need ? Math.min(1, avail / need) : 1;
     const qs = D.questions.filter((q) => q.area === r.area).length;
@@ -47,12 +51,58 @@ register("schedule", async (v) => {
       <div><div class="bar"><span style="width:${cov * 100}%;background:${areaColor(r.area)}"></span></div><div class="muted small" style="margin-top:6px">${pend.length} aulas pendentes · ${fmtNum(need / 3600)}h de aula · ${fmtNum(avail / 3600)}h disponíveis para aulas</div></div>
       <div class="small">${advice}</div></div>`));
   }
+  drawTracks($("#tracks", v), rots, lessons);
   const get = rotationEditor($("#rot-ed", v), rots);
   $("#save-rot", v).onclick = async () => { const r = get(); if (!r) return; await kv.set("rotations", r); await kv.del(`plan:${today()}`); toast("Rodízios salvos ✓"); show("schedule"); window.dispatchEvent(new Event("rodizio:rotations")); };
   const dlArea = async (r) => { if (!r) return toast("Nenhum rodízio encontrado.", true); const ids = lessons.filter((l) => l.area === r.area && !l.watchedAt && l.status !== "done").sort(tg.lessonOrder()).map((l) => l.id); const k = await tg.enqueue(ids); toast(`${k} aulas de ${areaName(r.area)} na fila`); };
   $("#dl-cur", v) && ($("#dl-cur", v).onclick = () => dlArea(rots.find((r) => r.start <= t && r.end >= t)));
   $("#dl-next", v) && ($("#dl-next", v).onclick = () => dlArea(rots.find((r) => r.start > t)));
 });
+
+function drawTracks(box, rots, lessons) {
+  const t = today();
+  if (!rots.length) { box.innerHTML = `<p class="muted">Cadastre seus rodízios abaixo para gerar as trilhas.</p>`; return; }
+  const qCount = {}; for (const q of D.questions) qCount[q.topic] = (qCount[q.topic] || 0) + 1;
+  const lCount = {}; for (const l of lessons) if (!l.watchedAt) lCount[l.topic] = (lCount[l.topic] || 0) + 1;
+  box.innerHTML = rots.map((r, ri) => {
+    const tr = rotationTrack(r);
+    const status = r.end < t ? "past" : r.start <= t ? "current" : "future";
+    const extra = tr.topics.filter((x) => !tr.chosen.includes(x.id));
+    return `<details class="track" ${status === "current" || (status === "future" && !rots.some((x) => x.start <= t && x.end >= t) && ri === rots.findIndex((x) => x.end >= t)) ? "open" : ""}>
+      <summary><span class="row">${dot(r.area)} <b>${esc(r.name || areaName(r.area))}</b> <span class="muted small">${fmtD(r.start)} → ${fmtD(r.end)}</span>${status === "current" ? ` <span class="tag okc">agora</span>` : ""}</span>
+        <span class="spacer"></span><span class="muted small">${tr.chosen.length} temas · cobrem ${Math.round(tr.coverage * 100)}% do que cai · ${tr.studyDays} dias de estudo</span></summary>
+      <div class="track-body">
+        ${tr.dropped.length ? `<div class="notice warn small">O rodízio tem poucos dias de estudo para todos os temas escolhidos; ficaram de fora: ${tr.dropped.map((id) => esc(D.topicById[id].name)).join(", ")}.</div>` : ""}
+        <div class="blocks">${tr.blocks.map((b) => {
+          const now = b.start <= t && b.end >= t;
+          return `<div class="block ${now ? "now" : b.end < t ? "done" : ""}" style="--c:${areaColor(r.area)}">
+            <div class="b-dates">${fmtD(b.start)}${b.days > 1 ? ` – ${fmtD(b.end)}` : ""}<span>${b.days} dia${b.days > 1 ? "s" : ""}</span></div>
+            <div class="b-main"><b>${esc(b.name)}</b>${b.topic !== "revisao" ? `<div class="muted small">${Math.round(b.share * 100)}% das questões da área · ${qCount[b.topic] || 0} questões · ${lCount[b.topic] || 0} aulas pendentes</div>` : `<div class="muted small">Questões misturadas dos temas da trilha e simulado da área</div>`}</div>
+            ${b.topic !== "revisao" ? `<button class="btn sm ghost" data-study="${r.area}|${b.topic}">Estudar →</button>` : ""}</div>`;
+        }).join("")}</div>
+        ${extra.length ? `<div class="flabel">Fora da trilha (estude por conta na aba Estudar)</div><div class="chips">${extra.map((x) => `<span class="chip sm" data-study="${r.area}|${x.id}">${esc(x.name)} <b>${Math.round(x.share * 100)}%</b></span>`).join("")}</div>` : ""}
+        <div class="row" style="margin-top:12px"><span class="spacer"></span><button class="btn sm" data-edit="${ri}">Escolher temas da trilha</button></div>
+      </div></details>`;
+  }).join("");
+  $$("[data-study]", box).forEach((b) => b.onclick = () => { const [area, topic] = b.dataset.study.split("|"); show("study", { area, topic }); });
+  $$("[data-edit]", box).forEach((b) => b.onclick = () => editTrack(rots[+b.dataset.edit]));
+}
+
+function editTrack(r) {
+  const topics = rotationTrack(r).topics;
+  const m = modal(`<h2>Temas da trilha · ${esc(r.name || areaName(r.area))}</h2>
+    <p class="muted small">Ordenados pelo quanto caem nas provas. Os marcados entram no plano diário deste rodízio; os outros ficam para estudo livre.</p>
+    <div class="topic-pick">${topics.map((x) => `<label class="feat"><input type="checkbox" data-t="${x.id}" ${x.on ? "checked" : ""}><div><b>${esc(x.name)}</b><div class="muted small">${Math.round(x.share * 100)}% das questões da área${x.auto ? " · sugerido" : ""}</div></div></label>`).join("")}</div>
+    <div class="row" style="margin-top:14px"><button class="btn ghost sm" id="tt-auto">Voltar à sugestão automática</button><span class="spacer"></span><button class="btn primary" id="tt-save">Salvar trilha</button></div>`, { wide: true });
+  $("#tt-auto", m.root).onclick = async () => { await setTrackTopics(r, null); toast("Trilha automática restaurada"); m.close(); show("schedule"); };
+  $("#tt-save", m.root).onclick = async () => {
+    const ids = $$("[data-t]", m.root).filter((c) => c.checked).map((c) => c.dataset.t);
+    if (!ids.length) return toast("Escolha pelo menos um tema.", true);
+    // mantém a ordem por incidência
+    await setTrackTopics(r, topics.filter((x) => ids.includes(x.id)).map((x) => x.id));
+    toast("Trilha salva — o plano de hoje foi recalculado ✓"); m.close(); show("schedule");
+  };
+}
 
 /* ================= DESEMPENHO ================= */
 register("progress", async (v) => {

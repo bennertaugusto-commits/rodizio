@@ -110,6 +110,72 @@ export const rotations = () => (kv.get("rotations", [])).slice().sort((a, b) => 
 export const rotationOn = (d = today()) => rotations().find((r) => r.start <= d && r.end >= d) || null;
 export const nextRotation = (d = today()) => rotations().find((r) => r.start > d) || null;
 
+// ---------- trilha de temas por rodízio (o que mais cai nas provas) ----------
+export const COVERAGE = 0.8;  // a trilha cobre os temas que somam ~80% das questões de prova da área
+export const rotationId = (r) => `${r.area}:${r.start}`;
+/** Incidência por tema nas provas reais de acesso direto (R1); questões das regiões escolhidas pesam o dobro. */
+export function examIncidence(area) {
+  const regions = kv.get("regions", []);
+  const inc = {};
+  for (const q of D.questions) {
+    if (q.src === "Original" || q.rplus || q.topic === "geral" || (area && q.area !== area)) continue;
+    inc[q.topic] = (inc[q.topic] || 0) + (regions.includes(q.region) ? 2 : 1);
+  }
+  return inc;
+}
+function studyDates(start, end, days) {
+  const out = [];
+  for (let d = start; d <= end; d = addDays(d, 1)) if (days.includes(weekday(d))) out.push(d);
+  return out;
+}
+/** Temas da área por incidência, marcando quais entram na trilha (automático ou escolha do usuário). */
+export function trackTopics(r) {
+  const inc = examIncidence(r.area);
+  const total = Object.values(inc).reduce((a, b) => a + b, 0) || 1;
+  const ranked = D.areaById[r.area].topics.map((t) => ({ id: t.id, name: t.name, inc: inc[t.id] || 0, share: (inc[t.id] || 0) / total })).sort((a, b) => b.inc - a.inc);
+  const custom = kv.get("trackTopics", {})[rotationId(r)];
+  let acc = 0;
+  for (const t of ranked) {
+    t.auto = acc < COVERAGE * total || ranked.indexOf(t) < 3;
+    acc += t.inc;
+    t.on = custom ? custom.includes(t.id) : t.auto;
+  }
+  return ranked;
+}
+/** Divide os dias de estudo do rodízio entre os temas da trilha, proporcional à incidência, com revisão no fim. */
+export function rotationTrack(r) {
+  const s = settings();
+  const topics = trackTopics(r);
+  let chosen = topics.filter((t) => t.on);
+  const dates = studyDates(r.start, r.end, s.days);
+  const reviewDays = dates.length >= 6 ? Math.max(1, Math.round(dates.length * 0.1)) : 0;
+  const avail = Math.max(0, dates.length - reviewDays);
+  const dropped = chosen.length > avail ? chosen.slice(avail) : [];
+  chosen = chosen.slice(0, Math.max(avail, 0));
+  const sum = chosen.reduce((a, t) => a + Math.max(t.inc, 1), 0) || 1;
+  const alloc = chosen.map((t) => Math.max(1, Math.floor((avail * Math.max(t.inc, 1)) / sum)));
+  let diff = avail - alloc.reduce((a, b) => a + b, 0);
+  for (let i = 0; diff > 0 && chosen.length; i = (i + 1) % chosen.length, diff--) alloc[i]++;
+  for (let i = alloc.length - 1; diff < 0 && i >= 0; i--) while (diff < 0 && alloc[i] > 1) { alloc[i]--; diff++; }
+  const blocks = [];
+  let k = 0;
+  chosen.forEach((t, i) => { const ds = dates.slice(k, k + alloc[i]); k += alloc[i]; if (ds.length) blocks.push({ topic: t.id, name: t.name, share: t.share, start: ds[0], end: ds[ds.length - 1], days: ds.length }); });
+  if (reviewDays && k < dates.length) blocks.push({ topic: "revisao", name: "Revisão final e simulado da área", share: 0, start: dates[k], end: dates[dates.length - 1], days: dates.length - k });
+  const coverage = chosen.reduce((a, t) => a + t.share, 0);
+  return { blocks, topics, chosen: chosen.map((t) => t.id), dropped: dropped.map((t) => t.id), coverage, studyDays: dates.length };
+}
+/** Bloco da trilha para uma data (no dia de folga, o próximo bloco). */
+export function blockOn(r, d = today()) {
+  const { blocks } = rotationTrack(r);
+  return blocks.find((b) => b.start <= d && b.end >= d) || blocks.find((b) => b.start > d) || blocks[blocks.length - 1] || null;
+}
+export async function setTrackTopics(r, ids) {
+  const all = kv.get("trackTopics", {});
+  if (ids === null) delete all[rotationId(r)]; else all[rotationId(r)] = ids;
+  await kv.set("trackTopics", all);
+  await kv.del(`plan:${today()}`);
+}
+
 // ---------- plano do dia ----------
 export async function buildPlan() {
   const s = settings();
@@ -127,41 +193,62 @@ export async function buildPlan() {
   for (const l of lessons.filter((x) => x.nextReview && x.nextReview <= t)) { if (used >= lessonBudget * 0.3) break; add(l, "review"); }
   const rest = !s.days.includes(weekday(t));
   const cur = rotationOn(t), nxt = nextRotation(t);
-  const fill = (area, limit, type) => {
+  const fill = (pred, limit, type) => {
     const start = used;
-    for (const l of lessons.filter((x) => x.area === area && !x.watchedAt && !taken.has(x.id))) {
+    for (const l of lessons.filter((x) => pred(x) && !x.watchedAt && !taken.has(x.id))) {
       const cost = lessonSeconds(l, s.speed);
       if (used - start + cost > limit && used - start > 0) break;
       if (used + cost > lessonBudget * 1.15) break;
       add(l, type);
     }
   };
+  // tema do dia pela trilha do rodízio
+  let block = null, track = null;
+  if (cur) { track = rotationTrack(cur); block = blockOn(cur, t); }
   if (!rest) {
-    if (cur) fill(cur.area, lessonBudget * s.focus - used, "focus");
+    if (cur && block) {
+      const focusBudget = lessonBudget * s.focus - used;
+      if (block.topic !== "revisao") fill((x) => x.area === cur.area && x.topic === block.topic, focusBudget, "focus");
+      // sobrou tempo do foco: recupera temas anteriores da trilha que ficaram para trás, depois adianta os próximos
+      const order = track.blocks.filter((b) => b.topic !== "revisao");
+      const idx = order.findIndex((b) => b.topic === block.topic);
+      const before = order.slice(0, Math.max(idx, 0)).map((b) => b.topic), after = order.slice(idx + 1).map((b) => b.topic);
+      if (lessonBudget * s.focus - used > 600) fill((x) => x.area === cur.area && before.includes(x.topic), lessonBudget * s.focus - used, "catchup");
+      if (lessonBudget * s.focus - used > 600) fill((x) => x.area === cur.area && after.includes(x.topic), lessonBudget * s.focus - used, "focus");
+    }
     if (lessonBudget - used > 600) {
-      if (nxt && daysBetween(t, nxt.start) <= s.preStudyDays) fill(nxt.area, lessonBudget - used, "next");
-      else {
+      if (nxt && daysBetween(t, nxt.start) <= s.preStudyDays) {
+        const first = rotationTrack(nxt).blocks.slice(0, 2).map((b) => b.topic);
+        fill((x) => x.area === nxt.area && first.includes(x.topic), lessonBudget - used, "next");
+      } else {
+        // sem rodízio próximo: temas de maior incidência das outras áreas, começando pela área menos estudada
         const prog = {};
         for (const a of D.areas) { const ls = lessons.filter((x) => x.area === a.id); prog[a.id] = ls.length ? ls.filter((x) => x.watchedAt).length / ls.length : 2; }
         for (const a of D.areas.map((a) => a.id).filter((a) => !cur || a !== cur.area).sort((x, y) => prog[x] - prog[y])) {
           if (lessonBudget - used < 600) break;
-          fill(a, lessonBudget - used, "other");
+          const inc = examIncidence(a);
+          const top = Object.keys(inc).sort((x, y) => inc[y] - inc[x]).slice(0, 4);
+          fill((x) => x.area === a && top.includes(x.topic), lessonBudget - used, "other");
         }
       }
     }
   }
-  // questões do dia: foco no rodízio atual, temas das aulas vistas recentemente, regiões escolhidas
-  const focusArea = cur?.area || nxt?.area;
-  const recentTopics = [...new Set(lessons.filter((l) => l.watchedAt && daysBetween(l.watchedAt, t) <= 7).map((l) => l.topic).filter((x) => x !== "geral"))];
+  // questões do dia: o tema do dia primeiro, depois os temas já passados da trilha (fixação), depois todas as áreas
   let qids = [];
   if (!rest) {
+    const focusArea = cur?.area || nxt?.area;
     const nFocus = focusArea ? Math.round(s.qPerDay * s.focus) : 0;
-    const a = focusArea ? await pickQuestions({ areas: [focusArea], topics: recentTopics.length ? recentTopics : undefined, includeRplus: false }, nFocus) : [];
+    let a = [];
+    if (cur && block && block.topic !== "revisao") {
+      a = await pickQuestions({ areas: [cur.area], topics: [block.topic], includeRplus: false }, Math.ceil(nFocus * 0.6));
+      const past = track.blocks.filter((b) => b.end < t && b.topic !== "revisao").map((b) => b.topic);
+      if (past.length) a.push(...await pickQuestions({ areas: [cur.area], topics: past, includeRplus: false }, nFocus - a.length));
+    } else if (cur) a = await pickQuestions({ areas: [cur.area], topics: track.chosen, includeRplus: false }, nFocus);
     const b = focusArea && a.length < nFocus ? await pickQuestions({ areas: [focusArea], includeRplus: false }, nFocus - a.length) : [];
     const c = await pickQuestions({ includeRplus: false }, s.qPerDay * 2);
     qids = [...new Set([...a, ...b, ...c].map((q) => q.id))].slice(0, s.qPerDay);
   }
-  return { date: t, rest, items, qids };
+  return { date: t, rest, items, qids, block: block && { topic: block.topic, name: block.name, start: block.start, end: block.end, days: block.days } };
 }
 export async function todayPlan(regen = false) {
   const key = `plan:${today()}`;
